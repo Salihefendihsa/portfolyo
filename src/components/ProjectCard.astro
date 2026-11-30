@@ -1,19 +1,22 @@
 ---
 import { type Lang } from '../lib/i18n';
-import { href, asset, stageLabel, categoryOf, isTryable, searchText } from '../lib/data';
+import { href, asset, stageLabel, categoryOf, isTryable, searchText, imageOf, CAT_COLOR } from '../lib/data';
 interface Props { lang: Lang; p: any }
 const { lang, p } = Astro.props;
 const cat = categoryOf(p.category);
 const page = href(lang, `projeler/${p.slug}/`);
+const im = imageOf(p);
+const [c1, c2] = CAT_COLOR[p.category] ?? ['#444', '#888'];
 ---
 <li class="card" data-slug={p.slug} data-category={p.category} data-tags={p.tags.join('|')} data-try={isTryable(p) ? '1' : '0'} data-private={p.private ? '1' : '0'} data-team={p.team ? '1' : '0'} data-search={searchText(p, lang)}>
   <a class="card-media" href={page} tabindex="-1" aria-hidden="true">
-    {p.cover
-      ? <img src={asset(p.cover.src)} alt="" width={p.cover.w} height={p.cover.h} loading="lazy" decoding="async" />
-      : <span class="card-blank pixel">{p.title[lang]}</span>}
+    {im
+      ? <img src={asset(im.src)} alt="" width={im.w} height={im.h} loading="lazy" decoding="async" />
+      : <span class="card-blank" style={`--c1:${c1};--c2:${c2}`}><b>{p.title[lang]}</b><small>{p.tags.slice(0, 3).join(' · ')}</small></span>}
   </a>
   <div class="card-body">
     <h3><a href={page}>{p.title[lang]}</a></h3>
+    {p.clientName && <p class="client">{p.clientName}</p>}
     <p>{p.summary[lang]}</p>
     <div class="card-meta">
       <span class="stage" data-stage={p.stage}>{stageLabel(p.stage, lang)}</span>
@@ -29,8 +32,11 @@ const page = href(lang, `projeler/${p.slug}/`);
   .card { display: grid; grid-template-rows: auto 1fr; background: var(--ink-2); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
   .card-media { display: block; aspect-ratio: 16 / 9; background: #100e16; overflow: hidden; }
   .card-media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-  .card-blank { display: grid; place-items: center; height: 100%; padding: 1rem; text-align: center; font-size: 1.5rem; color: var(--paper-dim);
-    background: repeating-linear-gradient(135deg, #1c1824 0 10px, #201b29 10px 20px); }
+  .card-blank { display: grid; align-content: center; justify-items: center; gap: 0.35rem; height: 100%; padding: 1rem; text-align: center; color: #fff;
+    background: radial-gradient(120% 90% at 80% 0%, #ffffff30, transparent 60%), linear-gradient(135deg, var(--c1), var(--c2)); }
+  .card-blank b { font-size: 1.3rem; line-height: 1.15; text-shadow: 0 2px 10px #0004; }
+  .card-blank small { font-size: 0.8rem; opacity: 0.85; }
+  .card-body p.client { color: var(--lamp); font-weight: 700; font-size: 0.85rem; margin: -0.2rem 0 0.4rem; }
   .card-body { padding: 1rem 1.1rem 1.15rem; display: flex; flex-direction: column; }
   .card-body h3 { margin-bottom: 0.35rem; }
   .card-body h3 a { text-decoration: none; }

@@ -20,6 +20,8 @@ export const Project = z.object({
   year: z.number().int(),
   private: z.boolean().optional(),
   client: z.boolean().optional(),
+  clientName: z.string().optional(),
+  clientUrl: z.string().url().optional(),
   team: z.object({
     lead: z.boolean().optional(),
     members: z.array(z.object({ login: z.string(), name: z.string().optional(), did: L.optional() }).strict()).min(1),

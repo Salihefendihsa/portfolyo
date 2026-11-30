@@ -78,7 +78,7 @@ try {
         const b = await page.locator(sel).boundingBox();
         assert(b && await page.locator(sel).isVisible() && b.y + b.height <= vp.viewport.height + 1, `${sel} görünmüyor`);
       }
-      assert(/0\/5/.test(await page.locator('[data-count]').innerText()), 'keşif sayacı yok');
+      assert(/0\/8/.test(await page.locator('[data-count]').innerText()), 'keşif sayacı yok');
       assert(await page.locator('.ws-dialog').isVisible(), 'rehber açılmadı');
       assert(/hoş geldin/.test(await page.locator('.ws-dialog-text').innerText()), 'karşılama metni yok');
       await page.locator('.ws-sen').waitFor({ state: 'visible', timeout: 3000 }).catch(() => {});
@@ -138,7 +138,7 @@ try {
         assert((await S()).seen.includes('ortak'), 'keşif sayacı işlemedi');
         await reload();
         assert(!(await page.locator('.ws-dialog').isVisible()), 'tamamlanan rehber tekrar açıldı');
-        assert(/1\/5/.test(await page.locator('[data-count]').innerText()), 'keşif sayacı korunmadı');
+        assert(/1\/8/.test(await page.locator('[data-count]').innerText()), 'keşif sayacı korunmadı');
       });
 
       await check('rehber: geçme, yarıda bırakma ve “?” ile yeniden başlatma', async () => {
@@ -193,25 +193,53 @@ try {
       });
     }
 
-    await check('ürün masası doğrudan randevu akışını açıyor; hizmet süresi saatleri değiştiriyor', async () => {
-      await page.goto(base + '?nesne=urun'); await page.waitForFunction(() => window.__atolye);
-      const r = page.locator('[data-panel="urun"] [data-booking]');
+    await check('köşedeki kapıdan kategori odasına girme, projeyi açma, kapıdan atölyeye dönme', async () => {
+      await fresh();
+      await page.locator('[data-station="tezgah"]').evaluate((el) => el.click());
+      await page.waitForFunction(() => window.__atolye.state.room === 'musteri', null, { timeout: 15000 });
+      assert(/İşletmeler/.test(await page.locator('[data-room-name]').first().innerText()), 'oda adı üstte görünmüyor');
+      const spot = page.locator('[data-station^="p:"][data-room="musteri"]').first();
+      const slug = (await spot.getAttribute('data-station')).slice(2);
+      await spot.evaluate((el) => el.click());
+      await page.waitForFunction((s) => window.__atolye.state.openId === 'p:' + s, slug, { timeout: 15000 });
+      const panel = page.locator(`[data-panel="p:${slug}"]`);
+      assert(await panel.locator('h2').isVisible(), 'proje kendini tanıtmadı');
+      for (const h of ['Ne işe yarıyor?', 'Şu an nerede?']) assert(await panel.getByText(h).count() > 0, `${h} bölümü yok`);
+      assert(await panel.locator(`a[href$="projeler/${slug}/"]`).count() === 1, 'proje sayfasına bağlantı yok');
+      await panel.locator('[data-close]').click();
+      await page.locator('[data-station="kapi"][data-room="musteri"]').evaluate((el) => el.click());
+      await page.waitForFunction(() => window.__atolye.state.room === 'hub', null, { timeout: 15000 });
+      const st = await S(); assert(st.seen.includes('musteri'), 'oda gezildi sayılmadı');
+    });
+
+    await check('her kategori odası tek sayfadan açılıyor ve bütün projeleri gösteriyor', async () => {
+      const rooms = await page.evaluate(() => [...document.querySelectorAll('[data-go]')].map((b) => b.dataset.go).filter((g) => g !== 'hub'));
+      assert(rooms.length === 8, `oda sayısı ${rooms.length}`);
+      let total = 0;
+      for (const r of rooms) total += await page.locator(`[data-station^="p:"][data-room="${r}"]`).count();
+      const all = await page.locator('[data-panel^="p:"]').count();
+      assert(total === all && all >= 40, `odalardaki proje ${total}, panel ${all}`);
+    });
+
+    await check('ürün odasında Maison Berber randevu akışını açıyor; hizmet süresi saatleri değiştiriyor', async () => {
+      await page.goto(base + '?nesne=maison-berber'); await page.waitForFunction(() => window.__atolye);
+      const r = page.locator('[data-panel="p:maison-berber"] [data-booking]');
       assert(await r.isVisible(), 'randevu demosu açılmadı');
       const before = await r.locator('[data-slots] button').count();
       await r.locator('input[name=svc][value=sakal]').check({ force: true });
       const after = await r.locator('[data-slots] button').count();
       assert(after < before, `süre uzayınca saat azalmadı (${before} → ${after})`);
-      await page.locator('[data-panel="urun"] [data-close]').click();
+      await page.locator('[data-panel="p:maison-berber"] [data-close]').click();
     });
 
-    await check('kurgu köşesi film ve önce/sonra, arcade oyun bağlantısı, deney cihazı ayar ve sonuç gösteriyor', async () => {
-      await page.goto(base + '?nesne=kurgu'); await page.waitForFunction(() => window.__atolye);
-      assert(await page.locator('[data-panel="kurgu"] video').isVisible(), 'film yok');
-      assert(await page.locator('[data-panel="kurgu"] [data-compare]').count() === 1, 'önce/sonra yok');
-      await page.goto(base + '?nesne=arcade'); await page.waitForFunction(() => window.__atolye);
-      assert(/efendi-games/.test(await page.locator('[data-panel="arcade"] a.live').getAttribute('href')), 'oyun bağlantısı yok');
-      await page.goto(base + '?nesne=deney'); await page.waitForFunction(() => window.__atolye);
-      await page.waitForFunction(() => /45[,.]41/.test(document.querySelector('[data-panel="deney"] [data-m="std"]')?.textContent ?? ''));
+    await check('film odasında Renk Dalgası filmi ve önce/sonra, oyun odasında oynama bağlantısı, araçlarda JPEG deneyi', async () => {
+      await page.goto(base + '?nesne=renk-dalgasi'); await page.waitForFunction(() => window.__atolye);
+      assert(await page.locator('[data-panel="p:renk-dalgasi"] video').isVisible(), 'film yok');
+      assert(await page.locator('[data-panel="p:renk-dalgasi"] [data-compare]').count() === 1, 'önce/sonra yok');
+      await page.goto(base + '?nesne=neon-galaksi'); await page.waitForFunction(() => window.__atolye);
+      assert(/efendi-games/.test(await page.locator('[data-panel="p:neon-galaksi"] a.live').first().getAttribute('href')), 'oyun bağlantısı yok');
+      await page.goto(base + '?nesne=jpeg-nicemleme'); await page.waitForFunction(() => window.__atolye);
+      await page.waitForFunction(() => /45[,.]41/.test(document.querySelector('[data-panel="p:jpeg-nicemleme"] [data-m="std"]')?.textContent ?? ''));
     });
 
     await check('arama: Türkçe karakter ve büyük/küçük harf farkı aynı sonucu veriyor', async () => {
@@ -356,8 +384,9 @@ try {
     const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
     await page.goto(base); await page.waitForFunction(() => window.__atolye);
-    await page.locator('[data-station="urun"]').focus(); await page.keyboard.press('Enter');
-    await page.waitForFunction(() => window.__atolye.state.openId === 'urun', null, { timeout: 15000 });
+    await page.goto(base + '?oda=urunler'); await page.waitForFunction(() => window.__atolye);
+    await page.locator('[data-station="p:maison-berber"]').focus(); await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.__atolye.state.openId === 'p:maison-berber', null, { timeout: 15000 });
     const c = await page.evaluate(() => window.__atolye.state.cam);
     assert(Math.abs(c.s - c.ts) < 1e-6 && Math.abs(c.x - c.tx) < 1e-6, 'hareketi azaltta kamera geçişi animasyonlu');
     await ctx.close();
@@ -377,7 +406,7 @@ try {
     const page = await ctx.newPage();
     await page.goto(base + 'atolye/');
     await page.locator('[data-station="kurgu"]').click();
-    await page.waitForURL(/projeler\/renk-dalgasi/);
+    await page.waitForURL(/projeler\/\?kategori=tasarim-video/);
     await ctx.close();
   });
   await check('dış demo ve kaynak bağlantıları yanıt veriyor', async () => {

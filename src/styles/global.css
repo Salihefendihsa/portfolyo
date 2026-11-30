@@ -2,8 +2,10 @@
 @import '@fontsource/atkinson-hyperlegible-next/latin-ext-400.css';
 @import '@fontsource/atkinson-hyperlegible-next/latin-700.css';
 @import '@fontsource/atkinson-hyperlegible-next/latin-ext-700.css';
-@import '@fontsource/tiny5/latin-400.css';
-@import '@fontsource/tiny5/latin-ext-400.css';
+@import '@fontsource/bricolage-grotesque/latin-700.css';
+@import '@fontsource/bricolage-grotesque/latin-ext-700.css';
+@import '@fontsource/bricolage-grotesque/latin-800.css';
+@import '@fontsource/bricolage-grotesque/latin-ext-800.css';
 @import '@fontsource/jetbrains-mono/latin-400.css';
 
 :root {
@@ -19,7 +21,8 @@
   --volt: #5ab4ff;
   --ok: #8fd18a;
   --body: 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif;
-  --pixel: 'Tiny5', 'Atkinson Hyperlegible Next', monospace;
+  /* Başlık yazısı (eski adıyla --pixel; artık piksel değil, yumuşak bir başlık yüzü) */
+  --pixel: 'Bricolage Grotesque', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
   --measure: 68ch;
   --gutter: clamp(16px, 4vw, 48px);
@@ -47,11 +50,12 @@ a { color: var(--paper); text-decoration-color: var(--lamp); text-underline-offs
 a:hover { color: var(--lamp); }
 :focus-visible { outline: 3px solid var(--volt); outline-offset: 3px; border-radius: 2px; }
 h1, h2, h3 { line-height: 1.15; margin: 0 0 0.5em; font-weight: 700; text-wrap: balance; }
+h1, h2 { font-family: var(--pixel); font-weight: 800; letter-spacing: -0.015em; }
 h1 { font-size: var(--step-3); }
 h2 { font-size: var(--step-2); }
 h3 { font-size: var(--step-1); }
 p { margin: 0 0 1em; max-width: var(--measure); }
-.pixel { font-family: var(--pixel); font-weight: 400; letter-spacing: 0.01em; }
+.pixel { font-family: var(--pixel); font-weight: 800; letter-spacing: -0.01em; }
 code, pre, kbd { font-family: var(--mono); font-size: 0.88em; }
 .wrap { width: min(1240px, 100%); margin-inline: auto; padding-inline: var(--gutter); }
 .narrow { width: min(820px, 100%); margin-inline: auto; padding-inline: var(--gutter); }

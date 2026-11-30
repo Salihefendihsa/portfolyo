@@ -1,10 +1,11 @@
 ---
-// Salih'in Atölyesi: ilk ekranın kendisi olan, oynanabilir piksel stüdyo.
+// Salih'in Atölyesi: ilk ekranın kendisi olan, oynanabilir çizim stüdyo. Her köşe bir kategoriyi ve içindeki bütün projeleri açar.
 import BookingLab from './BookingLab.astro';
 import JpegLab from './JpegLab.astro';
 import Compare from './Compare.astro';
+import ProjectPanel from './ProjectPanel.astro';
 import { type Lang } from '../lib/i18n';
-import { href, asset, bySlug, projects, site, stageLabel } from '../lib/data';
+import { href, asset, bySlug, projects, site, stageLabel, categoryOf, projectsIn, categories, imageOf, CAT_COLOR } from '../lib/data';
 
 interface Props { lang: Lang; page?: boolean }
 const { lang, page = false } = Astro.props;
@@ -28,37 +29,52 @@ add('arcade', 'media/neon-galaksi/kapak.webp');
 add('poster', 'media/renk-dalgasi/kadro.webp');
 add('ortak', imgOf(lead, (m: any) => m.mine && m.w >= m.h));
 
+// Köşe → kategori
+const CAT: Record<string, string> = { ortak: 'ortak', urun: 'urunler', kurgu: 'tasarim-video', deney: 'gelistirici', arcade: 'oyunlar', kitaplik: 'egitim', tezgah: 'musteri', yz: 'yapay-zeka' };
+const catName = (k: string) => categoryOf(CAT[k]).title[lang];
+const catCount = (k: string) => projectsIn(CAT[k]).length;
 const stations: Record<string, { name: string; verb: string }> = {
   'ortak-monitor': { name: T('Ortak çalışma masası', 'Shared work table'), verb: T('Bilgisayarı aç', 'Open the computer') },
   'ortak-defter': { name: T('Proje defteri', 'Project notebook'), verb: T('Proje defterini incele', 'Read the project notebook') },
-  'ortak-dosya': { name: T('Ortak proje dosyaları', 'Shared project files'), verb: T('Diğer ortak projelere bak', 'Browse other joint projects') },
-  urun: { name: T('Ürün masası', 'Product desk'), verb: T('Randevu demosunu aç', 'Open the booking demo') },
-  kurgu: { name: T('Kurgu köşesi', 'Editing corner'), verb: T('Filmi oynat', 'Play the film') },
-  arcade: { name: T('Arcade kabini', 'Arcade cabinet'), verb: T('Oyunu aç', 'Open the game') },
-  deney: { name: T('Deney cihazı', 'Experiment device'), verb: T('Deneyi çalıştır', 'Run the experiment') },
+  'ortak-dosya': { name: T('Ortak proje dosyaları', 'Shared project files'), verb: T('Ortak projeler odasına gir', 'Enter the joint projects room') },
+  urun: { name: catName('urun'), verb: T('Ürünler odasına gir', 'Enter the products room') },
+  kurgu: { name: catName('kurgu'), verb: T('Film ve web odasına gir', 'Enter the film & web room') },
+  arcade: { name: catName('arcade'), verb: T('Oyunlar odasına gir', 'Enter the games room') },
+  deney: { name: catName('deney'), verb: T('Araçlar odasına gir', 'Enter the tools room') },
+  kitaplik: { name: catName('kitaplik'), verb: T('Eğitim odasına gir', 'Enter the learning room') },
+  tezgah: { name: catName('tezgah'), verb: T('İşletmeler odasına gir', 'Enter the businesses room') },
+  yz: { name: catName('yz'), verb: T('Yapay zekâ odasına gir', 'Enter the AI room') },
 };
 const labelText: Record<string, string> = {
-  'ortak-monitor': lead ? `${T('Ortak çalışma masası', 'Shared work table')} · ${lead.title[lang]}` : T('Ortak çalışma masası', 'Shared work table'),
-  urun: `${T('Ürün masası', 'Product desk')} · ${product?.title[lang] ?? ''}`,
-  kurgu: `${T('Kurgu köşesi', 'Editing corner')} · ${film?.title[lang] ?? ''}`,
-  arcade: `Arcade · ${game?.title[lang] ?? ''}`,
-  deney: `${T('Deney', 'Experiment')} · JPEG`,
+  'ortak-monitor': `${catName('ortak')} · ${catCount('ortak')}`,
+  urun: `${catName('urun')} · ${catCount('urun')}`,
+  kurgu: `${catName('kurgu')} · ${catCount('kurgu')}`,
+  arcade: `${catName('arcade')} · ${catCount('arcade')}`,
+  deney: `${catName('deney')} · ${catCount('deney')}`,
+  kitaplik: `${catName('kitaplik')} · ${catCount('kitaplik')}`,
+  tezgah: `${catName('tezgah')} · ${catCount('tezgah')}`,
+  yz: `${catName('yz')} · ${catCount('yz')}`,
 };
+const catHref = (k: string) => href(lang, `projeler/?kategori=${CAT[k]}`);
 const fallbackHref: Record<string, string> = {
-  'ortak-monitor': lead ? href(lang, `projeler/${lead.slug}/`) : href(lang, 'projeler/?ortak=1'),
-  'ortak-defter': lead ? href(lang, `projeler/${lead.slug}/#katki`) : href(lang, 'projeler/?ortak=1'),
-  'ortak-dosya': href(lang, 'projeler/?ortak=1'),
-  urun: href(lang, 'deney-masasi/#randevu'), kurgu: href(lang, 'projeler/renk-dalgasi/#film'),
-  arcade: href(lang, 'projeler/neon-galaksi/'), deney: href(lang, 'deney-masasi/#jpeg'),
+  'ortak-monitor': lead ? href(lang, `projeler/${lead.slug}/`) : catHref('ortak'),
+  'ortak-defter': lead ? href(lang, `projeler/${lead.slug}/#katki`) : catHref('ortak'),
+  'ortak-dosya': catHref('ortak'),
+  urun: catHref('urun'), kurgu: catHref('kurgu'), arcade: catHref('arcade'), deney: catHref('deney'),
+  kitaplik: catHref('kitaplik'), tezgah: catHref('tezgah'), yz: catHref('yz'),
 };
 const stationIds = Object.keys(stations).filter((id) => lead || !id.startsWith('ortak'));
+const roomList = categories.map((c) => ({ id: c.id, title: c.title[lang], colors: CAT_COLOR[c.id] ?? ['#555', '#999'], items: projectsIn(c.id).map((p) => ({ slug: p.slug, title: p.title[lang] })) })).filter((r) => r.items.length);
+const projImages: Record<string, string> = {};
+for (const p of projects) { const im = imageOf(p); if (im) projImages[p.slug] = asset(im.src); }
 const cfg = {
-  lang, images, stations, groups: {},
+  lang, images, stations, rooms: roomList, projImages,
   t: {
-    tourIntro: T('Salih’in Atölyesi’ne hoş geldin. Buradaki her cihaz bir projemi açıyor. İlk olarak masadaki bilgisayarı deneyelim.', 'Welcome to Salih’s Workshop. Every device here opens one of my projects. Let’s try the computer on the table first.'),
+    tourIntro: T('Salih’in Atölyesi’ne hoş geldin. Buradaki her köşe bir kategorimi, içindeki bütün projeleri açıyor. İlk olarak masadaki bilgisayarı deneyelim.', 'Welcome to Salih’s Workshop. Every corner here opens one of my categories with all of its projects. Let’s try the computer on the table first.'),
     tourWalk: T('Güzel! Şimdi halının üstündeki ortak çalışma masasına, ışığı yanan bilgisayara yürü.', 'Nice! Now walk to the shared work table on the rug, to the computer that just lit up.'),
     tourNear: T('Bilgisayara geldin. Açıp ekibin ürününe bak.', 'You reached the computer. Open it to see the team’s product.'),
     tourOutro: T('Artık atölye senin. Kurgu masasında bir film izleyebilir veya arcade kabininde oynayabilirsin.', 'The workshop is yours now. Watch a film at the editing desk or play at the arcade cabinet.'),
+    allHint: T('Bütün projeler aşağıda kategori kategori.', 'Every project is below, category by category.'),
     hintKeys: T('Yürümek için W A S D veya yön tuşlarını kullan.', 'Use W A S D or the arrow keys to walk.'),
     hintMouse: T('Gitmek istediğin yere tıkla.', 'Click where you want to go.'),
     hintTouch: T('Yürümek istediğin yere dokun.', 'Tap where you want to walk.'),
@@ -66,11 +82,15 @@ const cfg = {
     hintClick: T('Bilgisayara tıkla.', 'Click the computer.'),
     hintTap: T('Alttaki düğmeye dokun.', 'Tap the button below.'),
     click: T('Tıkla', 'Click'),
+    hubName: T('Atölye', 'Workshop'),
+    openProject: T('İncele', 'Open'),
+    backHub: T('Atölyeye dön', 'Back to the workshop'),
+    outroHint: T('Köşelerdeki kapılar kategori odalarına açılıyor; her odada projeler tek tek duruyor.', 'The corners are doors to the category rooms; each room shows every project one by one.'),
   },
 };
 const back = T('Atölyeye dön', 'Back to the workshop');
 const other: Lang = lang === 'tr' ? 'en' : 'tr';
-const panelIds = [lead && 'ortak', product && 'urun', film?.video && 'kurgu', game && 'arcade', jpeg && 'deney'].filter(Boolean) as string[];
+const panelIds = roomList.map((r) => r.id);
 ---
 <div class={`atelier ${page ? 'is-page' : 'is-home'}`} data-atelier data-autofocus={page ? '1' : '0'}>
   <script type="application/json" data-cfg set:html={JSON.stringify(cfg)} />
@@ -88,8 +108,12 @@ const panelIds = [lead && 'ortak', product && 'urun', film?.video && 'kurgu', ga
     <img class="ws-poster" src={asset('media/atolye/oda.webp')} alt="" aria-hidden="true" width="1536" height="864" onerror="this.remove()" />
     <ul class="ws-hot" aria-label={T('Atölyedeki cihazlar', 'Devices in the workshop')}>
       {stationIds.map((id) => (
-        <li><a href={fallbackHref[id]} class="ws-spot" data-station={id} aria-label={`${stations[id].name}: ${stations[id].verb}`}><span class="ws-spot-text">{stations[id].name}: {stations[id].verb}</span></a></li>
+        <li><a href={fallbackHref[id]} class="ws-spot" data-station={id} data-room="hub" aria-label={`${stations[id].name}: ${stations[id].verb}`}><span class="ws-spot-text">{stations[id].name}: {stations[id].verb}</span></a></li>
       ))}
+      {roomList.map((r) => r.items.map((it) => (
+        <li hidden><a href={href(lang, `projeler/${it.slug}/`)} class="ws-spot" data-station={`p:${it.slug}`} data-room={r.id} aria-label={`${r.title}: ${it.title}`}><span class="ws-spot-text">{it.title}</span></a></li>
+      )))}
+      {roomList.map((r) => <li hidden><a href={href(lang, '')} class="ws-spot" data-station="kapi" data-room={r.id} aria-label={T('Atölyeye dön', 'Back to the workshop')}><span class="ws-spot-text">{T('Atölyeye dön', 'Back to the workshop')}</span></a></li>)}
     </ul>
     {Object.entries(labelText).filter(([id]) => stationIds.includes(id)).map(([id, text]) => (
       <span class={`ws-label ${id === 'ortak-monitor' ? 'is-ortak' : ''}`} data-label={id} aria-hidden="true">{text}</span>
@@ -102,8 +126,9 @@ const panelIds = [lead && 'ortak', product && 'urun', film?.video && 'kurgu', ga
     <div class="ws-hud">
       <div class="ws-plate" data-progress>
         <p class="ws-plate-name">{site.owner.name}</p>
+        <p class="ws-room"><span aria-hidden="true">📍</span> <span data-room-name>{T('Atölye', 'Workshop')}</span></p>
         <p class="ws-plate-prog">
-          <span>{T('Atölyeyi keşfet', 'Explore the workshop')}</span>
+          <span>{T('Gezilen odalar', 'Rooms visited')}</span>
           <b data-count>0/{panelIds.length}</b>
           <span class="segs" aria-hidden="true">{panelIds.map((g) => <i data-seg={g}></i>)}</span>
         </p>
@@ -127,12 +152,11 @@ const panelIds = [lead && 'ortak', product && 'urun', film?.video && 'kurgu', ga
           <a class="px-btn" href={href(lang, 'projeler/')}>{T('Projeleri listele', 'List projects')}</a>
         </div>
       </div>
-      <nav class="ws-chips" aria-label={T('Atölyede git', 'Go to')}>
-        {lead && <button type="button" data-go="ortak-monitor">{T('Ortak masa', 'Shared table')}</button>}
-        <button type="button" data-go="urun">{T('Ürünler', 'Products')}</button>
-        <button type="button" data-go="kurgu">{T('Kurgu', 'Editing')}</button>
-        <button type="button" data-go="arcade">{T('Oyun ve deney', 'Game & lab')}</button>
+      <nav class="ws-chips" aria-label={T('Odalar', 'Rooms')}>
+        <button type="button" data-go="hub">{T('Atölye', 'Workshop')}</button>
+        {roomList.map((r) => <button type="button" data-go={r.id}>{r.title} <b>{r.items.length}</b></button>)}
       </nav>
+      <a class="ws-all" href={href(lang, 'projeler/')}>{T('Klasik liste', 'Classic list')}</a>
       <p class="ws-hint" aria-hidden="true">
         <span data-for="keyboard">{T('W A S D / oklar: yürü · E: kullan · ?: yardım', 'W A S D / arrows: walk · E: use · ?: help')}</span>
         <span data-for="mouse">{T('Zemine tıkla: yürü · Cihaza tıkla: aç', 'Click the floor: walk · Click a device: open')}</span>
@@ -152,7 +176,8 @@ const panelIds = [lead && 'ortak', product && 'urun', film?.video && 'kurgu', ga
             <a href={href(lang, 'projeler/')}>{T('Projeleri listele', 'List projects')}</a>
             <a class="ws-card-lang" href={href(other, '')} hreflang={other} lang={other}><b>{lang.toUpperCase()}</b> / {other.toUpperCase()}</a>
           </p>
-          <p class="ws-card-note">{T('Klavye, fare ya da dokunmayla oynanır. Her cihaz bir projemi açar.', 'Play with keyboard, mouse or touch. Every device opens one of my projects.')}</p>
+          <p class="ws-card-note">{T(`Klavye, fare ya da dokunmayla oynanır. Atölyenin köşelerindeki kapılar ${roomList.length} odaya açılıyor; ${projects.length} projemin her biri kendi odasında.`, `Play with keyboard, mouse or touch. The doors in the workshop lead to ${roomList.length} rooms; each of my ${projects.length} projects stands in its own room.`)}</p>
+          <a class="ws-card-all" href={href(lang, 'projeler/')}>{T('Oynamadan bütün projeleri listele', 'List all projects without playing')}</a>
         </div>
       </div>
     )}
@@ -200,6 +225,7 @@ const panelIds = [lead && 'ortak', product && 'urun', film?.video && 'kurgu', ga
             </div>
           </section>
         ))}
+        <p class="acts"><button type="button" class="btn" data-room-link="ortak">{T(`Ortak projeler odasına gir (${catCount('ortak')})`, `Enter the joint projects room (${catCount('ortak')})`)}</button></p>
         <div data-tab="dosyalar" hidden>
           <h3>{T('Ortak projeler', 'Joint projects')}</h3>
           <ul class="files">
@@ -210,54 +236,8 @@ const panelIds = [lead && 'ortak', product && 'urun', film?.video && 'kurgu', ga
       </aside>
     )}
 
-    {product && (
-      <aside class="ws-panel" data-panel="urun" hidden aria-label={product.title[lang]}>
-        <div class="ws-panel-head">
-          <p class="ws-kicker">{T('Ürün masası', 'Product desk')} · {product.title[lang]}</p>
-          <button type="button" class="btn small ghost" data-close>{back} <kbd class="kb-only">Esc</kbd></button>
-        </div>
-        <BookingLab lang={lang} compact />
-        <p class="acts"><a class="btn small ghost" href={href(lang, `projeler/${product.slug}/`)}>{T('Ürünün hikâyesi', 'The product story')}</a> <a class="btn small ghost" href={href(lang, `projeler/${product.slug}/#film`)}>{T('Akışı izle', 'Watch the flow')}</a></p>
-      </aside>
-    )}
-
-    {film?.video && (
-      <aside class="ws-panel" data-panel="kurgu" hidden aria-label={film.title[lang]}>
-        <div class="ws-panel-head">
-          <p class="ws-kicker">{T('Kurgu köşesi', 'Editing corner')} · {film.title[lang]}</p>
-          <button type="button" class="btn small ghost" data-close>{back} <kbd class="kb-only">Esc</kbd></button>
-        </div>
-        <h2 tabindex="-1">{T('Bir sahne izle', 'Watch a scene')}</h2>
-        <div class="film-pair">
-          <video controls muted playsinline preload="none" poster={asset(film.video.poster)} width={film.video.w} height={film.video.h} data-autofocus><source src={asset(film.video.src)} type="video/mp4" />{film.video.webm && <source src={asset(film.video.webm)} type="video/webm" />}</video>
-          {film.sketch && <div><p class="dim">{T('Aynı karakterin önce tasarım kartı, sonra filmdeki hâli:', 'The same character on the design card, then in the film:')}</p><Compare lang={lang} sketch={film.sketch} id="cmp-atolye" /></div>}
-        </div>
-        <p class="acts"><a class="btn small ghost" href={href(lang, `projeler/${film.slug}/`)}>{T('Projenin hikâyesi', 'The project story')}</a></p>
-      </aside>
-    )}
-
-    {game && (
-      <aside class="ws-panel" data-panel="arcade" hidden aria-label={game.title[lang]}>
-        <div class="ws-panel-head">
-          <p class="ws-kicker">Arcade · {game.title[lang]}</p>
-          <button type="button" class="btn small ghost" data-close>{back} <kbd class="kb-only">Esc</kbd></button>
-        </div>
-        <h2 tabindex="-1">{game.title[lang]}</h2>
-        <img src={asset(game.cover.src)} alt={game.cover.alt[lang]} width={game.cover.w} height={game.cover.h} loading="lazy" />
-        <p>{game.summary[lang]}</p>
-        <p class="acts"><a class="btn live" href={game.primaryAction.href} target="_blank" rel="noopener" data-autofocus>{T('Oyunu oyna', 'Play the game')}<span class="visually-hidden"> ({T('yeni sekmede açılır', 'opens in a new tab')})</span></a> <a class="btn small ghost" href={href(lang, `projeler/${game.slug}/`)}>{T('Ayrıntılar', 'Details')}</a></p>
-      </aside>
-    )}
-
-    {jpeg && (
-      <aside class="ws-panel" data-panel="deney" hidden aria-label={jpeg.title[lang]}>
-        <div class="ws-panel-head">
-          <p class="ws-kicker">{T('Deney cihazı', 'Experiment device')}</p>
-          <button type="button" class="btn small ghost" data-close>{back} <kbd class="kb-only">Esc</kbd></button>
-        </div>
-        <JpegLab lang={lang} />
-      </aside>
-    )}
+    {projects.map((p) => <ProjectPanel lang={lang} p={p} />)}
+    <div class="ws-fade" aria-hidden="true"></div>
   </div>
 
   <dialog class="ws-help" aria-labelledby="help-h">
@@ -279,7 +259,7 @@ const panelIds = [lead && 'ortak', product && 'urun', film?.video && 'kurgu', ga
         <h3>{T('Dokunmatik', 'Touch')}</h3>
         <p><span class="pict tap"></span> {T('Yürümek istediğin yere dokun.', 'Tap where you want to walk.')}</p>
         <p>{T('Yakındaki cihaz için alttaki düğmeye dokun.', 'Tap the button below for the nearby device.')}</p>
-        <p>{T('Alttaki kısayollar: Ortak masa, Ürünler, Kurgu, Oyun ve deney.', 'Shortcuts below: Shared table, Products, Editing, Game & lab.')}</p>
+        <p>{T('Alttaki düğmelerle istediğin odaya doğrudan geç.', 'Use the buttons below to jump straight to any room.')}</p>
       </section>
     </div>
     <p class="dim">{T('Oynamak istemezsen bütün işler klasik listede de var.', 'If you don’t want to play, every piece is also in the classic list.')} <a href={href(lang, 'projeler/')}>{T('Projeleri listele', 'List projects')}</a></p>
@@ -305,44 +285,50 @@ const panelIds = [lead && 'ortak', product && 'urun', film?.video && 'kurgu', ga
   .ws-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
   :global(.atelier.ready) .ws-poster { display: none; }
 
-  .px-btn { display: inline-flex; align-items: center; gap: 0.35rem; font: inherit; font-weight: 700; font-size: 0.92rem; line-height: 1.1; min-height: 2.5rem; padding: 0.45rem 0.75rem; color: var(--pk); background: var(--pp); border: 2px solid var(--pk); border-radius: 3px; box-shadow: inset -2px -3px 0 var(--pp-2), 0 3px 0 var(--pk); text-decoration: none; cursor: pointer; white-space: nowrap; }
-  .px-btn:hover { background: #fff6e4; }
-  .px-btn:active { transform: translateY(2px); box-shadow: inset -2px -3px 0 var(--pp-2), 0 1px 0 var(--pk); }
+  .px-btn { display: inline-flex; align-items: center; gap: 0.4rem; font: inherit; font-weight: 700; font-size: 0.92rem; line-height: 1.1; min-height: 2.6rem; padding: 0.5rem 0.95rem; color: var(--pk); background: #fffaf1; border: 1px solid #00000014; border-radius: 999px; box-shadow: 0 6px 18px -8px #0007, 0 1px 0 #fff inset; text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .15s, box-shadow .15s, background .15s; }
+  .px-btn:hover { background: #fff; transform: translateY(-1px); box-shadow: 0 10px 22px -8px #0008; }
+  .px-btn:active { transform: translateY(1px); }
   .px-btn:focus-visible { outline: 3px solid var(--volt); outline-offset: 2px; }
-  .px-btn.primary { background: var(--lamp); box-shadow: inset -2px -3px 0 #c9802f, 0 3px 0 var(--pk); }
-  .px-btn.primary:hover { background: #f6b964; }
-  .px-btn.big { font-size: 1.15rem; min-height: 3.2rem; padding: 0.6rem 1.6rem; }
+  .px-btn.primary { color: #2a1606; background: linear-gradient(180deg, #ffc46e, #f39a3a); border-color: #0000; box-shadow: 0 10px 24px -10px #c46a12, 0 1px 0 #ffe2b0 inset; }
+  .px-btn.primary:hover { background: linear-gradient(180deg, #ffcf86, #f5a44a); }
+  .px-btn.big { font-size: 1.12rem; min-height: 3.3rem; padding: 0.7rem 1.8rem; }
 
   /* Üst gösterge: ad + keşif sayacı solda, düğmeler sağda */
   .ws-hud { position: absolute; z-index: 8; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem; padding: 12px clamp(12px, 2vw, 24px); pointer-events: none; transition: opacity 0.2s; }
   .ws-hud > * { pointer-events: auto; }
-  .ws-plate { background: var(--pp); color: var(--pk); border: 2px solid var(--pk); border-radius: 3px; box-shadow: 0 3px 0 var(--pk); padding: 0.4rem 0.7rem 0.45rem; }
+  .ws-plate { background: #fffaf1ee; color: var(--pk); border: 1px solid #00000010; border-radius: 16px; box-shadow: 0 10px 30px -12px #0008; padding: 0.5rem 0.85rem 0.55rem; backdrop-filter: blur(6px); }
   .ws-plate p { margin: 0; max-width: none; }
-  .ws-plate-name { font-family: var(--pixel); font-size: 1.25rem; line-height: 1; }
+  .ws-plate-name { font-family: var(--pixel); font-weight: 800; font-size: 1.15rem; line-height: 1; letter-spacing: -0.01em; }
   .ws-plate-prog { display: flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; font-weight: 700; margin-top: 0.25rem !important; }
   .ws-plate-prog b { font-family: var(--mono); font-size: 0.8rem; }
+  .ws-room { font-size: 0.82rem; font-weight: 700; color: #6b4a1f; margin-top: 0.15rem !important; }
+  .ws-fade { position: absolute; inset: 0; z-index: 20; background: #1b1722; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+  .ws-fade:global(.on) { opacity: 1; }
+  @media (min-width: 761px) { .ws-chips { flex-wrap: nowrap !important; max-width: calc(100vw - 2rem); overflow-x: auto; scrollbar-width: none; } .ws-chips button { font-size: 0.78rem !important; padding: 0.28rem 0.65rem !important; min-height: 2.2rem !important; flex: 0 0 auto; } }
+  .ws-chips button b { font-family: var(--mono); font-size: 0.72rem; background: #ffffff22; border-radius: 99px; padding: 0 0.35rem; margin-left: 0.15rem; }
+  .ws-chips button[aria-current='true'] { background: #fffaf1; color: var(--pk); }
   .segs { display: inline-flex; gap: 2px; }
-  .segs i { width: 12px; height: 8px; background: #3a3342; border: 1px solid var(--pk); }
+  .segs i { width: 12px; height: 6px; background: #d9cfbf; border-radius: 99px; }
   .segs i.on { background: var(--lamp); }
   [data-progress].done .segs i { background: var(--ok); }
   .ws-top { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.45rem; }
-  .ws-helpbtn .q { display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--pk); color: var(--pp); font-size: 0.85rem; }
+  .ws-helpbtn .q { display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--pk); color: #fffaf1; font-size: 0.8rem; }
   :global(.atelier.ready:not(.entered)) .ws-hud, :global(.atelier.ready:not(.entered)) .ws-bottom, :global(.atelier.ready:not(.entered)) .ws-label { opacity: 0; pointer-events: none; }
   :global(.atelier.ready:not(.entered)) .ws-hud > * { pointer-events: none; }
 
   /* Başlangıç kartı */
-  .ws-start { position: absolute; inset: 0; z-index: 12; display: grid; place-items: center; padding: 16px; background: radial-gradient(ellipse at 50% 45%, #1b172233, #1b1722bb); backdrop-filter: blur(1.5px); }
+  .ws-start { position: absolute; inset: 0; z-index: 12; display: grid; place-items: center; padding: 16px; background: radial-gradient(ellipse at 50% 45%, #1b172222, #1b1722aa); backdrop-filter: blur(3px); }
   .ws-start[hidden] { display: none; }
-  .ws-card { width: min(460px, 100%); text-align: center; background: var(--pp); color: var(--pk); border: 3px solid var(--pk); border-radius: 4px; box-shadow: 0 0 0 4px var(--pp), 0 0 0 7px var(--pk), 10px 12px 0 7px #0006; padding: 1.4rem 1.3rem 1.1rem; animation: card-in 0.45s cubic-bezier(.2,.9,.3,1.2); }
+  .ws-card { width: min(470px, 100%); text-align: center; background: linear-gradient(180deg, #fffaf1, #f6eddd); color: var(--pk); border: 1px solid #ffffff; border-radius: 26px; box-shadow: 0 30px 80px -20px #000a, 0 1px 0 #fff inset; padding: 1.6rem 1.4rem 1.2rem; animation: card-in 0.5s cubic-bezier(.2,.9,.3,1.15); }
   @keyframes card-in { from { transform: translateY(14px) scale(0.97); opacity: 0; } }
   .ws-card p { max-width: none; }
   .ws-card-kicker { margin: 0 0 0.3rem; font-weight: 700; font-size: 0.85rem; color: #8a5a2a; }
-  .ws-name { font-family: var(--pixel); font-weight: 400; font-size: clamp(2.3rem, 9vw, 3.1rem); line-height: 0.95; margin: 0 0 0.45rem; letter-spacing: 0.01em; }
+  .ws-name { font-family: var(--pixel); font-weight: 800; font-size: clamp(2.3rem, 9vw, 3.2rem); line-height: 0.98; margin: 0 0 0.45rem; letter-spacing: -0.025em; }
   .ws-role { margin: 0 0 0.7rem; color: #a4501f; font-weight: 700; }
   .ws-lead { margin: 0 auto 1.1rem; font-size: 1rem; line-height: 1.5; }
   .ws-card-row { display: flex; justify-content: center; align-items: center; gap: 1rem; margin: 1rem 0 0.6rem; font-weight: 700; }
   .ws-card-row a { color: var(--pk); }
-  .ws-card-lang { text-decoration: none; border: 2px solid var(--pk); border-radius: 3px; padding: 0.15rem 0.5rem; font-weight: 400; }
+  .ws-card-lang { text-decoration: none; border: 1px solid #0002; border-radius: 999px; padding: 0.2rem 0.65rem; font-weight: 400; }
   .ws-card-lang b { text-decoration: underline; }
   .ws-card-note { margin: 0; font-size: 0.85rem; color: #5b5160; }
 
@@ -356,18 +342,18 @@ const panelIds = [lead && 'ortak', product && 'urun', film?.video && 'kurgu', ga
   :global(.atelier:not(.ready)) .ws-spot-text { display: inline; }
   :global(.atelier:not(.ready)) .ws-bottom { display: none; }
   .ws-spot:focus-visible { outline: 3px solid var(--volt); outline-offset: 3px; }
-  .ws-label { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; white-space: nowrap; font-size: 0.8rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 3px; background: #1d1a22e0; color: var(--pp); border: 1px solid #0008; transition: opacity 0.2s; }
-  .ws-label.near { background: var(--pp); color: var(--pk); border-color: var(--pk); }
-  .ws-label.is-ortak { border-color: var(--volt); }
+  .ws-label { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; white-space: nowrap; font-size: 0.78rem; font-weight: 700; padding: 0.22rem 0.6rem; border-radius: 999px; background: #1d1a22d0; color: #fffaf1; box-shadow: 0 6px 16px -8px #000a; backdrop-filter: blur(4px); transition: opacity 0.2s; }
+  .ws-label.near { background: #fffaf1; color: var(--pk); }
+  .ws-label.is-ortak { box-shadow: 0 0 0 2px var(--volt), 0 6px 16px -8px #000a; }
   :global(.atelier.touring) .ws-label.is-ortak { animation: nudge 1.2s ease-in-out 3; }
   @keyframes nudge { 50% { filter: brightness(1.4); box-shadow: 0 0 0 5px #5ab4ff66; } }
-  .ws-sen { position: absolute; left: 0; top: 0; z-index: 4; font-family: var(--pixel); font-size: 1.1rem; padding: 0.05rem 0.5rem; background: var(--lamp); color: var(--ink); border: 2px solid var(--pk); border-radius: 3px; pointer-events: none; }
-  .ws-sen::after { content: ''; position: absolute; left: 50%; bottom: -8px; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--pk); border-bottom: 0; }
+  .ws-sen { position: absolute; left: 0; top: 0; z-index: 4; font-family: var(--pixel); font-weight: 800; font-size: 0.95rem; padding: 0.15rem 0.6rem; background: linear-gradient(180deg, #ffc46e, #f39a3a); color: #2a1606; border-radius: 999px; box-shadow: 0 6px 14px -6px #0008; pointer-events: none; }
+  .ws-sen::after { content: ''; position: absolute; left: 50%; bottom: -6px; margin-left: -5px; border: 5px solid transparent; border-top-color: #f39a3a; border-bottom: 0; }
   .ws-ring { position: absolute; left: 0; top: 0; width: 28px; height: 14px; border: 3px solid #fff6e4; border-radius: 50%; pointer-events: none; animation: ring 0.6s ease-out forwards; }
   @keyframes ring { from { opacity: 1; scale: 0.4; } to { opacity: 0; scale: 1.3; } }
-  .ws-prompt { position: absolute; left: 0; top: 0; z-index: 5; margin: 0; padding: 0.3rem 0.65rem; background: var(--pp); color: var(--pk); border: 2px solid var(--pk); box-shadow: 0 3px 0 var(--pk); font-weight: 700; font-size: 0.95rem; border-radius: 3px; pointer-events: none; white-space: nowrap; }
+  .ws-prompt { position: absolute; left: 0; top: 0; z-index: 5; margin: 0; padding: 0.35rem 0.75rem; background: #fffaf1; color: var(--pk); border-radius: 999px; box-shadow: 0 10px 24px -10px #000a; font-weight: 700; font-size: 0.92rem; pointer-events: none; white-space: nowrap; }
   .ws-prompt :global(kbd) { display: inline-block; min-width: 1.4em; text-align: center; padding: 0 0.3em; border: 2px solid var(--ink); border-radius: 4px; font-family: var(--mono); }
-  .ws-pointer { position: absolute; left: 0; top: 0; z-index: 6; display: flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.6rem; background: var(--volt); color: var(--pk); border: 2px solid var(--pk); border-radius: 3px; font: inherit; font-weight: 700; font-size: 0.9rem; min-height: 2.6rem; cursor: pointer; box-shadow: 0 3px 0 var(--pk); white-space: nowrap; animation: bob 0.9s ease-in-out infinite; }
+  .ws-pointer { position: absolute; left: 0; top: 0; z-index: 6; display: flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.8rem; background: linear-gradient(180deg, #8fd4ff, #4aa8f0); color: #06213a; border: 0; border-radius: 999px; font: inherit; font-weight: 800; font-size: 0.9rem; min-height: 2.6rem; cursor: pointer; box-shadow: 0 10px 24px -8px #1a5d97; white-space: nowrap; animation: bob 0.9s ease-in-out infinite; }
   .ws-pointer[data-dir='right']::after { content: '▶'; }
   .ws-pointer[data-dir='left']::before { content: '◀'; }
   .ws-pointer[data-dir='up']::before { content: '▲'; }
@@ -377,9 +363,9 @@ const panelIds = [lead && 'ortak', product && 'urun', film?.video && 'kurgu', ga
   /* Alt yığın: eylem düğmesi, rehber kutusu ya da kısayollar */
   .ws-bottom { position: absolute; z-index: 9; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 12px max(12px, env(safe-area-inset-bottom)); pointer-events: none; transition: opacity 0.2s; }
   .ws-bottom > * { pointer-events: auto; }
-  .ws-action { font: inherit; font-weight: 700; font-size: 1.05rem; min-height: 3.2rem; padding: 0.6rem 1.4rem; border-radius: 3px; border: 2px solid var(--pk); background: var(--lamp); color: var(--ink); box-shadow: inset -2px -3px 0 #c9802f, 0 4px 0 var(--pk); }
-  .ws-dialog { position: relative; width: min(640px, 100%); padding: 1rem 1.1rem 0.85rem; background: var(--pp); color: var(--pk); border: 3px solid var(--pk); border-radius: 4px; box-shadow: 0 0 0 3px var(--pp), 0 0 0 6px var(--pk), 0 10px 0 6px #0005; margin: 14px 6px 6px; }
-  .ws-dialog-name { position: absolute; top: -15px; left: 14px; font-family: var(--pixel); font-size: 1rem; line-height: 1; padding: 0.25rem 0.6rem; background: #a4501f; color: var(--pp); border: 2px solid var(--pk); border-radius: 3px; }
+  .ws-action { font: inherit; font-weight: 800; font-size: 1.05rem; min-height: 3.2rem; padding: 0.65rem 1.5rem; border-radius: 999px; border: 0; background: linear-gradient(180deg, #ffc46e, #f39a3a); color: #2a1606; box-shadow: 0 12px 26px -10px #c46a12; }
+  .ws-dialog { position: relative; width: min(640px, 100%); padding: 1.1rem 1.2rem 0.95rem; background: linear-gradient(180deg, #fffaf1f5, #f6eddcf5); color: var(--pk); border: 1px solid #fff; border-radius: 22px; box-shadow: 0 24px 60px -20px #000c; margin: 16px 6px 6px; backdrop-filter: blur(8px); }
+  .ws-dialog-name { position: absolute; top: -13px; left: 18px; font-family: var(--pixel); font-weight: 800; font-size: 0.9rem; line-height: 1; padding: 0.35rem 0.75rem; background: #1d1a22; color: #fffaf1; border-radius: 999px; box-shadow: 0 6px 14px -6px #0009; }
   .ws-dialog::after { content: '▼'; position: absolute; right: 12px; bottom: 6px; font-size: 0.7rem; color: #a4501f; animation: blink 1s steps(2) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
   .ws-dialog-text { margin: 0.2rem 0 0.35rem; font-weight: 700; font-size: 1.05rem; line-height: 1.45; max-width: none; }
@@ -387,8 +373,10 @@ const panelIds = [lead && 'ortak', product && 'urun', film?.video && 'kurgu', ga
   .ws-dialog-hint:empty { display: none; }
   .ws-dialog-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .ws-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
-  .ws-chips button { font: inherit; font-weight: 700; font-size: 0.9rem; min-height: 2.6rem; padding: 0.4rem 0.8rem; color: var(--pp); background: #1d1a22e6; border: 2px solid #0009; border-radius: 3px; box-shadow: 0 3px 0 #0008; cursor: pointer; }
-  .ws-chips button:hover { background: #2a2532; }
+  .ws-chips button { font: inherit; font-weight: 700; font-size: 0.86rem; min-height: 2.5rem; padding: 0.35rem 0.85rem; color: #fffaf1; background: #1d1a22c8; border: 1px solid #ffffff22; border-radius: 999px; box-shadow: 0 8px 20px -10px #000c; cursor: pointer; backdrop-filter: blur(6px); }
+  .ws-chips button:hover { background: #2a2532e6; }
+  .ws-all { color: #fffaf1; font-weight: 700; font-size: 0.85rem; text-shadow: 0 1px 6px #000; text-decoration: underline; text-underline-offset: 3px; }
+  .ws-card-all { display: inline-block; margin-top: 0.7rem; font-weight: 700; font-size: 0.9rem; color: #8a4a12; }
   .ws-chips button:focus-visible { outline: 3px solid var(--volt); outline-offset: 2px; }
   .ws-hint { margin: 0; font-size: 0.82rem; font-weight: 700; color: var(--pp); text-shadow: 0 1px 0 #000, 0 0 6px #000; max-width: none; }
   .ws-hint span { display: none; }
@@ -398,18 +386,18 @@ const panelIds = [lead && 'ortak', product && 'urun', film?.video && 'kurgu', ga
   :global(.atelier.is-open) .ws-bottom > * { pointer-events: none; }
   @media (min-width: 761px) and (orientation: landscape) { .ws-bottom { align-items: flex-start; padding-left: clamp(16px, 3vw, 40px); } .ws-dialog { width: min(560px, 42vw); } }
   @media (min-width: 761px) { :global(.atelier.is-open) .ws-hud { opacity: 0; pointer-events: none; } :global(.atelier.is-open) .ws-hud > * { pointer-events: none; } }
-  .ws-panel { position: absolute; z-index: 10; top: 0; right: 0; bottom: 0; width: min(46%, 640px); overflow-y: auto; padding: 1rem clamp(1rem, 2vw, 1.5rem) 2rem; background: var(--ink-2); border-left: 1px solid var(--line); box-shadow: -20px 0 40px #00000066; animation: slide 0.35s ease-out; }
+  :global(.ws-panel) { position: absolute; z-index: 10; top: 12px; right: 12px; bottom: 12px; width: min(46%, 640px); overflow-y: auto; padding: 1rem clamp(1rem, 2vw, 1.5rem) 2rem; background: #1e1a26f5; border: 1px solid #ffffff14; border-radius: 22px; box-shadow: -20px 0 60px #0008; animation: slide 0.35s ease-out; backdrop-filter: blur(10px); }
   @keyframes slide { from { transform: translateX(30px); opacity: 0; } }
-  .ws-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; position: sticky; top: -1rem; background: var(--ink-2); padding-block: 0.6rem; z-index: 2; }
-  .ws-kicker { margin: 0; color: var(--lamp); font-weight: 700; font-size: 0.92rem; }
-  .ws-panel section { padding: 0; }
-  .ws-panel h2 { font-size: var(--step-2); margin: 0.2rem 0 0.4rem; outline: none; }
-  .ws-panel h3 { font-size: 1rem; color: var(--lamp); margin: 1rem 0 0.3rem; }
-  .ws-panel img, .ws-panel video { border-radius: 8px; border: 1px solid var(--line); width: 100%; margin: 0.5rem 0; }
-  .ws-panel :global(.exp) { padding: 0; background: none; border: 0; margin: 0; }
-  .ws-panel :global(.exp h2) { font-size: 1.3rem; }
-  .ws-panel :global(.bk-grid) { grid-template-columns: 1fr; }
-  .ws-panel :global(.panes) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :global(.ws-panel-head) { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; position: sticky; top: -1rem; background: var(--ink-2); padding-block: 0.6rem; z-index: 2; }
+  :global(.ws-kicker) { margin: 0; color: var(--lamp); font-weight: 700; font-size: 0.92rem; }
+  :global(.ws-panel section) { padding: 0; }
+  :global(.ws-panel h2) { font-size: var(--step-2); margin: 0.2rem 0 0.4rem; outline: none; }
+  :global(.ws-panel h3) { font-size: 1rem; color: var(--lamp); margin: 1rem 0 0.3rem; }
+  :global(.ws-panel img), :global(.ws-panel video) { border-radius: 8px; border: 1px solid var(--line); width: 100%; margin: 0.5rem 0; }
+  :global(.ws-panel .exp) { padding: 0; background: none; border: 0; margin: 0; }
+  :global(.ws-panel .exp h2) { font-size: 1.3rem; }
+  :global(.ws-panel .bk-grid) { grid-template-columns: 1fr; }
+  :global(.ws-panel .panes) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .team-together { font-size: 1.05rem; }
   .seg { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; padding: 3px; border: 1px solid var(--line); border-radius: 999px; margin: 0.3rem 0 0.4rem; }
   .seg button { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 0.45rem 0.9rem; min-height: 2.5rem; background: transparent; color: var(--paper-dim); cursor: pointer; }
@@ -418,11 +406,11 @@ const panelIds = [lead && 'ortak', product && 'urun', film?.video && 'kurgu', ga
   .files { list-style: none; padding: 0; display: grid; gap: 0.4rem; }
   .files button { width: 100%; text-align: left; font: inherit; color: var(--paper); background: #100e16; border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem 0.8rem; cursor: pointer; display: grid; }
   .files span { color: var(--paper-dim); font-size: 0.9rem; }
-  .acts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+  :global(.acts) { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
   .film-pair { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
   .film-pair video { aspect-ratio: 540 / 960; }
-  .kb-only { display: none; font-family: var(--mono); font-size: 0.75rem; border: 1px solid currentColor; border-radius: 3px; padding: 0 0.25rem; margin-left: 0.3rem; }
-  :global(.atelier[data-input='keyboard']) .kb-only { display: inline-block; }
+  :global(.kb-only) { display: none; font-family: var(--mono); font-size: 0.75rem; border: 1px solid currentColor; border-radius: 3px; padding: 0 0.25rem; margin-left: 0.3rem; }
+  :global(.atelier[data-input='keyboard']) :global(.kb-only) { display: inline-block; }
 
   .ws-help { width: min(760px, calc(100vw - 24px)); border: 1px solid var(--line); border-radius: 12px; background: var(--ink-2); color: var(--paper); padding: 1.2rem 1.4rem; }
   .ws-help::backdrop { background: #0a0810cc; }
@@ -446,20 +434,22 @@ const panelIds = [lead && 'ortak', product && 'urun', film?.video && 'kurgu', ga
     .ws-top { gap: 0.35rem; }
     .ws-top .px-btn { min-height: 2.5rem; padding: 0.35rem 0.6rem; font-size: 0.85rem; }
     .ws-helpbtn .lbl { display: none; }
+    .ws-lang { display: none; }
     .ws-label { font-size: 0.72rem; }
     .ws-card { padding: 1.2rem 1rem 1rem; }
     .ws-lead { font-size: 0.95rem; }
     .ws-dialog { margin: 14px 0 4px; padding: 0.9rem 0.85rem 0.75rem; }
     .ws-dialog-text { font-size: 0.98rem; }
     .ws-dialog-acts .px-btn { min-height: 2.6rem; font-size: 0.88rem; }
-    .ws-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
-    .ws-panel { position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 82svh; border-left: 0; border-top: 1px solid var(--line); border-radius: 14px 14px 0 0; animation-name: rise; }
+    .ws-chips { display: flex; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; width: 100%; padding-bottom: 4px; scrollbar-width: none; }
+    .ws-chips button { flex: 0 0 auto; }
+    :global(.ws-panel) { position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 84svh; border-radius: 22px 22px 0 0; animation-name: rise; }
     @keyframes rise { from { transform: translateY(40px); opacity: 0; } }
     .film-pair { grid-template-columns: 1fr; }
     .film-pair video { max-height: 50svh; width: auto; margin-inline: auto; }
     .help-grid { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .ws-panel, .ws-ring, .ws-label, .ws-card, .ws-pointer, .ws-dialog::after { animation: none !important; }
+    :global(.ws-panel), .ws-ring, .ws-label, .ws-card, .ws-pointer, .ws-dialog::after { animation: none !important; }
   }
 </style>

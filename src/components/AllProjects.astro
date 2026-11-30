@@ -1,0 +1,48 @@
+---
+// Ana sayfada atölyenin hemen altında: bütün projeler, kategori kategori.
+import ProjectCard from './ProjectCard.astro';
+import { type Lang } from '../lib/i18n';
+import { href, categories, projectsIn, projects, CAT_COLOR } from '../lib/data';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = (tr: string, en: string) => (lang === 'tr' ? tr : en);
+const cats = categories.map((c) => ({ ...c, list: projectsIn(c.id) })).filter((c) => c.list.length);
+---
+<section class="all" id="tum-projeler" aria-labelledby="tum-h">
+  <div class="wrap">
+    <header class="all-head">
+      <h2 id="tum-h">{T('Bütün projelerim', 'All my projects')} <span>{projects.length}</span></h2>
+      <p>{T('Müşteri işlerinden ortak ürünlere, oyunlardan ders ödevlerine kadar yaptığım her şey, kategori kategori. Bir karta dokununca projenin hikâyesi, ekranları ve varsa canlı demosu açılır.', 'Everything I have built, category by category: client work, joint products, games and coursework. Open a card for the story, the screens and a live demo where there is one.')}</p>
+      <nav class="all-nav" aria-label={T('Kategoriler', 'Categories')}>
+        {cats.map((c) => <a href={`#kat-${c.id}`} style={`--c1:${CAT_COLOR[c.id]?.[0]};--c2:${CAT_COLOR[c.id]?.[1]}`}>{c.title[lang]} <b>{c.list.length}</b></a>)}
+      </nav>
+    </header>
+    {cats.map((c) => (
+      <section class="cat" id={`kat-${c.id}`} aria-labelledby={`kat-h-${c.id}`} style={`--c1:${CAT_COLOR[c.id]?.[0]};--c2:${CAT_COLOR[c.id]?.[1]}`}>
+        <div class="cat-head">
+          <h3 id={`kat-h-${c.id}`}>{c.title[lang]} <span>{c.list.length}</span></h3>
+          <p>{c.line[lang]}</p>
+        </div>
+        <ul class="grid">{c.list.map((p) => <ProjectCard lang={lang} p={p} />)}</ul>
+      </section>
+    ))}
+    <p class="all-foot"><a class="btn ghost" href={href(lang, 'projeler/')}>{T('Arama ve filtrelerle listele', 'Search and filter the list')}</a></p>
+  </div>
+</section>
+
+<style>
+  .all { padding-block: clamp(2rem, 5vw, 4rem); background: linear-gradient(#1b1622, var(--ink) 40%); }
+  .all-head h2 { font-size: var(--step-3); margin: 0 0 0.4rem; display: flex; align-items: baseline; gap: 0.6rem; }
+  .all-head h2 span, .cat-head h3 span { font-family: var(--mono); font-size: 0.95rem; color: var(--ink); background: var(--lamp); border-radius: 999px; padding: 0.05rem 0.6rem; }
+  .all-head > p { max-width: 62ch; color: var(--paper-dim); margin-bottom: 1rem; }
+  .all-nav { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
+  .all-nav a { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.8rem; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 0.92rem; color: #fff; background: linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: 0 2px 0 #0006; }
+  .all-nav a b { font-family: var(--mono); font-size: 0.78rem; background: #0003; border-radius: 999px; padding: 0 0.4rem; }
+  .all-nav a:focus-visible { outline: 3px solid var(--volt); outline-offset: 2px; }
+  .cat { margin-top: clamp(1.8rem, 4vw, 3rem); scroll-margin-top: 1rem; }
+  .cat-head { border-left: 5px solid var(--c2); padding-left: 0.8rem; margin-bottom: 1rem; }
+  .cat-head h3 { font-size: var(--step-2); margin: 0 0 0.15rem; display: flex; align-items: center; gap: 0.5rem; }
+  .cat-head p { margin: 0; color: var(--paper-dim); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+  .all-foot { margin-top: 2rem; }
+</style>

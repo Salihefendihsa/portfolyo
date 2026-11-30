@@ -20,21 +20,43 @@
   },
   "categories": [
     {
-      "id": "urunler",
+      "id": "musteri",
       "title": {
-        "tr": "İşletme yazılımları ve ürünler",
-        "en": "Business software and products"
+        "tr": "İşletmeler için yaptıklarım",
+        "en": "Built for businesses"
       },
       "line": {
-        "tr": "Belirli bir kullanıcının günlük işini çözen uygulamalar.",
-        "en": "Apps that solve someone's daily work."
+        "tr": "Gerçek işletmelerin siparişini, randevusunu ve sahasını yöneten sistemler.",
+        "en": "Systems that run real businesses’ orders, bookings and field work."
+      }
+    },
+    {
+      "id": "urunler",
+      "title": {
+        "tr": "Kendi ürünlerim",
+        "en": "My own products"
+      },
+      "line": {
+        "tr": "Kendi fikrimle başlatıp geliştirdiğim işletme yazılımları.",
+        "en": "Business software I started and build myself."
+      }
+    },
+    {
+      "id": "ortak",
+      "title": {
+        "tr": "Ortak projeler",
+        "en": "Joint projects"
+      },
+      "line": {
+        "tr": "Ekip arkadaşlarımla birlikte geliştirdiğimiz ürünler; her birinde benim payım ayrıca yazıyor.",
+        "en": "Products built with teammates; my own part is written out on each."
       }
     },
     {
       "id": "yapay-zeka",
       "title": {
-        "tr": "Yapay zekâ ve karar destek",
-        "en": "AI and decision support"
+        "tr": "Yapay zekâ",
+        "en": "AI"
       },
       "line": {
         "tr": "Bir girdiyi analiz eden, öneri üreten ya da kararı kolaylaştıran işler.",
@@ -42,47 +64,47 @@
       }
     },
     {
-      "id": "gelistirici",
+      "id": "oyunlar",
       "title": {
-        "tr": "Geliştirici araçları ve otomasyon",
-        "en": "Developer tools and automation"
+        "tr": "Oyunlar",
+        "en": "Games"
       },
       "line": {
-        "tr": "Kütüphaneler, kendi kendine çalışan iş akışları ve tekrar kullanılabilir araçlar.",
-        "en": "Libraries, self-running workflows and reusable tools."
+        "tr": "Tarayıcıda oynanan 3D oyunlardan ilk C# oyunlarıma kadar.",
+        "en": "From 3D browser games to my first C# games."
       }
     },
     {
       "id": "tasarim-video",
       "title": {
-        "tr": "Tasarım, video ve 3D",
-        "en": "Design, video and 3D"
+        "tr": "Film, tasarım ve web",
+        "en": "Film, design and web"
       },
       "line": {
-        "tr": "Ekranda görülen çıktı: film, karakter, sahne ve arayüz tasarımı.",
-        "en": "Output you can see: film, characters, scenes and interface design."
+        "tr": "Koddan üretilen filmler, sinematik siteler ve arayüz tasarımı.",
+        "en": "Films rendered from code, cinematic sites and interface design."
+      }
+    },
+    {
+      "id": "gelistirici",
+      "title": {
+        "tr": "Araçlar ve deneyler",
+        "en": "Tools and experiments"
+      },
+      "line": {
+        "tr": "Kütüphaneler, otomasyonlar ve bir fikri ölçerek denediğim çalışmalar.",
+        "en": "Libraries, automations and work where I measure an idea."
       }
     },
     {
       "id": "egitim",
       "title": {
-        "tr": "Eğitim ve etkileşimli anlatımlar",
-        "en": "Learning and interactive explainers"
+        "tr": "Eğitim ve ders ödevleri",
+        "en": "Coursework and learning"
       },
       "line": {
-        "tr": "Bir konuyu deneyerek anlamaya yarayan çalışmalar.",
-        "en": "Work that helps you understand a topic by trying it."
-      }
-    },
-    {
-      "id": "oyun-deney",
-      "title": {
-        "tr": "Oyunlar ve deneyler",
-        "en": "Games and experiments"
-      },
-      "line": {
-        "tr": "Oyunlar, tek bir mekanizmayı sınayan küçük çalışmalar ve ders alıştırmaları.",
-        "en": "Games, small pieces that test one mechanism, and course exercises."
+        "tr": "Üniversitede yazdığım ödevler, laboratuvar çalışmaları ve ilk denemeler.",
+        "en": "Assignments, lab work and first attempts from university."
       }
     }
   ],

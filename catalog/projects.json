@@ -624,7 +624,7 @@
     "slug": "neon-galaksi",
     "status": "published",
     "featured": null,
-    "category": "oyun-deney",
+    "category": "oyunlar",
     "tags": [
       "three.js",
       "Capacitor",
@@ -742,6 +742,45 @@
         "caption": {
           "tr": "Oyun içinden bir ekran.",
           "en": "An in-game screen."
+        }
+      },
+      {
+        "src": "media/neon-galaksi/yeni-menu.webp",
+        "w": 1600,
+        "h": 900,
+        "alt": {
+          "tr": "Neon ızgaralı uzay manzarası önünde NEON GALAKSİ logosu, zorluk seçimi ve OYNA, HANGAR, GÖREVLER gibi menü düğmeleri.",
+          "en": "The NEON GALAKSİ logo over a neon-grid space scene, with difficulty choice and menu buttons such as PLAY, HANGAR and MISSIONS."
+        },
+        "caption": {
+          "tr": "Ana menü: zorluk seçimi, oyuncu seviyesi ve kredi.",
+          "en": "Main menu: difficulty, player level and credits."
+        }
+      },
+      {
+        "src": "media/neon-galaksi/yeni-oyun.webp",
+        "w": 1600,
+        "h": 900,
+        "alt": {
+          "tr": "Oyuncu gemisi ateş ederken ekranda \"KATLİAM!\" yazısı, sol üstte skor ve kombo, sol altta can, kalkan ve hız çubukları.",
+          "en": "The player ship firing with \"KATLİAM!\" on screen, score and combo top left, health, shield and speed bars bottom left."
+        },
+        "caption": {
+          "tr": "Oyun içi: dalga hâlinde gelen düşmanlar, kombo ve skor.",
+          "en": "In game: enemy waves, combo and score."
+        }
+      },
+      {
+        "src": "media/neon-galaksi/yeni-boss.webp",
+        "w": 1600,
+        "h": 900,
+        "alt": {
+          "tr": "Üstte \"ANA GEMİ · XERATH\" can çubuğu, ortada kalkanlı mor bir düşman, altta oyuncu gemisi.",
+          "en": "A \"ANA GEMİ · XERATH\" health bar at the top, a shielded purple enemy in the middle and the player ship below."
+        },
+        "caption": {
+          "tr": "Ana gemi (boss) savaşı başladığında üstte can çubuğu çıkıyor.",
+          "en": "When the mothership (boss) fight starts, its health bar appears at the top."
         }
       }
     ],
@@ -992,7 +1031,7 @@
     "slug": "jpeg-nicemleme",
     "status": "published",
     "featured": null,
-    "category": "egitim",
+    "category": "gelistirici",
     "tags": [
       "Python",
       "NumPy",
@@ -1142,7 +1181,7 @@
   },
   {
     "slug": "profil-uretici",
-    "status": "published",
+    "status": "hidden",
     "featured": null,
     "category": "gelistirici",
     "tags": [
@@ -1542,7 +1581,7 @@
     "slug": "web-tasarim-laboratuvari",
     "status": "published",
     "featured": null,
-    "category": "tasarim-video",
+    "category": "egitim",
     "tags": [
       "React",
       "TypeScript",
@@ -1601,6 +1640,32 @@
           "tr": "Mobil kırılım noktasında aynı sayfa.",
           "en": "The same page at the mobile breakpoint."
         }
+      },
+      {
+        "src": "media/web-tasarim/yeni-lab4-portfolyo.webp",
+        "w": 1280,
+        "h": 800,
+        "alt": {
+          "tr": "Lab 4 portfolyo sayfasının üstü: baş harfli profil dairesi, ad, kısa tanıtım ve LinkedIn/Instagram düğmeleri.",
+          "en": "Top of the Lab 4 portfolio page: an initials avatar, name, short intro and LinkedIn/Instagram buttons."
+        },
+        "caption": {
+          "tr": "Lab 4: Tailwind ile yapılmış portfolyo sayfası, altta sayfa geçiş çubuğu.",
+          "en": "Lab 4: the portfolio page built with Tailwind, with the page switcher at the bottom."
+        }
+      },
+      {
+        "src": "media/web-tasarim/yeni-lab4-ui-kit-koyu.webp",
+        "w": 1280,
+        "h": 800,
+        "alt": {
+          "tr": "Koyu temada UI Kit sayfası: renk, boyut ve devre dışı buton varyantları.",
+          "en": "The UI Kit page in dark mode: colour, size and disabled button variants."
+        },
+        "caption": {
+          "tr": "Lab 4: UI Kit sayfası koyu temada; bileşenler yalnızca Tailwind sınıflarıyla stillendi.",
+          "en": "Lab 4: the UI Kit page in dark mode; the components are styled only with Tailwind classes."
+        }
       }
     ],
     "story": {
@@ -1650,7 +1715,7 @@
     "slug": "ortak-cuzdan",
     "status": "published",
     "featured": null,
-    "category": "urunler",
+    "category": "egitim",
     "tags": [
       "JavaScript",
       "localStorage",
@@ -1899,7 +1964,7 @@
     "slug": "coklu-cevirmen",
     "status": "published",
     "featured": null,
-    "category": "oyun-deney",
+    "category": "gelistirici",
     "tags": [
       "C#",
       "WPF",
@@ -2059,124 +2124,10 @@
     }
   },
   {
-    "slug": "ntp-alistirmalari",
-    "status": "published",
-    "featured": null,
-    "category": "oyun-deney",
-    "tags": [
-      "C#",
-      "WinForms",
-      "Konsol"
-    ],
-    "stage": "ders",
-    "year": 2024,
-    "repos": [
-      {
-        "name": "mayinTarlasi",
-        "id": 895105156
-      },
-      {
-        "name": "proje2_flippybird",
-        "id": 880727109
-      },
-      {
-        "name": "arabaYarisi",
-        "id": 895111536
-      }
-    ],
-    "title": {
-      "tr": "İlk C# Oyunları (2024)",
-      "en": "First C# Games (2024)"
-    },
-    "summary": {
-      "tr": "Nesne tabanlı programlama dersinde yazdığım ilk küçük oyunlar: mayın tarlası, zıplayan kuş ve iki kişilik yarış.",
-      "en": "The first small games I wrote in an object-oriented programming course: minesweeper, a flapping bird and a two-player race."
-    },
-    "stageNote": {
-      "tr": "Ders alıştırmaları; README'leri yok.",
-      "en": "Course exercises; they have no READMEs."
-    },
-    "cover": null,
-    "primaryAction": {
-      "type": "code",
-      "href": "https://github.com/Salihefendihsa/mayinTarlasi",
-      "label": {
-        "tr": "Mayın tarlasının kodu",
-        "en": "Minesweeper code"
-      }
-    },
-    "links": [
-      {
-        "type": "source",
-        "href": "https://github.com/Salihefendihsa/proje2_flippybird",
-        "label": {
-          "tr": "Zıplayan kuş",
-          "en": "Flapping bird"
-        }
-      },
-      {
-        "type": "source",
-        "href": "https://github.com/Salihefendihsa/arabaYarisi",
-        "label": {
-          "tr": "Yarış",
-          "en": "Race"
-        }
-      }
-    ],
-    "story": {
-      "who": {
-        "tr": "Ders kapsamında.",
-        "en": "For a course."
-      },
-      "flow": {
-        "tr": "15×15 alanda 30 mayın, yerçekimli zıplama ve A/L tuşlarıyla iki kişilik yarış.",
-        "en": "30 mines on a 15×15 grid, gravity-based flapping, and a two-player race on the A and L keys."
-      },
-      "contribution": {
-        "tr": "Kodun tamamı.",
-        "en": "All code."
-      },
-      "evidence": {
-        "tr": "Depolardaki kaynak dosyalar (Ekim–Kasım 2024).",
-        "en": "Source files in the repos (October–November 2024)."
-      },
-      "now": {
-        "tr": "Kod incelenebilir.",
-        "en": "The code can be reviewed."
-      }
-    },
-    "related": [
-      {
-        "slug": "neon-galaksi",
-        "relation": {
-          "tr": "İki yıl sonra yayına alınan 3D oyun",
-          "en": "The 3D game released two years later"
-        }
-      }
-    ],
-    "workshop": [],
-    "keywords": {
-      "tr": [
-        "oyun",
-        "c#",
-        "ders",
-        "mayın tarlası",
-        "flappy"
-      ],
-      "en": [
-        "game",
-        "c#",
-        "course",
-        "minesweeper",
-        "flappy"
-      ]
-    }
-  },
-  {
     "slug": "medway",
     "status": "published",
     "featured": 3,
-    "category": "yapay-zeka",
+    "category": "ortak",
     "tags": [
       "Python",
       "FastAPI",
@@ -3377,7 +3328,7 @@
     "slug": "gundemin-seyri",
     "status": "published",
     "featured": null,
-    "category": "yapay-zeka",
+    "category": "tasarim-video",
     "tags": [
       "Next.js",
       "TypeScript",
@@ -3800,12 +3751,12 @@
         "en": "The user picks a receipt or bank-statement photo on mobile; the backend reads it with Tesseract (Turkish + English), extracts the transaction list from a statement and saves it in bulk after the user confirms; entries feed the budget comparison, a 30-day cash-flow forecast based on the last 90 days, and insights that flag category spending up more than 30% versus last month."
       },
       "contribution": {
-        "tr": "İki deponun tamamı: Flutter ekranları ve provider katmanı, ana ekran widget'ı, Express API, Mongoose modelleri, OCR, hatırlatıcı ve içgörü servisleri.",
-        "en": "Both repos entirely: Flutter screens and provider layer, home-screen widget, Express API, Mongoose models, OCR, reminder and insight services."
+        "tr": "Flutter ekranları ve provider katmanı, ana ekran widget’ı, Express API, Mongoose modelleri, OCR, hatırlatıcı ve içgörü servisleri. Sunucunun ilk sürümü, ekip arkadaşım Yiğit Kerem Canbay’la birlikte başladığımız Kişisel Harcama Planlayıcı’nın kodundan doğdu; sonrasını ben geliştirdim.",
+        "en": "Flutter screens and provider layer, home-screen widget, Express API, Mongoose models, OCR, reminder and insight services. The server’s first version grew out of the Personal Expense Planner team project with Yiğit Kerem Canbay; I developed it from there."
       },
       "evidence": {
-        "tr": "Kaynak kodu özel. Uygulama ve sunucu tarafındaki 38 commit’in hepsi benim.",
-        "en": "Source is private. All 38 commits across the app and the server are mine."
+        "tr": "Kaynak kodu özel. Uygulama ve sunucu depolarındaki commit’ler benim; sunucunun ilk commit’i ekip deposundaki koddan türetildi.",
+        "en": "Source is private. The commits in the app and server repositories are mine; the server’s first commit was derived from the team repository."
       },
       "now": {
         "tr": "Flutter istemci ve Node/MongoDB API kodu tamam görünüyor; iki depo 1-2 Eylül 2026'da yazılmış, otomatik test yalnızca yedekleme ve aile grubu betikleriyle sınırlı, yayında değil.",
@@ -3948,7 +3899,7 @@
     "slug": "ilaclama-operasyon",
     "status": "published",
     "featured": null,
-    "category": "urunler",
+    "category": "musteri",
     "client": true,
     "tags": [
       "Node.js",
@@ -3963,16 +3914,16 @@
     "private": true,
     "repos": [],
     "title": {
-      "tr": "İlaçlama firması için operasyon sistemi",
-      "en": "Operations system for a pest-control company"
+      "tr": "Nilüfer İlaçlama için operasyon sistemi",
+      "en": "Operations system for Nilüfer İlaçlama"
     },
     "summary": {
-      "tr": "Bölgesel bir ilaçlama firmasının müşteri, iş, personel, sözleşme, teklif ve saha raporu süreçlerini kâğıttan ve telefondan çıkarıp tek panelde toplayan sistem.",
-      "en": "A system that moves a regional pest-control company's customers, jobs, staff, contracts, quotes and field reports off paper and phone calls into one panel."
+      "tr": "Bursa'daki Nilüfer İlaçlama'nın müşteri, iş, personel, sözleşme, teklif ve saha raporu süreçlerini kâğıttan ve telefondan çıkarıp tek panelde toplayan sistem.",
+      "en": "A system that moves the customers, jobs, staff, contracts, quotes and field reports of Nilüfer İlaçlama, a pest-control company in Bursa, off paper and phone calls into one panel."
     },
     "stageNote": {
       "tr": "Firmanın tanıtım sitesi ve teklif formu yayında; yönetim paneli, API ve mobil uygulama geliştiriliyor, yerelde demo verisiyle çalışıyor.",
-      "en": "The company's marketing site and quote form are live; the admin panel, API and mobile app are in development and run locally on demo data."
+      "en": "The company website and quote form are live; the admin panel, API and mobile app are in development and run locally with demo data."
     },
     "cover": {
       "src": "media/ilaclama-operasyon/01-komuta-merkezi.webp",
@@ -3991,7 +3942,16 @@
         "en": "Read about it"
       }
     },
-    "links": [],
+    "links": [
+      {
+        "type": "live",
+        "href": "https://nilufer-ilaclama.altinisikhilmisalih.workers.dev",
+        "label": {
+          "tr": "Nilüfer İlaçlama sitesi",
+          "en": "Nilüfer İlaçlama website"
+        }
+      }
+    ],
     "media": [
       {
         "src": "media/ilaclama-operasyon/02-is-panosu.webp",
@@ -4073,8 +4033,8 @@
     },
     "story": {
       "who": {
-        "tr": "Bölgesel bir ilaçlama firmasının müşteri, iş, personel, sözleşme, teklif ve saha raporu süreçlerini kâğıttan ve telefondan çıkarıp tek panelde toplayan sistem.",
-        "en": "A system that moves a regional pest-control company's customers, jobs, staff, contracts, quotes and field reports off paper and phone calls into one panel."
+        "tr": "Nilüfer İlaçlama: Bursa'da ev ve iş yerlerine ilaçlama ve dezenfeksiyon hizmeti veren firma.",
+        "en": "Nilüfer İlaçlama: a company in Bursa providing pest control and disinfection for homes and businesses."
       },
       "flow": {
         "tr": "Web sitesinden gelen teklif talebi panelde kuyruğa düşer, müşteriye ve işe dönüştürülür. İş bir personele atanır; personel telefonda bugünkü işini görür, sahada raporu doldurup işi kapatır. Rapor yönetici onayından geçer, resmî Ek-1 formu ve PDF üretilir. Bitişe yaklaşan sözleşmeler uyarı verir.",
@@ -4129,13 +4089,15 @@
         "işletme"
       ],
       "en": []
-    }
+    },
+    "clientName": "Nilüfer İlaçlama",
+    "clientUrl": "https://nilufer-ilaclama.altinisikhilmisalih.workers.dev"
   },
   {
     "slug": "psikolog-randevu-talep",
     "status": "published",
     "featured": null,
-    "category": "urunler",
+    "category": "musteri",
     "client": true,
     "tags": [
       "React Router",
@@ -4150,16 +4112,16 @@
     "private": true,
     "repos": [],
     "title": {
-      "tr": "Psikolog için iki dilli site ve randevu talep paneli",
-      "en": "Bilingual website and appointment-request panel for a psychologist"
+      "tr": "Psk. Zeynep Adabağlı için iki dilli site ve randevu talep paneli",
+      "en": "Bilingual website and appointment-request panel for Psk. Zeynep Adabağlı"
     },
     "summary": {
-      "tr": "Serbest çalışan bir psikoloğun, danışanların yayımlanmış boş saatlerden birini seçip talep bırakabildiği ve talepleri panelden onayladığı iki dilli (TR/EN) sitesi.",
-      "en": "A bilingual (TR/EN) site for an independent psychologist where clients pick one of the published free times and leave a request that is approved from a panel."
+      "tr": "Psikolog Zeynep Adabağlı'nın, danışanların yayımlanmış boş saatlerden birini seçip talep bırakabildiği ve talepleri panelden onayladığı iki dilli (TR/EN) sitesi.",
+      "en": "A bilingual (TR/EN) site for psychologist Zeynep Adabağlı where clients pick one of the published free times and leave a request that she approves from a panel."
     },
     "stageNote": {
-      "tr": "Site, panel ve testler yerelde çalışıyor; henüz yayına alınmadı. Veritabanı bağlı değilken açıkça etiketlenmiş örnek verilerle açılıyor.",
-      "en": "The site, panel and tests run locally; not yet published. Without a database it opens with clearly labelled sample data."
+      "tr": "Site ve randevu talep paneli yayında; arama motorlarına henüz açılmadı. Testler yerelde çalışıyor.",
+      "en": "The website and request panel are live; not yet open to search engines. Tests run locally."
     },
     "cover": {
       "src": "media/psikolog-randevu-talep/01-talep-listesi.webp",
@@ -4178,7 +4140,16 @@
         "en": "Read about it"
       }
     },
-    "links": [],
+    "links": [
+      {
+        "type": "live",
+        "href": "https://zeynep-adabagli.altinisikhilmisalih.workers.dev",
+        "label": {
+          "tr": "Psk. Zeynep Adabağlı sitesi",
+          "en": "Psk. Zeynep Adabağlı website"
+        }
+      }
+    ],
     "media": [
       {
         "src": "media/psikolog-randevu-talep/02-talep-detayi.webp",
@@ -4247,8 +4218,8 @@
     },
     "story": {
       "who": {
-        "tr": "Serbest çalışan bir psikoloğun, danışanların yayımlanmış boş saatlerden birini seçip talep bırakabildiği ve talepleri panelden onayladığı iki dilli (TR/EN) sitesi.",
-        "en": "A bilingual (TR/EN) site for an independent psychologist where clients pick one of the published free times and leave a request that is approved from a panel."
+        "tr": "Zeynep Adabağlı: serbest çalışan bir psikolog.",
+        "en": "Zeynep Adabağlı: an independent psychologist."
       },
       "flow": {
         "tr": "Psikolog panelde haftalık çalışma saatlerini, görüşme süresini ve kapalı günleri girer. Ziyaretçi bu aralıklardan üretilen boş saatlerden birini seçip talep bırakır; saat, onay süresi boyunca başkasına verilmez. Psikolog talebi onaylar ya da reddeder; süresi dolan talep saati yeniden boşa çıkarır.",
@@ -4302,13 +4273,15 @@
         "işletme"
       ],
       "en": []
-    }
+    },
+    "clientName": "Psk. Zeynep Adabağlı",
+    "clientUrl": "https://zeynep-adabagli.altinisikhilmisalih.workers.dev"
   },
   {
     "slug": "qr-siparis-pos",
     "status": "published",
     "featured": null,
-    "category": "urunler",
+    "category": "musteri",
     "client": true,
     "tags": [
       "Next.js",
@@ -4323,12 +4296,12 @@
     "private": true,
     "repos": [],
     "title": {
-      "tr": "Tatlıcı için QR sipariş ve rol bazlı POS",
-      "en": "QR table ordering and role-based POS for a dessert shop"
+      "tr": "Tatlı Durağı için QR sipariş ve rol bazlı POS",
+      "en": "QR table ordering and role-based POS for Tatlı Durağı"
     },
     "summary": {
-      "tr": "Bir tatlıcının masalarındaki müşterilerin garson beklemeden QR ile sipariş verebilmesi, personelin de bu siparişleri tek bir canlı panodan rollerine göre yönetebilmesi için yapılmış sistem.",
-      "en": "A system for a dessert shop so guests can order from their table by scanning a QR code without waiting for a waiter, and staff can handle those orders from one live board according to their role."
+      "tr": "Tatlı Durağı'nın masalarındaki müşterilerin garson beklemeden QR ile sipariş verebilmesi, personelin de bu siparişleri tek bir canlı panodan rollerine göre yönetebilmesi için yapılmış sistem.",
+      "en": "A system for the dessert shop Tatlı Durağı so guests can order from their table by scanning a QR code without waiting for a waiter, and staff can handle those orders from one live board according to their role."
     },
     "stageNote": {
       "tr": "Müşteri ve personel akışı yerel Supabase üzerinde uçtan uca çalıştı (sipariş verildi, panoya canlı düştü, durum değişikliği müşteri ekranına anında yansıdı). Uygulama henüz yayında değil; ilk sürüm (React/Vite adisyon) yerini bu Next.js sürümüne bırakıyor.",
@@ -4445,8 +4418,8 @@
     },
     "story": {
       "who": {
-        "tr": "Bir tatlıcının masalarındaki müşterilerin garson beklemeden QR ile sipariş verebilmesi, personelin de bu siparişleri tek bir canlı panodan rollerine göre yönetebilmesi için yapılmış sistem.",
-        "en": "A system for a dessert shop so guests can order from their table by scanning a QR code without waiting for a waiter, and staff can handle those orders from one live board according to their role."
+        "tr": "Tatlı Durağı: masaya servis yapan bir tatlıcı.",
+        "en": "Tatlı Durağı: a dessert shop with table service."
       },
       "flow": {
         "tr": "Müşteri masadaki QR'ı okutur; adres yalnızca o masaya ait, tahmin edilemeyen bir anahtar içerir. Menü kategori sekmeleriyle açılır, ürünler sepete eklenir ve 'Siparişi Gönder' ile gönderilir. Sunucu fiyatları veritabanından yeniden okuyup siparişi masanın açık oturumuna bağlar. Sipariş, personelin sipariş panosunda sayfa yenilenmeden 'Bekliyor' sütununa düşer; garson 'Hazırlamaya Başla' dediğinde müşterinin 'Siparişlerim' bölümündeki durum da anında 'Hazırlanıyor' olur. Kasiyer hesabı kapatır, fiş yazdırır ve gerekirse hesabı eşit böler.",
@@ -4501,13 +4474,14 @@
         "restoran"
       ],
       "en": []
-    }
+    },
+    "clientName": "Tatlı Durağı"
   },
   {
     "slug": "sinematik-magaza",
     "status": "published",
     "featured": null,
-    "category": "urunler",
+    "category": "musteri",
     "client": true,
     "tags": [
       "Next.js",
@@ -4522,12 +4496,12 @@
     "private": true,
     "repos": [],
     "title": {
-      "tr": "Ahşap oyuncak markası için sinematik e-ticaret vitrini",
-      "en": "Cinematic storefront for a wooden-toy brand"
+      "tr": "MRC için sinematik e-ticaret vitrini",
+      "en": "Cinematic storefront for MRC"
     },
     "summary": {
-      "tr": "Ahşap oyuncak üreten küçük bir markanın, ürününü etkileyici bir tanıtım sayfasıyla anlatıp aynı sitede güvenilir fiyat ve stok bilgisiyle sepete ekletebilmesi için yapılmış mağaza.",
-      "en": "A storefront for a small wooden-toy brand that tells the product's story on a striking marketing page and lets visitors add it to a cart on the same site with trustworthy price and stock data."
+      "tr": "Ahşap blok oyunu üreten küçük bir marka olan MRC'nin, ürününü etkileyici bir tanıtım sayfasıyla anlatıp aynı sitede güvenilir fiyat ve stok bilgisiyle sepete ekletebilmesi için yapılmış mağaza.",
+      "en": "A storefront for MRC, a small brand making a wooden block game, that tells the product's story on a striking marketing page and lets visitors add it to a cart on the same site with trustworthy price and stock data."
     },
     "stageNote": {
       "tr": "Tanıtım sayfası yayında; veritabanından okunan katalog ve sunucu taraflı misafir sepeti çalışıyor. Ödeme, sipariş oluşturma, üyelik ve yönetim paneli henüz yok; 'Ödemeye Geç' bunu açıkça belirtiyor.",
@@ -4550,7 +4524,16 @@
         "en": "Watch the flow"
       }
     },
-    "links": [],
+    "links": [
+      {
+        "type": "live",
+        "href": "https://mrc-commerce.vercel.app",
+        "label": {
+          "tr": "MRC sitesi",
+          "en": "MRC website"
+        }
+      }
+    ],
     "video": {
       "src": "media/sinematik-magaza/akis.mp4",
       "webm": "media/sinematik-magaza/akis.webm",
@@ -4657,8 +4640,8 @@
     },
     "story": {
       "who": {
-        "tr": "Ahşap oyuncak üreten küçük bir markanın, ürününü etkileyici bir tanıtım sayfasıyla anlatıp aynı sitede güvenilir fiyat ve stok bilgisiyle sepete ekletebilmesi için yapılmış mağaza.",
-        "en": "A storefront for a small wooden-toy brand that tells the product's story on a striking marketing page and lets visitors add it to a cart on the same site with trustworthy price and stock data."
+        "tr": "MRC: üzerine yazılıp boyanabilen ahşap bloklardan oluşan bir masa oyunu üreten küçük marka.",
+        "en": "MRC: a small brand making a table game of wooden blocks you can write and paint on."
       },
       "flow": {
         "tr": "Ziyaretçi tanıtım sayfasından ürüne geçer; ürün adı, fiyatı ve stok durumu sayfa her açıldığında veritabanından okunur. Adet seçip 'Sepete Ekle'ye basınca bir sunucu aksiyonu çalışır: fiyat istemciden alınmaz, varyanttan okunur, istenen adet eldeki stokla karşılaştırılır ve satır sepete o anki fiyatla yazılır. Sepet, yalnızca sunucunun okuyabildiği bir çerezle ziyaretçiye bağlanır; sepet çekmecesi ve sepet sayfası aynı sunucu verisini gösterir. Stoğu biten ürünün düğmesi kapanır, stoktan fazla adet seçilemez.",
@@ -4711,13 +4694,15 @@
         "vitrin"
       ],
       "en": []
-    }
+    },
+    "clientName": "MRC",
+    "clientUrl": "https://mrc-commerce.vercel.app"
   },
   {
     "slug": "davetiye-editoru",
     "status": "published",
     "featured": null,
-    "category": "urunler",
+    "category": "ortak",
     "tags": [
       "React",
       "Vite",
@@ -4842,7 +4827,7 @@
     "slug": "devi",
     "status": "published",
     "featured": null,
-    "category": "yapay-zeka",
+    "category": "ortak",
     "tags": [
       "React Native",
       "Expo",
@@ -5047,7 +5032,7 @@
     "slug": "dreamind",
     "status": "published",
     "featured": null,
-    "category": "yapay-zeka",
+    "category": "ortak",
     "tags": [
       "Flutter",
       "FastAPI",
@@ -5181,7 +5166,7 @@
     "slug": "elova",
     "status": "published",
     "featured": null,
-    "category": "urunler",
+    "category": "ortak",
     "tags": [
       "Flutter",
       "Dart",
@@ -5344,7 +5329,7 @@
     "slug": "etiket-olusturucu",
     "status": "published",
     "featured": null,
-    "category": "urunler",
+    "category": "ortak",
     "tags": [
       "Next.js",
       "React",
@@ -5508,7 +5493,7 @@
     "slug": "kombin-maker",
     "status": "published",
     "featured": null,
-    "category": "yapay-zeka",
+    "category": "ortak",
     "tags": [
       "Flutter",
       "NestJS",
@@ -5619,7 +5604,7 @@
     "slug": "urun-studyosu",
     "status": "published",
     "featured": null,
-    "category": "tasarim-video",
+    "category": "ortak",
     "tags": [
       "Flutter",
       "ML Kit",
@@ -5720,6 +5705,1624 @@
         "360",
         "mobil"
       ],
+      "en": []
+    }
+  },
+  {
+    "slug": "aile-bilgi-kaydi",
+    "status": "hidden",
+    "featured": null,
+    "category": "egitim",
+    "tags": [
+      "C#",
+      "Konsol",
+      "OOP"
+    ],
+    "stage": "ders",
+    "year": 2024,
+    "repos": [],
+    "title": {
+      "tr": "Aile Bilgi Kaydı (evim)",
+      "en": "Family Info Record (evim)"
+    },
+    "summary": {
+      "tr": "Aile bireylerinin adını, mesleğini, yaşını ve doğum tarihini alıp listeleyen küçük bir sınıf alıştırması.",
+      "en": "A small class exercise that asks for family members' names, jobs, ages and birth dates and lists them."
+    },
+    "stageNote": {
+      "tr": "Kısa ders alıştırması; README yok.",
+      "en": "Short course exercise; no README."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/aile-bilgi-kaydi/",
+      "label": {
+        "tr": "Projeyi incele",
+        "en": "Read about it"
+      }
+    },
+    "links": [],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "Ders kapsamında; ilk sınıf, özellik ve metot yazma pratiği için.",
+        "en": "For a course; practice writing a first class with properties and methods."
+      },
+      "flow": {
+        "tr": "Program sırayla anne, baba, kardeş ve kullanıcının kendisi için bilgi ister, sonra her birini tek satırda yazar ve doğum yılından yaşlarını hesaplar.",
+        "en": "The program asks in turn for mother, father, sibling and the user, then prints each on one line and calculates their ages from the birth year."
+      },
+      "contribution": {
+        "tr": "FamilyMember sınıfını (özellikler, CalculateAge ve PrintInfo metotları) ve konsoldan bilgi alan yardımcı metodu yazdım.",
+        "en": "I wrote the FamilyMember class (properties, CalculateAge and PrintInfo) and the helper that reads input from the console."
+      },
+      "evidence": {
+        "tr": "evim/Program.cs; depo Kasım 2024'te yüklenmiş.",
+        "en": "evim/Program.cs; the repo was uploaded in November 2024."
+      },
+      "now": {
+        "tr": "Kod incelenebilir.",
+        "en": "The code can be reviewed."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [],
+      "en": []
+    },
+    "private": true
+  },
+  {
+    "slug": "algoritma-sorulari-lab-2-3",
+    "status": "hidden",
+    "featured": null,
+    "category": "egitim",
+    "tags": [
+      "C#",
+      "Konsol",
+      "Algoritma",
+      "Dinamik Programlama"
+    ],
+    "stage": "ders",
+    "year": 2024,
+    "repos": [
+      {
+        "name": "ntp_lab_odev2-3",
+        "id": 880724471
+      },
+      {
+        "name": "ntp_lab_odev2-3-78910-",
+        "id": 880726356
+      }
+    ],
+    "title": {
+      "tr": "Lab 2–3: On Algoritma Sorusu",
+      "en": "Labs 2–3: Ten Algorithm Problems"
+    },
+    "summary": {
+      "tr": "Sıralama ve aramadan ifade hesaplamaya, polinom işlemlerinden en az maliyetli yol bulmaya kadar on konsol algoritma sorusunun çözümü.",
+      "en": "Solutions to ten console algorithm problems, from sorting and searching to expression evaluation, polynomial arithmetic and least-cost paths."
+    },
+    "stageNote": {
+      "tr": "Ders ödevi; aynı ödev iki depoya bölünmüş durumda.",
+      "en": "Course assignment; the same assignment is split across two repos."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "code",
+      "href": "https://github.com/Salihefendihsa/ntp_lab_odev2-3",
+      "label": {
+        "tr": "Kodu incele",
+        "en": "Read the code"
+      }
+    },
+    "links": [
+      {
+        "type": "source",
+        "href": "https://github.com/Salihefendihsa/ntp_lab_odev2-3",
+        "label": {
+          "tr": "Kaynak kodu",
+          "en": "Source code"
+        }
+      }
+    ],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "NTP laboratuvarının 2. ve 3. ödevleri; soruları iki depoya bölerek yükledim (1–6 ve 7–10).",
+        "en": "Assignments 2 and 3 of the object-oriented programming lab; I uploaded them split across two repos (1–6 and 7–10)."
+      },
+      "flow": {
+        "tr": "Her soru ayrı bir konsol programı: dizi sıralayıp sayı arama, ortalama ve medyan, ardışık sayı grupları, parantezli matematik ifadesini adım adım çözme, iki polinomu toplayıp çıkarma, koşullara uyan tarihleri listeleme, asal koordinatlı labirentte yol arama, şifreli mesaj çözme, enerji matrisinde en ucuz yol ve sayılarla hedef sonuca ulaşan operatör kombinasyonu.",
+        "en": "Each problem is a separate console program: sort an array and search it, mean and median, runs of consecutive numbers, step-by-step evaluation of a bracketed expression, adding and subtracting two polynomials, listing dates that meet given rules, path-finding in a prime-coordinate maze, decoding a cipher, the cheapest path through an energy grid, and an operator combination that reaches a target."
+      },
+      "contribution": {
+        "tr": "On sorunun çözümünü, girdi doğrulamalarını ve ara adımları yazdıran kısımları yazdım.",
+        "en": "I wrote the solutions to all ten problems, the input validation and the parts that print intermediate steps."
+      },
+      "evidence": {
+        "tr": "soru1–soru6 (ntp_lab_odev2-3) ve soru7–soru10 (ntp_lab_odev2-3-78910-) klasörlerindeki Program.cs dosyaları; örneğin soru4'te ParantezleriCoz/IslemCoz, soru9'da MinimumEnerjiMaliyeti. İki depo da 30 Ekim 2024'te yüklenmiş.",
+        "en": "The Program.cs files in soru1–soru6 (ntp_lab_odev2-3) and soru7–soru10 (ntp_lab_odev2-3-78910-); for example ParantezleriCoz/IslemCoz in soru4 and MinimumEnerjiMaliyeti in soru9. Both repos were uploaded on 30 October 2024."
+      },
+      "now": {
+        "tr": "Kod incelenebilir.",
+        "en": "The code can be reviewed."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [],
+      "en": []
+    }
+  },
+  {
+    "slug": "araba-yarisi",
+    "status": "hidden",
+    "featured": null,
+    "category": "oyunlar",
+    "tags": [
+      "C#",
+      "Konsol",
+      ".NET Framework"
+    ],
+    "stage": "ders",
+    "year": 2024,
+    "repos": [
+      {
+        "name": "arabaYarisi",
+        "id": 895111536
+      }
+    ],
+    "title": {
+      "tr": "Konsol Araba Yarışı",
+      "en": "Console Car Race"
+    },
+    "summary": {
+      "tr": "Aynı klavyede iki kişinin tuşa basarak yarıştığı, konsolda çalışan küçük bir yarış oyunu.",
+      "en": "A small console racing game where two people race on the same keyboard by pressing keys."
+    },
+    "stageNote": {
+      "tr": "Ders alıştırması; README yok.",
+      "en": "Course exercise; no README."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "code",
+      "href": "https://github.com/Salihefendihsa/arabaYarisi",
+      "label": {
+        "tr": "Kodu incele",
+        "en": "Read the code"
+      }
+    },
+    "links": [
+      {
+        "type": "source",
+        "href": "https://github.com/Salihefendihsa/arabaYarisi",
+        "label": {
+          "tr": "Kaynak kodu",
+          "en": "Source code"
+        }
+      }
+    ],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "Nesne tabanlı programlama dersinde konsol girdisi ve oyun döngüsü pratiği için yazdım.",
+        "en": "I wrote it in an object-oriented programming course to practise console input and a game loop."
+      },
+      "flow": {
+        "tr": "Bir tuşa basınca yarış başlar; birinci oyuncu A, ikinci oyuncu L tuşuna her bastığında arabası bir adım ilerler. 50 karelik pist sonundaki BİTİŞ çizgisine ilk varan kazanır ve ekrana kazanan yazılır.",
+        "en": "A key press starts the race; each press of A moves player one's car a step, and each press of L moves player two's. The first car to reach the FINISH line at the end of the 50-column track wins and the winner is printed."
+      },
+      "contribution": {
+        "tr": "Oyun döngüsünü, pisti ve arabaları çizen fonksiyonu, tuş okuma ve kazanma kontrolünü yazdım.",
+        "en": "I wrote the game loop, the function that draws the track and cars, key reading and the win check."
+      },
+      "evidence": {
+        "tr": "Araba Yarışı/Program.cs içinde Console.KeyAvailable ile tuş okuma, SetCursorPosition ile araba çizimi ve 100 ms'lik döngü var; depo Kasım 2024'te tek seferde yüklenmiş.",
+        "en": "Araba Yarışı/Program.cs reads keys with Console.KeyAvailable, draws the cars with SetCursorPosition and runs a 100 ms loop; the repo was uploaded in one go in November 2024."
+      },
+      "now": {
+        "tr": "Kod incelenebilir; Visual Studio'da konsol uygulaması olarak çalışır.",
+        "en": "The code can be reviewed; it runs as a console app in Visual Studio."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [],
+      "en": []
+    }
+  },
+  {
+    "slug": "flappy-bird",
+    "status": "hidden",
+    "featured": null,
+    "category": "oyunlar",
+    "tags": [
+      "C#",
+      "WinForms",
+      ".NET Framework"
+    ],
+    "stage": "ders",
+    "year": 2024,
+    "repos": [
+      {
+        "name": "proje2_flippybird",
+        "id": 880727109
+      }
+    ],
+    "title": {
+      "tr": "Flappy Bird (WinForms)",
+      "en": "Flappy Bird (WinForms)"
+    },
+    "summary": {
+      "tr": "Boşluk tuşuyla kuşu havada tutup borulardan geçirdiğin, Windows Forms ile yapılmış Flappy Bird benzeri oyun.",
+      "en": "A Flappy Bird-style Windows Forms game where you keep the bird up with the space bar and pass the pipes."
+    },
+    "stageNote": {
+      "tr": "Ders projesi; yeniden başlatma düğmesi yok, oyun bitince pencere kapatılıp açılıyor.",
+      "en": "Course project; there is no restart button, you close and reopen the window after game over."
+    },
+    "cover": {
+      "src": "media/flappy-bird/oyun-ani.webp",
+      "w": 728,
+      "h": 603,
+      "alt": {
+        "tr": "Pembe arka planda sarı kuş, üstte ve altta yeşil borular, altta \"Score= 0\" yazısı.",
+        "en": "A yellow bird on a pink background with green pipes above and below and \"Score= 0\" at the bottom."
+      }
+    },
+    "primaryAction": {
+      "type": "code",
+      "href": "https://github.com/Salihefendihsa/proje2_flippybird",
+      "label": {
+        "tr": "Kodu incele",
+        "en": "Read the code"
+      }
+    },
+    "links": [
+      {
+        "type": "source",
+        "href": "https://github.com/Salihefendihsa/proje2_flippybird",
+        "label": {
+          "tr": "Kaynak kodu",
+          "en": "Source code"
+        }
+      }
+    ],
+    "media": [
+      {
+        "src": "media/flappy-bird/oyun-bitti.webp",
+        "w": 728,
+        "h": 603,
+        "alt": {
+          "tr": "Kuş alt boruya çarpmış, altta \"Game Over!!!\" yazıyor.",
+          "en": "The bird has hit the lower pipe and \"Game Over!!!\" is shown at the bottom."
+        },
+        "caption": {
+          "tr": "Kuş boruya değince zamanlayıcı durur ve oyun biter.",
+          "en": "When the bird touches a pipe the timer stops and the game ends."
+        }
+      }
+    ],
+    "story": {
+      "who": {
+        "tr": "Ders projesi olarak; zamanlayıcı ile hareket ve çarpışma kontrolünü öğrenmek için yaptım.",
+        "en": "As a course project; I made it to learn timer-driven movement and collision checks."
+      },
+      "flow": {
+        "tr": "Oyun açılınca kuş düşmeye, borular sola kaymaya başlar. Boşluğa basılı tutunca kuş yükselir, bırakınca düşer; geçen her boru skoru bir artırır, skor 3'ü geçince borular hızlanır. Kuş boruya, zemine ya da tavana değerse \"Game Over!!!\" yazar.",
+        "en": "When the game opens the bird starts falling and the pipes slide left. Holding space lifts the bird, releasing it lets it fall; each pipe passed adds a point and after 3 points the pipes speed up. Touching a pipe, the ground or the top shows \"Game Over!!!\"."
+      },
+      "contribution": {
+        "tr": "Form tasarımını, 20 ms'lik oyun zamanlayıcısını, yerçekimi ve tuş olaylarını, skor ve çarpışma kontrolünü yaptım.",
+        "en": "I built the form layout, the 20 ms game timer, gravity and key events, scoring and collision checks."
+      },
+      "evidence": {
+        "tr": "flıpyy_bırd_proje_2/Form1.cs içindeki gameTimerEvent, gamekeyisdown/gamekeyisup ve endGame; görseller Form1.resx içinde. Depo Ekim 2024'te yüklenmiş.",
+        "en": "gameTimerEvent, gamekeyisdown/gamekeyisup and endGame in flıpyy_bırd_proje_2/Form1.cs; the images live in Form1.resx. The repo was uploaded in October 2024."
+      },
+      "now": {
+        "tr": "Kod incelenebilir; ekran görüntüleri kaynak koddan derleyip çalıştırarak alındı.",
+        "en": "The code can be reviewed; the screenshots were taken by building and running the source."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [],
+      "en": []
+    }
+  },
+  {
+    "slug": "mayin-tarlasi",
+    "status": "hidden",
+    "featured": null,
+    "category": "oyunlar",
+    "tags": [
+      "C#",
+      "Konsol",
+      ".NET Framework"
+    ],
+    "stage": "ders",
+    "year": 2024,
+    "repos": [
+      {
+        "name": "mayinTarlasi",
+        "id": 895105156
+      }
+    ],
+    "title": {
+      "tr": "Konsol Mayın Tarlası",
+      "en": "Console Minesweeper"
+    },
+    "summary": {
+      "tr": "15×15 alana rastgele 30 mayın yerleştiren, koordinat yazarak oynanan konsol mayın tarlası.",
+      "en": "A console minesweeper that hides 30 random mines on a 15×15 board and is played by typing coordinates."
+    },
+    "stageNote": {
+      "tr": "Ders alıştırması; boş hücreler otomatik açılmıyor, her hücre tek tek seçiliyor.",
+      "en": "Course exercise; empty cells do not flood-open, each cell is picked one by one."
+    },
+    "cover": {
+      "src": "media/mayin-tarlasi/konsol-tahta.webp",
+      "w": 620,
+      "h": 372,
+      "alt": {
+        "tr": "Konsol penceresinde tirelerden oluşan 15×15 mayın tarlası; birkaç hücrede komşu mayın sayısı görünüyor.",
+        "en": "A 15×15 minefield of dashes in a console window; a few cells show their neighbouring mine counts."
+      }
+    },
+    "primaryAction": {
+      "type": "code",
+      "href": "https://github.com/Salihefendihsa/mayinTarlasi",
+      "label": {
+        "tr": "Kodu incele",
+        "en": "Read the code"
+      }
+    },
+    "links": [
+      {
+        "type": "source",
+        "href": "https://github.com/Salihefendihsa/mayinTarlasi",
+        "label": {
+          "tr": "Kaynak kodu",
+          "en": "Source code"
+        }
+      }
+    ],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "Ders kapsamında; iki boyutlu dizi ve komşu sayma mantığını oyunla çalışmak için yazdım.",
+        "en": "For a course; I wrote it to practise two-dimensional arrays and neighbour counting through a game."
+      },
+      "flow": {
+        "tr": "Oyuncu \"satır,sütun\" biçiminde bir hücre yazar. Hücre güvenliyse etrafındaki mayın sayısı açılır; mayına basarsa \"BOOM\" yazar ve tüm mayınlar * ile gösterilir. Bütün güvenli hücreler açılınca oyun kazanılır.",
+        "en": "The player types a cell as \"row,col\". A safe cell reveals how many mines touch it; a mine prints \"BOOM\" and shows every mine as *. Opening every safe cell wins the game."
+      },
+      "contribution": {
+        "tr": "Tahtayı kurma, rastgele mayın yerleştirme, girdi doğrulama, komşu mayın sayma ve kazanma kontrolünü yazdım.",
+        "en": "I wrote the board setup, random mine placement, input validation, neighbour mine counting and the win check."
+      },
+      "evidence": {
+        "tr": "mayın tarlsaı/Program.cs içindeki CountMinesAround, RevealMines ve IsGameWon fonksiyonları; aynı kodun bir kopyası ntpLab5.1_Odev deposunda da duruyor.",
+        "en": "The CountMinesAround, RevealMines and IsGameWon functions in mayın tarlsaı/Program.cs; a copy of the same code also sits in the ntpLab5.1_Odev repo."
+      },
+      "now": {
+        "tr": "Kod incelenebilir; ekran görüntüsü kaynak koddan derleyip çalıştırarak alındı.",
+        "en": "The code can be reviewed; the screenshot was taken by building and running the source."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [],
+      "en": []
+    }
+  },
+  {
+    "slug": "nesne-iliskileri-lab-5",
+    "status": "hidden",
+    "featured": null,
+    "category": "egitim",
+    "tags": [
+      "C#",
+      "Konsol",
+      "OOP",
+      "Kompozisyon"
+    ],
+    "stage": "ders",
+    "year": 2024,
+    "repos": [
+      {
+        "name": "netpLab5-Odev",
+        "id": 891660818
+      },
+      {
+        "name": "ntpLab5.1_Odev",
+        "id": 891663849
+      }
+    ],
+    "title": {
+      "tr": "Lab 5: Sınıflar Arası İlişkiler",
+      "en": "Lab 5: Relationships Between Classes"
+    },
+    "summary": {
+      "tr": "Doktor–hasta, yazar–kitap, şirket–çalışan gibi çiftlerle sınıflar arası sahiplik ve birliktelik ilişkilerini kurduğum laboratuvar ödevleri.",
+      "en": "Lab assignments where I model ownership and association between classes with pairs like doctor–patient, author–book and company–employee."
+    },
+    "stageNote": {
+      "tr": "Ders ödevi; iki depoda tekrar eden projeler var (Ev ve Oda, Şirket ve Çalışan) ve netpLab5-Odev'deki Ebeveyn ve Çocuk klasöründe kaynak dosya yok.",
+      "en": "Course assignment; some projects repeat across the two repos (Ev ve Oda, Şirket ve Çalışan) and the Ebeveyn ve Çocuk folder in netpLab5-Odev has no source file."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "code",
+      "href": "https://github.com/Salihefendihsa/netpLab5-Odev",
+      "label": {
+        "tr": "Kodu incele",
+        "en": "Read the code"
+      }
+    },
+    "links": [
+      {
+        "type": "source",
+        "href": "https://github.com/Salihefendihsa/netpLab5-Odev",
+        "label": {
+          "tr": "Kaynak kodu",
+          "en": "Source code"
+        }
+      }
+    ],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "NTP laboratuvarının 5. ödevi ve devamı (5.1); kompozisyon ve birliktelik konularını çalışmak için.",
+        "en": "The fifth lab assignment of the object-oriented programming course and its follow-up (5.1); to study composition and association."
+      },
+      "flow": {
+        "tr": "Her projede bir sınıf diğerinin listesini tutar ya da onu kendi içinde oluşturur: doktora hasta, eve oda, siparişe ürün eklenir ve liste konsola yazılır. 5.1'deki bazı projeler (okul–öğrenci, otomobil–motor, bilgisayar–işlemci) bilgileri kullanıcıdan alır.",
+        "en": "In each project one class keeps a list of the other or creates it inside itself: patients are added to a doctor, rooms to a house, products to an order, and the list is printed. Some 5.1 projects (school–student, car–engine, computer–processor) read the data from the user."
+      },
+      "contribution": {
+        "tr": "İki depodaki ilişki projelerinin sınıflarını ve örnek akışlarını yazdım.",
+        "en": "I wrote the classes and sample flows of the relationship projects in both repos."
+      },
+      "evidence": {
+        "tr": "netpLab5-Odev'de Doktor ve Hasta, Ev ve Oda, Müşteri ve Sipariş, Ürün ve Sipariş, Yazar ve Kitap gibi klasörler; ntpLab5.1_Odev'de Bilgisayar ve İşlemci, Otomobil ve Motor, Okul ve Öğrenci, Kütüphane ve Kitap. İki depo da 20 Kasım 2024'te yüklenmiş.",
+        "en": "Folders such as Doktor ve Hasta, Ev ve Oda, Müşteri ve Sipariş, Ürün ve Sipariş and Yazar ve Kitap in netpLab5-Odev; Bilgisayar ve İşlemci, Otomobil ve Motor, Okul ve Öğrenci and Kütüphane ve Kitap in ntpLab5.1_Odev. Both repos were uploaded on 20 November 2024."
+      },
+      "now": {
+        "tr": "Kod incelenebilir.",
+        "en": "The code can be reviewed."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [],
+      "en": []
+    }
+  },
+  {
+    "slug": "ntp-lab-6-1",
+    "status": "hidden",
+    "featured": null,
+    "category": "egitim",
+    "tags": [
+      "C#",
+      "Konsol",
+      "Indexer",
+      "Overloading"
+    ],
+    "stage": "ders",
+    "year": 2024,
+    "repos": [
+      {
+        "name": "ntplabodevuygulama6.1",
+        "id": 895106566
+      }
+    ],
+    "title": {
+      "tr": "Lab 6.1: Indexer ve Aşırı Yükleme",
+      "en": "Lab 6.1: Indexers and Overloading"
+    },
+    "summary": {
+      "tr": "Satranç tahtası, otopark, kitaplık ve not sistemi için indexer; toplama, alan ve tarih farkı için metot aşırı yükleme örnekleri.",
+      "en": "Indexer examples for a chessboard, a car park, a bookshelf and a grade book, plus method overloading for sums, areas and date differences."
+    },
+    "stageNote": {
+      "tr": "Ders ödevi; \"Özel Bir Kitaplık Yönetim Sistemi\" klasörünün içinde ayrıca \"Matematiksel İşlemleri\" projesi de duruyor.",
+      "en": "Course assignment; the \"Özel Bir Kitaplık Yönetim Sistemi\" folder also contains a separate \"Matematiksel İşlemleri\" project."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "code",
+      "href": "https://github.com/Salihefendihsa/ntplabodevuygulama6.1",
+      "label": {
+        "tr": "Kodu incele",
+        "en": "Read the code"
+      }
+    },
+    "links": [
+      {
+        "type": "source",
+        "href": "https://github.com/Salihefendihsa/ntplabodevuygulama6.1",
+        "label": {
+          "tr": "Kaynak kodu",
+          "en": "Source code"
+        }
+      }
+    ],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "NTP laboratuvarının 6.1 uygulaması; indexer ve metot aşırı yükleme konularını çalışmak için.",
+        "en": "Lab 6.1 of the object-oriented programming course; to study indexers and method overloading."
+      },
+      "flow": {
+        "tr": "Satranç tahtasına tahta[0,0] gibi erişilir, katlı otoparkta otopark[kat, yer] ile plaka okunur, not sisteminde notSistemi[\"Matematik\"] ile not alınır; geçersiz bir kare ya da ders istenince uyarı yazılır. Zaman projesi saat ve dakikayı doğrulayıp iki zaman arasındaki farkı dakika olarak verir.",
+        "en": "The chessboard is accessed like board[0,0], the multi-storey car park returns a plate with park[floor, slot], and the grade book returns a grade with grades[\"Math\"]; asking for an invalid square or course prints a warning. The time project validates hours and minutes and returns the difference between two times in minutes."
+      },
+      "contribution": {
+        "tr": "Sekiz küçük projenin sınıflarını, indexer'larını ve aşırı yüklenmiş metotlarını yazdım.",
+        "en": "I wrote the classes, indexers and overloaded methods of eight small projects."
+      },
+      "evidence": {
+        "tr": "this[int x, int y], this[int kat, int parkYeri], this[string dersAdi] tanımları ve Toplama(int,int) / Toplama(int,int,int) / Toplama(int[]) gibi aşırı yüklemeler; depo 27 Kasım 2024'te yüklenmiş.",
+        "en": "The this[int x, int y], this[int kat, int parkYeri] and this[string dersAdi] definitions and overloads such as Toplama(int,int) / Toplama(int,int,int) / Toplama(int[]); the repo was uploaded on 27 November 2024."
+      },
+      "now": {
+        "tr": "Kod incelenebilir.",
+        "en": "The code can be reviewed."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [],
+      "en": []
+    }
+  },
+  {
+    "slug": "ntp-lab-6-2",
+    "status": "hidden",
+    "featured": null,
+    "category": "egitim",
+    "tags": [
+      "C#",
+      "Konsol",
+      "Enum",
+      "Struct"
+    ],
+    "stage": "ders",
+    "year": 2024,
+    "repos": [
+      {
+        "name": "ntplabodev6.2",
+        "id": 895109699
+      }
+    ],
+    "title": {
+      "tr": "Lab 6.2: Enum ve Struct",
+      "en": "Lab 6.2: Enums and Structs"
+    },
+    "summary": {
+      "tr": "Trafik ışığı, hava durumu ve çalışan rolleri için enum; GPS mesafesi ve karmaşık sayılar için struct kullandığım beş örnek.",
+      "en": "Five examples where I use enums for traffic lights, weather and employee roles, and structs for GPS distance and complex numbers."
+    },
+    "stageNote": {
+      "tr": "Ders ödevi; örnek değerler kod içinde sabit.",
+      "en": "Course assignment; the sample values are hard-coded."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "code",
+      "href": "https://github.com/Salihefendihsa/ntplabodev6.2",
+      "label": {
+        "tr": "Kodu incele",
+        "en": "Read the code"
+      }
+    },
+    "links": [
+      {
+        "type": "source",
+        "href": "https://github.com/Salihefendihsa/ntplabodev6.2",
+        "label": {
+          "tr": "Kaynak kodu",
+          "en": "Source code"
+        }
+      }
+    ],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "NTP laboratuvarının 6.2 ödevi; enum ve struct farkını çalışmak için.",
+        "en": "Lab 6.2 of the object-oriented programming course; to study enums and structs."
+      },
+      "flow": {
+        "tr": "Trafik ışığı durumuna göre \"Dur\" ya da \"Geç\" mesajı, hava durumuna göre tavsiye ve role göre maaş yazılır. GPS projesi iki koordinat arasındaki mesafeyi Haversine formülüyle kilometre olarak hesaplar; karmaşık sayı projesi toplama ve çıkarma yapıp sonucu \"a + bi\" biçiminde yazar.",
+        "en": "A traffic-light state prints \"Stop\" or \"Go\", the weather prints advice and a role prints a salary. The GPS project computes the distance between two coordinates in kilometres with the Haversine formula; the complex-number project adds and subtracts and prints the result as \"a + bi\"."
+      },
+      "contribution": {
+        "tr": "Beş projenin enum, struct ve yardımcı sınıflarını yazdım.",
+        "en": "I wrote the enums, structs and helper classes of all five projects."
+      },
+      "evidence": {
+        "tr": "GPS Konum Mesafesi (Haversine Formülü), Karmaşık Sayı Hesaplama, Trafik Işığı Durumu, Hava Durumu Tahmini ve Çalışan Rolleri ve Maaş Hesaplama klasörleri; depo 27 Kasım 2024'te yüklenmiş.",
+        "en": "The GPS Konum Mesafesi (Haversine), Karmaşık Sayı Hesaplama, Trafik Işığı Durumu, Hava Durumu Tahmini and Çalışan Rolleri ve Maaş Hesaplama folders; the repo was uploaded on 27 November 2024."
+      },
+      "now": {
+        "tr": "Kod incelenebilir.",
+        "en": "The code can be reviewed."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [],
+      "en": []
+    }
+  },
+  {
+    "slug": "ntp-lab-ilk-odevler",
+    "status": "hidden",
+    "featured": null,
+    "category": "egitim",
+    "tags": [
+      "C#",
+      "Konsol",
+      "BFS",
+      "Matris"
+    ],
+    "stage": "ders",
+    "year": 2024,
+    "repos": [
+      {
+        "name": "NTP_Lab",
+        "id": 873253403
+      }
+    ],
+    "title": {
+      "tr": "NTP Lab: İlk Ödevler",
+      "en": "OOP Lab: First Assignments"
+    },
+    "summary": {
+      "tr": "Adam asmaca, labirentte en kısa yol, robotların kurtardığı düğümler, spiral matris, matris çarpımı ve asal toplamı içeren ilk laboratuvar ödevleri.",
+      "en": "The first lab assignments: hangman, shortest path in a maze, nodes rescued by robots, a spiral matrix, matrix multiplication and a sum of primes."
+    },
+    "stageNote": {
+      "tr": "Ders ödevleri; README yok.",
+      "en": "Course assignments; no README."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "code",
+      "href": "https://github.com/Salihefendihsa/NTP_Lab",
+      "label": {
+        "tr": "Kodu incele",
+        "en": "Read the code"
+      }
+    },
+    "links": [
+      {
+        "type": "source",
+        "href": "https://github.com/Salihefendihsa/NTP_Lab",
+        "label": {
+          "tr": "Kaynak kodu",
+          "en": "Source code"
+        }
+      }
+    ],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "NTP laboratuvarının dönem başındaki ödevleri; döngü, dizi ve arama algoritmalarını çalışmak için.",
+        "en": "The early-term assignments of the object-oriented programming lab; to practise loops, arrays and search algorithms."
+      },
+      "flow": {
+        "tr": "Adam asmacada harf ya da kelimenin tamamı tahmin edilir, yanlış harfler listelenir. \"Altın Tapınak\" kullanıcının girdiği 0/1 labirentte en kısa yolu bulur ya da \"Yol Yok\" der; \"TechCity\" her robotun kaç düğüm kurtardığını sayar. Diğerleri N×N spiral matrisi çizer, iki matrisi (elle ya da rastgele) çarpar ve N'e kadar asal sayıları toplar.",
+        "en": "In hangman you guess a letter or the whole word and wrong letters are listed. \"Altın Tapınak\" finds the shortest path through a 0/1 maze the user types in, or says there is none; \"TechCity\" counts how many nodes each robot rescues. The rest draw an N×N spiral matrix, multiply two matrices (typed in or random) and sum the primes up to N."
+      },
+      "contribution": {
+        "tr": "Altı programın tamamını yazdım; labirent ve TechCity çözümlerinde kuyrukla genişlik öncelikli arama kullandım.",
+        "en": "I wrote all six programs; the maze and TechCity solutions use a queue-based breadth-first search."
+      },
+      "evidence": {
+        "tr": "adam_Asmaca, Altın Tapınak, TechCity, Spiral Matris, İki Matrisin Çarpımı ve N'e Kadar Asal Sayıların Toplamı klasörleri; TechCity/Program.cs içindeki BFS fonksiyonu. Depo 16 Ekim 2024'te yüklenmiş.",
+        "en": "The adam_Asmaca, Altın Tapınak, TechCity, Spiral Matris, İki Matrisin Çarpımı and N'e Kadar Asal Sayıların Toplamı folders; the BFS function in TechCity/Program.cs. The repo was uploaded on 16 October 2024."
+      },
+      "now": {
+        "tr": "Kod incelenebilir.",
+        "en": "The code can be reviewed."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [],
+      "en": []
+    }
+  },
+  {
+    "slug": "oryantasyon-videosu",
+    "status": "hidden",
+    "featured": null,
+    "category": "tasarim-video",
+    "tags": [
+      "Video",
+      "YouTube"
+    ],
+    "stage": "ders",
+    "year": 2024,
+    "repos": [
+      {
+        "name": "oryantasyon",
+        "id": 747878450
+      }
+    ],
+    "title": {
+      "tr": "Oryantasyon Dersi Videosu",
+      "en": "Orientation Course Video"
+    },
+    "summary": {
+      "tr": "Fırat Üniversitesi Yazılım Mühendisliği bölümündeki Yazılım Mühendisliği Oryantasyonu dersi için hazırladığım video.",
+      "en": "A video I made for the Software Engineering Orientation course in Fırat University's Software Engineering department."
+    },
+    "stageNote": {
+      "tr": "Ders ödevi. Not: YouTube'daki video başlığı \"java örnek soru çözümü\"; içerik yayından önce kontrol edilmeli.",
+      "en": "Course assignment. Note: the video's title on YouTube is \"java örnek soru çözümü\" (Java sample problem solution); check the content before publishing."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "watch",
+      "href": "https://youtu.be/Wla003pUwD4",
+      "label": {
+        "tr": "Videoyu izle",
+        "en": "Watch the video"
+      }
+    },
+    "links": [
+      {
+        "type": "source",
+        "href": "https://github.com/Salihefendihsa/oryantasyon",
+        "label": {
+          "tr": "Kaynak kodu",
+          "en": "Source code"
+        }
+      },
+      {
+        "type": "live",
+        "href": "https://youtu.be/Wla003pUwD4",
+        "label": {
+          "tr": "Videoyu izle",
+          "en": "Watch the video"
+        }
+      }
+    ],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "Oryantasyon dersinin ödevi olarak hazırlandı.",
+        "en": "Made as an assignment for the orientation course."
+      },
+      "flow": {
+        "tr": "Depo yalnızca bir README'den oluşuyor; README videonun ders kapsamında hazırlandığını söylüyor ve YouTube bağlantısını veriyor.",
+        "en": "The repo is just a README; it says the video was made for the course and links to it on YouTube."
+      },
+      "contribution": {
+        "tr": "Videoyu hazırlayıp kendi YouTube kanalıma yükledim ve depoya bağlantısını koydum.",
+        "en": "I made the video, uploaded it to my own YouTube channel and put the link in the repo."
+      },
+      "evidence": {
+        "tr": "README.md içindeki https://youtu.be/Wla003pUwD4 bağlantısı; depo Ocak 2024'te oluşturulmuş. Bağlantı açılıyor ve video sahibin kanalında.",
+        "en": "The https://youtu.be/Wla003pUwD4 link in README.md; the repo was created in January 2024. The link opens and the video is on the owner's channel."
+      },
+      "now": {
+        "tr": "Video YouTube'da izlenebilir.",
+        "en": "The video can be watched on YouTube."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [],
+      "en": []
+    }
+  },
+  {
+    "slug": "sinif-alistirmalari-4-hafta",
+    "status": "hidden",
+    "featured": null,
+    "category": "egitim",
+    "tags": [
+      "C#",
+      "Konsol",
+      "OOP",
+      "Kapsülleme"
+    ],
+    "stage": "ders",
+    "year": 2024,
+    "repos": [],
+    "title": {
+      "tr": "4. Hafta: Sınıf Alıştırmaları",
+      "en": "Week 4: Class Exercises"
+    },
+    "summary": {
+      "tr": "Adres defteri, araç kiralama, banka hesabı, kütüphane ve ürün indirimi için yazdığım beş küçük C# sınıfı.",
+      "en": "Five small C# classes I wrote for an address book, car rental, bank account, library and product discount."
+    },
+    "stageNote": {
+      "tr": "Haftalık ders uygulaması; örnek veriler kod içinde sabit.",
+      "en": "Weekly course assignment; the sample data is hard-coded."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/sinif-alistirmalari-4-hafta/",
+      "label": {
+        "tr": "Projeyi incele",
+        "en": "Read about it"
+      }
+    },
+    "links": [],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "NTP dersinin 4. hafta uygulaması; kurucu metot, özellik ve doğrulama yazmayı çalışmak için.",
+        "en": "The week-4 assignment of the object-oriented programming course; to practise constructors, properties and validation."
+      },
+      "flow": {
+        "tr": "Her proje kendi Main metodunda örnek nesneler kurar: hesaba para yatırıp çeker, aracı kiralayıp teslim eder, kütüphaneye kitap ekleyip listeler, ürüne 0–50 arası indirim uygular ve sonuçları konsola yazar.",
+        "en": "Each project builds sample objects in its own Main: deposits and withdraws money, rents and returns a car, adds books to a library and lists them, applies a 0–50% discount to a product and prints the results."
+      },
+      "contribution": {
+        "tr": "Beş sınıfın tamamını ve geçersiz miktar, yetersiz bakiye, zaten kiralanmış araç gibi durumların kontrollerini yazdım.",
+        "en": "I wrote all five classes and the checks for cases such as an invalid amount, insufficient balance or a car that is already rented."
+      },
+      "evidence": {
+        "tr": "Adres Defteri Sınıfı, Araç Kiralama Sınıfı, Banka Hesabı Sınıfı, Kütüphane Sınıfı ve Ürün Sınıfı klasörlerindeki Program.cs dosyaları; depo Kasım 2024'te yüklenmiş.",
+        "en": "The Program.cs files in the Adres Defteri, Araç Kiralama, Banka Hesabı, Kütüphane and Ürün Sınıfı folders; the repo was uploaded in November 2024."
+      },
+      "now": {
+        "tr": "Kod incelenebilir.",
+        "en": "The code can be reviewed."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [],
+      "en": []
+    },
+    "private": true
+  },
+  {
+    "slug": "xox-oyunu",
+    "status": "hidden",
+    "featured": null,
+    "category": "oyunlar",
+    "tags": [
+      "C#",
+      "WinForms",
+      ".NET Framework"
+    ],
+    "stage": "ders",
+    "year": 2024,
+    "repos": [],
+    "title": {
+      "tr": "Bilgisayara Karşı XOX",
+      "en": "Tic-Tac-Toe vs Computer"
+    },
+    "summary": {
+      "tr": "Bilgisayara karşı oynanan, skoru tutan Windows Forms XOX (tic-tac-toe) oyunu.",
+      "en": "A Windows Forms tic-tac-toe game against the computer that keeps score."
+    },
+    "stageNote": {
+      "tr": "Ders alıştırması; bilgisayar rastgele oynuyor, beraberlik ayrıca kontrol edilmiyor.",
+      "en": "Course exercise; the computer plays randomly and a draw is not detected separately."
+    },
+    "cover": {
+      "src": "media/xox-oyunu/bos-tahta.webp",
+      "w": 510,
+      "h": 716,
+      "alt": {
+        "tr": "Sarı pencerede soru işaretli dokuz kare, üstte Oyuncu ve Bilgisayar skorları, altta YENİLE düğmesi.",
+        "en": "A yellow window with nine question-mark squares, Player and Computer scores on top and a YENİLE button below."
+      }
+    },
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/xox-oyunu/",
+      "label": {
+        "tr": "Projeyi incele",
+        "en": "Read about it"
+      }
+    },
+    "links": [],
+    "media": [
+      {
+        "src": "media/xox-oyunu/oyun-ortasi.webp",
+        "w": 510,
+        "h": 716,
+        "alt": {
+          "tr": "Yeşil karelerde oyuncunun X'leri, turuncu karelerde bilgisayarın O'ları.",
+          "en": "The player's Xs on green squares and the computer's Os on orange squares."
+        },
+        "caption": {
+          "tr": "Oyun ortası: oyuncu X'leri yeşil, bilgisayarın O'ları turuncu boyanıyor.",
+          "en": "Mid-game: the player's Xs turn green and the computer's Os turn orange."
+        }
+      }
+    ],
+    "story": {
+      "who": {
+        "tr": "NTP laboratuvarı için; buton olayları ve kazanma kontrolünü çalışmak için yaptım.",
+        "en": "For the object-oriented programming lab; to practise button events and win checking."
+      },
+      "flow": {
+        "tr": "Oyuncu dokuz kareden birine tıklar ve X koyar; bir saniye sonra bilgisayar boş karelerden rastgele birine O koyar. Üçlü yapan olursa mesaj kutusu çıkar, ilgili skor bir artar ve tahta yenilenir; YENİLE düğmesi tahtayı elle sıfırlar.",
+        "en": "The player clicks one of nine squares to place an X; a second later the computer puts an O on a random empty square. When someone makes a line a message box appears, that side's score goes up and the board resets; the YENİLE button resets it by hand."
+      },
+      "contribution": {
+        "tr": "Formu, oyuncu ve bilgisayar hamlelerini, sekiz kazanma çizgisinin kontrolünü ve skor etiketlerini yazdım.",
+        "en": "I wrote the form, the player and computer moves, the check of all eight winning lines and the score labels."
+      },
+      "evidence": {
+        "tr": "WindowsFormsApp6/Form1.cs içindeki oyucuTikla, OyuncuSüre (1 sn'lik pcZaman zamanlayıcısı), KazananMi ve yenile metotları; depo Kasım 2024'te yüklenmiş.",
+        "en": "The oyucuTikla, OyuncuSüre (driven by the 1-second pcZaman timer), KazananMi and yenile methods in WindowsFormsApp6/Form1.cs; the repo was uploaded in November 2024."
+      },
+      "now": {
+        "tr": "Kod incelenebilir; ekran görüntüleri kaynak koddan derleyip çalıştırarak alındı.",
+        "en": "The code can be reviewed; the screenshots were taken by building and running the source."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [],
+      "en": []
+    },
+    "private": true
+  },
+  {
+    "slug": "auraproject",
+    "status": "published",
+    "featured": null,
+    "category": "yapay-zeka",
+    "tags": [
+      "Python",
+      "PyTorch",
+      "CLIP",
+      "YOLOv8",
+      "FastAPI",
+      "ChromaDB"
+    ],
+    "stage": "prototip",
+    "year": 2025,
+    "team": {
+      "members": [
+        {
+          "login": "Furkan-Can-Bayrak",
+          "name": "Furkan Can Bayrak",
+          "did": {
+            "tr": "Kıyafet sınıflandırma için FastAPI /categorize ucunu yazdı ve kombin önerisi uçlarıyla genişletti.",
+            "en": "Wrote the FastAPI /categorize endpoint for clothing classification and extended it with outfit recommendation endpoints."
+          }
+        },
+        {
+          "login": "mecidztrko",
+          "name": "Abdulmecit Öztürk",
+          "did": {
+            "tr": "API dosyalarında küçük bir düzeltme yaptı.",
+            "en": "Made a small fix in the API files."
+          }
+        }
+      ],
+      "together": {
+        "tr": "Aynı kıyafet tanıma ve kombin motoru üzerinde çalıştık; bu motor sonra üç kişilik Kombin Maker mobil uygulamasının yapay zekâ tarafı oldu.",
+        "en": "We worked on the same clothing recognition and outfit engine, which later became the AI side of the three-person Kombin Maker mobile app."
+      },
+      "myRole": {
+        "tr": "Yapay zekâ motorunun ana geliştiricisi.",
+        "en": "Main developer of the AI engine."
+      },
+      "myVisible": {
+        "tr": "Görüntü motoru, kural motorları, test laboratuvarı ve ayrı yapay zekâ servisi.",
+        "en": "The vision engine, rule engines, the test lab and the separate AI service."
+      },
+      "tryIt": {
+        "tr": "Herkese açık demo yok; yapay zekâ servisinin kodu herkese açık depoda.",
+        "en": "No public demo; the AI service code is in a public repository."
+      }
+    },
+    "repos": [
+      {
+        "name": "auraproject-ai-service",
+        "id": 1121039807
+      }
+    ],
+    "title": {
+      "tr": "AuraProject: Yapay Zekâ Moda Asistanı",
+      "en": "AuraProject: AI Fashion Assistant"
+    },
+    "summary": {
+      "tr": "Kıyafet fotoğrafından kategori, renk ve cinsiyeti çıkarıp gardıroptaki parçalardan hava durumuna ve tarza uygun kombin öneren yapay zekâ motoru. Kombin Maker uygulamasının yapay zekâ servisi bu çalışmadan çıktı.",
+      "en": "An AI engine that reads category, colour and gender from a clothing photo and suggests outfits from the wardrobe that suit the weather and the user's style. The AI service of the Kombin Maker app grew out of this work."
+    },
+    "stageNote": {
+      "tr": "Aralık 2025'te yazılmış bir prototip; yerelde çalışıyor.",
+      "en": "A prototype written in December 2025; it runs locally."
+    },
+    "cover": {
+      "src": "media/auraproject/01-sunum-giris.webp",
+      "w": 1440,
+      "h": 900,
+      "alt": {
+        "tr": "AURA tanıtım sayfası: koyu lacivert zeminde 'Yapay Zeka ile Akıllı Moda Asistanı' başlığı, Keşfet ve GitHub düğmeleri",
+        "en": "AURA presentation page: headline 'AI-powered smart fashion assistant' on dark navy, with Explore and GitHub buttons"
+      }
+    },
+    "primaryAction": {
+      "type": "code",
+      "href": "https://github.com/Salihefendihsa/auraproject-ai-service",
+      "label": {
+        "tr": "Yapay zekâ servisinin kodu",
+        "en": "AI service code"
+      }
+    },
+    "links": [],
+    "media": [
+      {
+        "src": "media/auraproject/02-model-mimarisi.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Teknoloji kartları (Streamlit, Flask, TorchVision, PyTrends) ve 'AI Model Mimarisi' bölümü: giriş katmanı, EfficientNet-B2 omurga, çok başlı sınıflandırıcı",
+          "en": "Technology cards (Streamlit, Flask, TorchVision, PyTrends) and the 'AI model architecture' section: input layer, EfficientNet-B2 backbone, multi-head classifier"
+        },
+        "caption": {
+          "tr": "Sınıflandırıcı mimarisi: tek görüntüden tür, renk ve cinsiyet için üç ayrı çıktı.",
+          "en": "Classifier architecture: three outputs for type, colour and gender from one image."
+        },
+        "mine": true
+      }
+    ],
+    "story": {
+      "who": {
+        "tr": "Gardırobunu fotoğraflayıp 'bugün ne giysem' sorusuna hava durumu, etkinlik ve tarzına göre cevap almak isteyen kullanıcı; bu cevabı kendi mobil uygulamasına bağlamak isteyen ekip.",
+        "en": "A user who photographs their wardrobe and wants an answer to 'what should I wear today' based on weather, occasion and style, and a team that wants to plug that answer into its mobile app."
+      },
+      "flow": {
+        "tr": "Fotoğraf yüklenir; YOLOv8 kıyafeti bulup kırpar, CLIP kategori, renk ve cinsiyeti tahmin eder ve etiket hiçbir zaman 'bilinmiyor' kalmaz. Parça vektör olarak ChromaDB'ye yazılır; kombin isteğinde renk ve stil uyumu kuralları, hava durumu ve trend bağlamı uygulanır, eksik parça varsa kombin tamamlanır. Ayrı FastAPI servisinde kullanıcının seçtiği parça sabit tutularak beş kombin üretilir ve istenirse sanal deneme görseli çizilir.",
+        "en": "A photo is uploaded; YOLOv8 finds and crops the garment, CLIP predicts category, colour and gender, and the label never ends up as 'unknown'. The item is stored as a vector in ChromaDB; for an outfit request colour and style rules, weather and trend context are applied, and missing pieces are filled in. In the separate FastAPI service the item the user picked stays fixed while five outfits are generated, with an optional virtual try-on image."
+      },
+      "contribution": {
+        "tr": "Görüntü motorunu (YOLOv8 + CLIP), etiket eşlemeyi, stil ve renk kuralları motorunu, bağlam ve trend motorlarını, boş gardırop için örnek parçalarla başlatmayı, kombin tamamlamayı, test laboratuvarı sayfasını ve doğrulama betiklerini ben yazdım. Ayrı yapay zekâ servisinin (FastAPI uçları, iş kaydı, API anahtarı ve hız sınırı, sanal deneme hattı) tamamı da benim.",
+        "en": "I wrote the vision engine (YOLOv8 + CLIP), label mapping, the style and colour rules engine, the context and trend engines, seeding an empty wardrobe with sample items, outfit completion, the test lab page and the validation scripts. The separate AI service (FastAPI endpoints, job records, API keys and rate limiting, the virtual try-on pipeline) is entirely mine as well."
+      },
+      "evidence": {
+        "tr": "İki deponun commit geçmişinden doğrulandı: motor commit'lerinin hepsi ve ayrı servisin tüm commit'leri bana ait; ekipten iki kişi /categorize API'sine ve küçük bir düzeltmeye katkı verdi. Yapay zekâ servisi deposu herkese açık, ana depo özel.",
+        "en": "Verified from the commit history of both repositories: all engine commits and every commit in the separate service are mine; two teammates contributed the /categorize API and a small fix. The AI service repository is public, the main repository is private."
+      },
+      "now": {
+        "tr": "Yayında değil, herkese açık demo yok. Kendi eğittiğimiz sınıflandırıcı ağırlıkları depoda yok; ilk depodaki sanal deneme basit bir yerleştirme olarak kaldı. Ekip daha sonra Kombin Maker'da kıyafet tanımayı Gemini'ye geçirdi.",
+        "en": "Not released and there is no public demo. Our own trained classifier weights are not in the repository, and the try-on in the first repository stayed a simple overlay. The team later switched clothing recognition to Gemini in Kombin Maker."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [],
+      "en": []
+    }
+  },
+  {
+    "slug": "kisisel-harcama-planlayici",
+    "status": "published",
+    "featured": null,
+    "category": "ortak",
+    "tags": [
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Tesseract OCR",
+      "Socket.IO"
+    ],
+    "stage": "prototip",
+    "year": 2026,
+    "private": true,
+    "team": {
+      "members": [
+        {
+          "login": "Yigit-Kerem-Canbay",
+          "name": "Yiğit Kerem Canbay",
+          "did": {
+            "tr": "Projenin ilk sürümünü depoya yükledi.",
+            "en": "Uploaded the first version of the project to the repository."
+          }
+        }
+      ],
+      "together": {
+        "tr": "Yiğit Kerem Canbay'ın deposu; ortak olarak ekliyim. Finans Pro bu kod tabanından devam ediyor.",
+        "en": "Yiğit Kerem Canbay's repository; I am a collaborator. Finans Pro continues from this codebase."
+      },
+      "myRole": {
+        "tr": "Belirsiz: depoya ortak olarak ekliyim ama kayıtlı bir katkım görünmüyor.",
+        "en": "Unclear: I am a collaborator on the repository, but no recorded contribution of mine is visible."
+      },
+      "myVisible": {
+        "tr": "Bu depoda benim adıma commit, issue ya da pull request yok.",
+        "en": "There are no commits, issues or pull requests under my name in this repository."
+      },
+      "tryIt": {
+        "tr": "Herkese açık demo yok.",
+        "en": "No public demo."
+      },
+      "roleUnclear": true
+    },
+    "repos": [],
+    "title": {
+      "tr": "Kişisel Harcama Planlayıcı",
+      "en": "Personal Spending Planner"
+    },
+    "summary": {
+      "tr": "Gelir-gider, bütçe ve hatırlatıcıları tutan, fiş ve banka ekstresi fotoğrafını okuyup kayda çeviren web tabanlı harcama planlayıcısı; Finans Pro bu kodun üzerine kuruldu.",
+      "en": "A web-based spending planner that keeps income, expenses, budgets and reminders, and turns receipt and bank-statement photos into entries; Finans Pro was built on top of this code."
+    },
+    "stageNote": {
+      "tr": "Prototip; yerini Finans Pro'ya bıraktı.",
+      "en": "Prototype; superseded by Finans Pro."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/kisisel-harcama-planlayici/",
+      "label": {
+        "tr": "Projeyi incele",
+        "en": "Read about it"
+      }
+    },
+    "links": [],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "Harcamasını elle tablo tutmadan izlemek isteyen kişi.",
+        "en": "Someone who wants to follow their spending without keeping a spreadsheet by hand."
+      },
+      "flow": {
+        "tr": "Kullanıcı tarayıcıdan gelir ve gider girer, kategori bütçesi tanımlar; fiş ya da ekstre fotoğrafı yükleyince Tesseract metni okur ve kayıt önerir. Hatırlatıcılar e-postayla gider, altın fiyatı çekilir, değişiklikler Socket.IO ile ekrana yansır.",
+        "en": "The user enters income and expenses in the browser and sets category budgets; uploading a receipt or statement photo lets Tesseract read it and propose entries. Reminders go out by email, the gold price is fetched, and changes reach the screen via Socket.IO."
+      },
+      "contribution": {
+        "tr": "Bu depoda adıma commit yok, rolüm belirsiz. Ertesi gün başlattığım Finans Pro sunucusu bu kodun üzerine kuruldu (ön yüz betiği aynı, sunucu dosyası büyük ölçüde ortak); bu ilk sürümü kimin yazdığını depo kaydından ayıramıyorum.",
+        "en": "There are no commits under my name here and my role is unclear. The Finans Pro server I started the next day was built on this code (the front-end script is identical and the server file largely shared); the repository history does not show who wrote this first version."
+      },
+      "evidence": {
+        "tr": "Depoda Yiğit Kerem Canbay'ın tek bir 'ilk sürüm' commit'i var; benim adıma commit, issue ya da pull request yok.",
+        "en": "The repository has a single 'first version' commit by Yiğit Kerem Canbay; there are no commits, issues or pull requests under my name."
+      },
+      "now": {
+        "tr": "Ağustos 2026'da yüklenmiş tek sürüm; yerel MongoDB ile çalışacak şekilde ayarlı, yayında değil. Geliştirme Finans Pro olarak devam etti.",
+        "en": "A single version uploaded in August 2026, set up to run against a local MongoDB; not released. Development continued as Finans Pro."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [],
+      "en": []
+    }
+  },
+  {
+    "slug": "kurumsal-randevu",
+    "status": "published",
+    "featured": null,
+    "category": "ortak",
+    "tags": [
+      "Next.js 16",
+      "React 19",
+      "Supabase",
+      "PostgreSQL RLS",
+      "İyzico",
+      "Netgsm"
+    ],
+    "stage": "gelistiriliyor",
+    "year": 2026,
+    "private": true,
+    "team": {
+      "members": [
+        {
+          "login": "talhamercan",
+          "name": "Talha Mercan",
+          "did": {
+            "tr": "Şemayı, panel ekranlarını, abonelik ve ödeme akışını, SMS kuyruğunu ve testleri yazdı.",
+            "en": "Wrote the schema, panel screens, subscription and payment flow, SMS queue and tests."
+          }
+        }
+      ],
+      "together": {
+        "tr": "Talha Mercan'ın deposu; ortak olarak ekliyim.",
+        "en": "Talha Mercan's repository; I am added as a collaborator."
+      },
+      "myRole": {
+        "tr": "Belirsiz: depoya ortak olarak ekliyim ama kayıtlı bir katkım görünmüyor.",
+        "en": "Unclear: I am a collaborator on the repository, but no recorded contribution of mine is visible."
+      },
+      "myVisible": {
+        "tr": "Bu depoda benim adıma commit, issue ya da pull request yok.",
+        "en": "There are no commits, issues or pull requests under my name in this repository."
+      },
+      "tryIt": {
+        "tr": "Herkese açık demo yok.",
+        "en": "No public demo."
+      },
+      "roleUnclear": true
+    },
+    "repos": [],
+    "title": {
+      "tr": "Kurumsal Randevu Paneli",
+      "en": "Business Booking Panel"
+    },
+    "summary": {
+      "tr": "Randevuyla çalışan işletmeler için abonelikli, çok şubeli bir yönetim paneli: takvim, müşteri, personel, kasa, stok, SMS hatırlatma ve kampanya tek yerde.",
+      "en": "A subscription-based, multi-branch management panel for appointment-based businesses: calendar, customers, staff, till, stock, SMS reminders and campaigns in one place."
+    },
+    "stageNote": {
+      "tr": "Kasım 2026'da yazıldı; herkese açık sürüm yok.",
+      "en": "Written in November 2026; no public release."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/kurumsal-randevu/",
+      "label": {
+        "tr": "Projeyi incele",
+        "en": "Read about it"
+      }
+    },
+    "links": [],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "Birden fazla personeli ya da şubesi olan, randevu, kasa ve müşteri iletişimini tek panelden yürütmek isteyen işletme.",
+        "en": "A business with several staff or branches that wants to run bookings, the till and customer messaging from one panel."
+      },
+      "flow": {
+        "tr": "İşletme plan seçip abone olur; kendi adresli sayfasından müşteriler randevu alır, iptal eder. Panelde tekrarlayan randevular, çakışma planlama, SMS hatırlatma kuyruğu, izinli müşterilere kampanya, kasa, stok, raporlar ve destek talepleri yönetilir; süresi biten hesap veritabanı politikalarıyla yazmaya kapanır.",
+        "en": "The business picks a plan and subscribes; customers book and cancel from its own page. The panel handles recurring bookings, conflict planning, an SMS reminder queue, campaigns to opted-in customers, the till, stock, reports and support tickets; an expired account is locked for writes by database policies."
+      },
+      "contribution": {
+        "tr": "Bu projede doğrulanabilir bir katkım yok; ortak olarak depoya erişimim var, rolüm belirsiz.",
+        "en": "I have no verifiable contribution in this project; I have collaborator access to the repository and my role is unclear."
+      },
+      "evidence": {
+        "tr": "Depodaki tüm commit'ler Talha Mercan'a ait; benim adıma commit, issue ya da pull request yok.",
+        "en": "All commits in the repository are by Talha Mercan; there are no commits, issues or pull requests under my name."
+      },
+      "now": {
+        "tr": "Geliştiriliyor; yayın adresi yok. Ödeme ve SMS sağlayıcı bağlantıları kodda var, canlı hesapla denenip denenmediği belli değil.",
+        "en": "In development with no public URL. Payment and SMS provider integrations exist in code; whether they were tried with live accounts is not clear."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [],
+      "en": []
+    }
+  },
+  {
+    "slug": "mobil-oyun-atolyesi",
+    "status": "published",
+    "featured": null,
+    "category": "ortak",
+    "tags": [
+      "Unity 6",
+      "C#",
+      "Mobil oyun",
+      "Oyun tasarımı",
+      "Python araçları"
+    ],
+    "stage": "prototip",
+    "year": 2026,
+    "private": true,
+    "team": {
+      "members": [
+        {
+          "login": "talhamercan",
+          "name": "Talha Mercan",
+          "did": {
+            "tr": "Oyun planlarını, görev paketlerini, asset rehberlerini ve yardımcı araçları yazdı; prototipleri kodlama yardımcısıyla kurdu.",
+            "en": "Wrote the game plans, task packs, asset guides and helper tools, and built the prototypes with a coding assistant."
+          }
+        }
+      ],
+      "together": {
+        "tr": "Talha Mercan'ın deposu; ortak olarak ekliyim ve kendi hesabımda bir kopyası var.",
+        "en": "Talha Mercan's repository; I am a collaborator and keep a copy on my own account."
+      },
+      "myRole": {
+        "tr": "Belirsiz: depoya ortak olarak ekliyim ama kayıtlı bir katkım görünmüyor.",
+        "en": "Unclear: I am a collaborator on the repository, but no recorded contribution of mine is visible."
+      },
+      "myVisible": {
+        "tr": "Kendi kopyamda yapay zekâ yardımcısıyla eklenmiş bir yol haritası ve görev metni var; ana depoda adıma kayıt yok.",
+        "en": "My copy has a roadmap and task prompt added with an AI assistant; the main repository has nothing under my name."
+      },
+      "tryIt": {
+        "tr": "Herkese açık indirme yok; Windows derlemeleri depo içinde.",
+        "en": "No public download; Windows builds are inside the repository."
+      },
+      "roleUnclear": true
+    },
+    "repos": [],
+    "title": {
+      "tr": "Mobil Oyun Atölyesi",
+      "en": "Mobile Game Workshop"
+    },
+    "summary": {
+      "tr": "Dikey ekranlı mobil oyunlar için tasarım belgeleri, görev kartları ve Unity prototiplerinin toplandığı ortak depo; ilk oyun Kuzey Hisarı adlı bir kale savunması.",
+      "en": "A shared repository of design documents, task cards and Unity prototypes for portrait mobile games; the first game is a castle-defence prototype called Kuzey Hisarı."
+    },
+    "stageNote": {
+      "tr": "Kasım 2026'da başladı; prototip aşamasında.",
+      "en": "Started in November 2026; prototype stage."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/mobil-oyun-atolyesi/",
+      "label": {
+        "tr": "Projeyi incele",
+        "en": "Read about it"
+      }
+    },
+    "links": [],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "Telefon için kısa oturumlu oyunlar çıkarmak isteyen küçük bir ekip.",
+        "en": "A small team that wants to ship short-session games for phones."
+      },
+      "flow": {
+        "tr": "Her oyun için önce plan, envanter ve görev paketi yazılır; prototip Unity'de kurulur, Play Mode testinden geçer ve Windows'ta oynanabilir bir derleme olarak paylaşılır. Kuzey Hisarı'nda kral akıncılara otomatik ateş eder, düşen altını toplayıp kule kurar; beş bölge, on dalga var.",
+        "en": "Each game starts with a plan, an inventory and a task pack; the prototype is built in Unity, passes a Play Mode test and is shared as a playable Windows build. In Kuzey Hisarı the king fires at raiders automatically, collects dropped gold and builds towers across five regions and ten waves."
+      },
+      "contribution": {
+        "tr": "Bu projede doğrulanabilir bir kod katkım yok. Kendi hesabımdaki kopyada yapay zekâ yardımcısıyla eklenmiş bir yol haritası ve görev metni commit'i var ve ekibin denetim raporu bu yol haritasına bağlantı veriyor; bunun ötesinde rolüm belirsiz.",
+        "en": "I have no verifiable code contribution in this project. My own copy of the repository has a commit, made with an AI assistant, that adds a roadmap and a task prompt, and the team's audit report links to that roadmap; beyond that my role is unclear."
+      },
+      "evidence": {
+        "tr": "Ana depodaki commit'ler Talha Mercan'a ve bir kodlama yardımcısına ait; benim adıma commit, issue ya da pull request yok.",
+        "en": "Commits in the main repository are by Talha Mercan and a coding assistant; there are no commits, issues or pull requests under my name."
+      },
+      "now": {
+        "tr": "Kuzey Hisarı ve on kadar oyun Windows'ta oynanabilir prototip; telefon testleri ve mağaza yayını henüz yapılmadı.",
+        "en": "Kuzey Hisarı and about ten other games are playable Windows prototypes; phone testing and store release have not happened yet."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [],
+      "en": []
+    }
+  },
+  {
+    "slug": "optivark-randevu",
+    "status": "published",
+    "featured": null,
+    "category": "ortak",
+    "tags": [
+      "Next.js 14",
+      "TypeScript",
+      "Prisma",
+      "Supabase",
+      "Vercel",
+      "Vitest"
+    ],
+    "stage": "yayinda",
+    "year": 2026,
+    "private": true,
+    "team": {
+      "members": [
+        {
+          "login": "talhamercan",
+          "name": "Talha Mercan",
+          "did": {
+            "tr": "Uygulamanın tamamını yazdı ve Vercel'e yayınladı.",
+            "en": "Wrote the whole application and deployed it to Vercel."
+          }
+        }
+      ],
+      "together": {
+        "tr": "Depo adı, Optivark stüdyo sitesiyle aynı markayı taşıyor; demo 'Atelier Lumière' adlı örnek bir salonla açılıyor.",
+        "en": "The repository name carries the same brand as the Optivark studio site; the demo opens with a sample salon called 'Atelier Lumière'."
+      },
+      "myRole": {
+        "tr": "Belirsiz: depoya ortak olarak ekliyim ama kayıtlı bir katkım görünmüyor.",
+        "en": "Unclear: I am a collaborator on the repository, but no recorded contribution of mine is visible."
+      },
+      "myVisible": {
+        "tr": "Bu depoda benim adıma commit, issue ya da pull request yok.",
+        "en": "There are no commits, issues or pull requests under my name in this repository."
+      },
+      "tryIt": {
+        "tr": "Canlı demo açık: optivark-randevu.vercel.app",
+        "en": "The live demo is open: optivark-randevu.vercel.app"
+      },
+      "roleUnclear": true
+    },
+    "repos": [],
+    "title": {
+      "tr": "Randevu ve Hediye Çarkı",
+      "en": "Booking and Gift Wheel"
+    },
+    "summary": {
+      "tr": "Güzellik salonu, berber ya da klinik gibi işletmelerin kendi siteleriymiş gibi görünen online randevu sistemi; müşteri randevu alırken hediye çarkı çevirip indirim veya hediye kazanıyor.",
+      "en": "A white-label online booking system that looks like the business's own website for salons, barbers or clinics; while booking, customers spin a gift wheel to win a discount or a gift."
+    },
+    "stageNote": {
+      "tr": "Demo yayında (Ekim 2026); hatırlatmalar SMS'siz modda e-posta ve WhatsApp ile çalışıyor.",
+      "en": "Demo live (October 2026); reminders run via email and WhatsApp in an SMS-free mode."
+    },
+    "cover": {
+      "src": "media/optivark-randevu/01-ana-sayfa.webp",
+      "w": 1440,
+      "h": 900,
+      "alt": {
+        "tr": "Örnek salon 'Atelier Lumière' ana sayfası: 'Kendinize ayırdığınız an, en güzel yatırım' başlığı, Randevu Al ve Hediye Çarkını Çevir düğmeleri, solda çark açılır penceresi",
+        "en": "Home page of the sample salon 'Atelier Lumière': headline about time for yourself being the best investment, Book and Spin the Gift Wheel buttons, a wheel pop-up on the left"
+      }
+    },
+    "primaryAction": {
+      "type": "live",
+      "href": "https://optivark-randevu.vercel.app",
+      "label": {
+        "tr": "Canlı sürümü aç",
+        "en": "Open the live version"
+      }
+    },
+    "links": [
+      {
+        "type": "live",
+        "href": "https://optivark-randevu.vercel.app",
+        "label": {
+          "tr": "Canlı sürüm",
+          "en": "Live version"
+        }
+      }
+    ],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "Randevuyla çalışan ve müşterisinin geri gelmesini, paylaşım yapmasını isteyen küçük işletme.",
+        "en": "A small appointment-based business that wants customers to come back and share it."
+      },
+      "flow": {
+        "tr": "Müşteri beş adımlı sihirbazla hizmet, personel ve saat seçip randevu kodu alır; çarkı telefon numarasıyla bir kez çevirir. Yönetici panelinde takvim, randevular, hizmetler, ekip, kapalı günler, çark ayarları, kuponlar ve sadakat seviyeleri yönetilir; hatırlatma e-posta ya da WhatsApp ile gider.",
+        "en": "The customer picks a service, staff member and time in a five-step wizard and gets a booking code, then spins the wheel once with their phone number. The admin panel manages the calendar, bookings, services, team, closed days, wheel settings, coupons and loyalty tiers; reminders go out by email or WhatsApp."
+      },
+      "contribution": {
+        "tr": "Bu projede doğrulanabilir bir katkım yok; ortak olarak depoya erişimim var, rolüm belirsiz.",
+        "en": "I have no verifiable contribution in this project; I have collaborator access to the repository and my role is unclear."
+      },
+      "evidence": {
+        "tr": "Depodaki tüm commit'ler Talha Mercan'a ait; benim adıma commit, issue ya da pull request yok. Canlı demo adresi çalışıyor ve örnek bir salonla açılıyor.",
+        "en": "All commits in the repository are by Talha Mercan; there are no commits, issues or pull requests under my name. The live demo URL works and opens with a sample salon."
+      },
+      "now": {
+        "tr": "Vercel'de örnek verili bir demo yayında; gerçek bir işletmeye bağlı değil.",
+        "en": "A demo with sample data is live on Vercel; it is not connected to a real business."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [],
+      "en": []
+    }
+  },
+  {
+    "slug": "sub-zero",
+    "status": "published",
+    "featured": null,
+    "category": "ortak",
+    "tags": [
+      "Android",
+      "Java",
+      "Room",
+      "Gemini",
+      "Widget"
+    ],
+    "stage": "prototip",
+    "year": 2026,
+    "private": true,
+    "team": {
+      "members": [
+        {
+          "login": "yusufgungor01",
+          "name": "Yusuf Güngör",
+          "did": {
+            "tr": "Uygulamanın tamamını yazdı.",
+            "en": "Wrote the whole app."
+          }
+        }
+      ],
+      "together": {
+        "tr": "Yusuf Güngör'ün deposu; ortak olarak ekliyim.",
+        "en": "Yusuf Güngör's repository; I am added as a collaborator."
+      },
+      "myRole": {
+        "tr": "Belirsiz: depoya ortak olarak ekliyim ama kayıtlı bir katkım görünmüyor.",
+        "en": "Unclear: I am a collaborator on the repository, but no recorded contribution of mine is visible."
+      },
+      "myVisible": {
+        "tr": "Bu depoda benim adıma commit, issue ya da pull request yok.",
+        "en": "There are no commits, issues or pull requests under my name in this repository."
+      },
+      "tryIt": {
+        "tr": "Herkese açık sürüm yok.",
+        "en": "No public build."
+      },
+      "roleUnclear": true
+    },
+    "repos": [],
+    "title": {
+      "tr": "Sub-Zero: Abonelik ve Kişisel Finans",
+      "en": "Sub-Zero: Subscriptions and Personal Finance"
+    },
+    "summary": {
+      "tr": "Kullanıcının aboneliklerini ve tasarruf hedeflerini takip edip yaklaşan ödemeleri hatırlatan, harcamaları yapay zekâyla yorumlayan Android uygulaması.",
+      "en": "An Android app that tracks a user's subscriptions and savings goals, reminds them of upcoming payments and comments on spending with AI."
+    },
+    "stageNote": {
+      "tr": "Prototip; yayında değil.",
+      "en": "Prototype; not released."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/sub-zero/",
+      "label": {
+        "tr": "Projeyi incele",
+        "en": "Read about it"
+      }
+    },
+    "links": [],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "Hangi aboneliğe ne ödediğini unutan ve aylık yükünü görmek isteyen kullanıcı.",
+        "en": "Someone who loses track of what they pay for which subscription and wants to see their monthly load."
+      },
+      "flow": {
+        "tr": "Kullanıcı aboneliklerini ekler; uygulama bunları cihazdaki veritabanında tutar, ödeme günü yaklaşınca bildirim gönderir ve ana ekran widget'ında gösterir. İstatistik ekranı kur bilgisiyle toplamları çıkarır, yapay zekâ analizi ekranında Gemini ile sohbet edilebilir.",
+        "en": "The user adds subscriptions; the app keeps them in an on-device database, sends a notification as a payment date approaches and shows them in a home-screen widget. The stats screen totals them with exchange rates, and the AI analysis screen lets the user chat with Gemini."
+      },
+      "contribution": {
+        "tr": "Bu projede doğrulanabilir bir katkım yok; ortak olarak depoya erişimim var, rolüm belirsiz.",
+        "en": "I have no verifiable contribution in this project; I have collaborator access to the repository and my role is unclear."
+      },
+      "evidence": {
+        "tr": "Depodaki tüm commit'ler Yusuf Güngör'e ait ve tek günde yazılmış; benim adıma commit, issue ya da pull request yok.",
+        "en": "All commits are by Yusuf Güngör and were written in a single day; there are no commits, issues or pull requests under my name."
+      },
+      "now": {
+        "tr": "Ağustos 2026'da yazılmış bir prototip; mağazada değil.",
+        "en": "A prototype written in August 2026; not in any store."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [],
       "en": []
     }
   }

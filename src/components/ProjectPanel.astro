@@ -1,0 +1,71 @@
+---
+// Kategori odasında bir projeye yaklaşıp açınca: proje kendini anlatır (görüntü/video, ne yapıyor, benim payım, durum, bağlantılar).
+import BookingLab from './BookingLab.astro';
+import JpegLab from './JpegLab.astro';
+import Compare from './Compare.astro';
+import { type Lang } from '../lib/i18n';
+import { href, asset, stageLabel, categoryOf, imageOf } from '../lib/data';
+interface Props { lang: Lang; p: any }
+const { lang, p } = Astro.props;
+const T = (tr: string, en: string) => (lang === 'tr' ? tr : en);
+const cover = imageOf(p);
+const shots = [p.cover, ...(p.media ?? [])].filter(Boolean).filter((m: any, i: number, a: any[]) => a.findIndex((x: any) => x.src === m.src) === i).slice(0, 4);
+const role = p.team ? p.team.myRole[lang] : p.story.contribution[lang];
+const external = [...(p.links ?? []).filter((l: any) => l.type === 'live'), ...(p.links ?? []).filter((l: any) => l.type !== 'live')];
+const primaryExternal = /^https:/.test(p.primaryAction.href) && !external.some((l: any) => l.href === p.primaryAction.href);
+---
+<aside class="ws-panel pp" data-panel={`p:${p.slug}`} hidden aria-labelledby={`pp-${p.slug}`}>
+  <div class="ws-panel-head">
+    <p class="ws-kicker">{categoryOf(p.category).title[lang]}</p>
+    <button type="button" class="btn small ghost" data-close>{T('Odaya dön', 'Back to the room')} <kbd class="kb-only">Esc</kbd></button>
+  </div>
+  <h2 id={`pp-${p.slug}`} tabindex="-1" data-autofocus>{p.title[lang]}</h2>
+  {p.clientName && <p class="pp-client">{p.clientUrl ? <a href={p.clientUrl} target="_blank" rel="noopener">{p.clientName}</a> : p.clientName}</p>}
+  <p class="pp-sum">{p.summary[lang]}</p>
+  <p class="pp-meta">
+    <span class="stage" data-stage={p.stage}>{stageLabel(p.stage, lang)}</span>
+    {p.team && <span class="tag">{T('Ortak proje', 'Joint project')}</span>}
+    {p.private && <span class="tag">{T('Kapalı kaynak', 'Closed source')}</span>}
+    {p.tags.slice(0, 4).map((t: string) => <span class="tag dim">{t}</span>)}
+  </p>
+
+  {p.slug === 'maison-berber' ? <BookingLab lang={lang} compact />
+    : p.slug === 'jpeg-nicemleme' ? <JpegLab lang={lang} />
+    : p.video ? <video controls muted playsinline preload="none" poster={asset(p.video.poster)} width={p.video.w} height={p.video.h}><source src={asset(p.video.src)} type="video/mp4" />{p.video.webm && <source src={asset(p.video.webm)} type="video/webm" />}</video>
+    : cover ? <img src={asset(cover.src)} loading="lazy" alt={cover.alt?.[lang] ?? ''} width={cover.w} height={cover.h} /> : null}
+  {p.sketch && <Compare lang={lang} sketch={p.sketch} id={`cmp-${p.slug}`} />}
+  {shots.length > 1 && (
+    <div class="pp-shots">
+      {shots.filter((m: any) => m.src !== cover?.src).slice(0, 3).map((m: any) => <figure><img src={asset(m.src)} loading="lazy" alt={m.alt[lang]} width={m.w} height={m.h} />{m.caption && <figcaption>{m.caption[lang]}</figcaption>}</figure>)}
+    </div>
+  )}
+
+  <h3>{T('Ne işe yarıyor?', 'What does it do?')}</h3>
+  <p>{p.story.flow[lang]}</p>
+  <h3>{p.team ? T('Bu projedeki payım', 'My part in this project') : T('Ne yaptım?', 'What did I build?')}</h3>
+  <p>{role}</p>
+  {p.team && p.team.roleUnclear && <p class="dim small">{T('Ekip deposunda bu payı gösteren bir kayıt bulunmadığı için ekip çalışması olarak gösteriliyor.', 'Shown as team work: the team repository has no record that shows this part.')}</p>}
+  {p.team && <p class="dim small">{T('Ekip', 'Team')}: Salih Altınışık, {p.team.members.map((m: any) => m.name ?? m.login).join(', ')}</p>}
+  <h3>{T('Şu an nerede?', 'Where is it now?')}</h3>
+  <p>{p.stageNote[lang]}</p>
+
+  <p class="acts">
+    {primaryExternal && <a class="btn live" href={p.primaryAction.href} target="_blank" rel="noopener">{p.primaryAction.label[lang]}</a>}
+    {external.map((l: any) => <a class={`btn ${l.type === 'live' ? 'live' : 'small ghost'}`} href={l.href} target="_blank" rel="noopener">{l.label[lang]}</a>)}
+    <a class="btn small" href={href(lang, `projeler/${p.slug}/`)}>{T('Projenin tam sayfası', 'Full project page')}</a>
+  </p>
+</aside>
+
+<style>
+  .pp h2 { margin-top: 0.2rem; }
+  .pp-client { margin: -0.2rem 0 0.4rem; color: var(--lamp); font-weight: 700; }
+  .pp-client a { color: inherit; }
+  .pp-sum { font-size: 1.08rem; }
+  .pp-meta { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; align-items: center; font-size: 0.85rem; }
+  .pp-meta .tag { padding: 0.1rem 0.55rem; border-radius: 999px; background: #ffffff12; }
+  .pp-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.5rem; }
+  .pp-shots figure { margin: 0; }
+  .pp-shots img { margin: 0 !important; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+  .pp-shots figcaption { font-size: 0.75rem; color: var(--paper-dim); margin-top: 0.2rem; }
+  .small { font-size: 0.85rem; }
+</style>
