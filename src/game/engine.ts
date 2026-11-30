@@ -5,9 +5,8 @@ type Mode = 'keyboard' | 'mouse' | 'touch';
 interface Cfg {
   lang: 'tr' | 'en';
   images: Record<string, string>;
-  projImages: Record<string, string>;
   stations: Record<string, { name: string; verb: string }>;
-  rooms: { id: string; title: string; colors: [string, string]; items: { slug: string; title: string }[] }[];
+  rooms: { id: string; title: string; colors: [string, string]; items: { slug: string; title: string; summary: string; client?: string; stage: string; team?: boolean; imgs: string[]; video?: string; webm?: string }[] }[];
   t: Record<string, string>;
 }
 
@@ -32,15 +31,15 @@ export function startAtelier(root: HTMLElement) {
 
   // ---------- Odalar ----------
   const rooms: Record<string, RoomDef> = { hub: hubRoom() };
-  for (const r of cfg.rooms) rooms[r.id] = galleryRoom(r.id, r.title, r.colors, r.items.map((it) => ({ slug: it.slug, title: it.title, imgKey: `p:${it.slug}` })));
+  for (const r of cfg.rooms) rooms[r.id] = galleryRoom(r.id, r.title, r.colors, r.items.map((it) => ({ slug: it.slug, title: it.title, imgKey: `p:${it.slug}:0`, imgKeys: it.imgs.map((_, i) => `p:${it.slug}:${i}`) })));
   let room: RoomDef = rooms.hub;
   const roomTitle = (id: string) => (id === 'hub' ? T.hubName : cfg.rooms.find((r) => r.id === id)?.title ?? id);
 
   // ---------- Görseller (odaya girince yüklenir) ----------
   const img: Record<string, HTMLImageElement | null> = {};
-  const load = (k: string, src: string) => { if (img[k]) return; const im = new Image(); im.onload = () => { if (room.id === 'hub' || k.startsWith('p:')) paintBg(true); }; im.src = src; img[k] = im; };
+  const load = (k: string, src: string) => { if (img[k]) return; const im = new Image(); im.decoding = 'async'; if (!k.startsWith('p:')) im.onload = () => { if (room.id === 'hub') paintBg(true); }; im.src = src; img[k] = im; };
   for (const [k, src] of Object.entries(cfg.images)) load(k, src);
-  const loadRoom = (id: string) => { const r = cfg.rooms.find((x) => x.id === id); r?.items.forEach((it) => cfg.projImages[it.slug] && load(`p:${it.slug}`, cfg.projImages[it.slug])); };
+  const loadRoom = (id: string) => { const r = cfg.rooms.find((x) => x.id === id); r?.items.forEach((it) => it.imgs.forEach((src, i) => load(`p:${it.slug}:${i}`, src))); };
   function paintBg(force = true) {
     const want = Math.min(10, Math.ceil(Math.max(cam.ts || 1, cam.s || 1) * Math.min(2, window.devicePixelRatio || 1) * 1.15));
     if (!force && want <= bgScale) return;
@@ -139,6 +138,29 @@ export function startAtelier(root: HTMLElement) {
   const dialogOk = $<HTMLButtonElement>('[data-tour-ok]');
   const ringEl = $<HTMLElement>('.ws-ring');
   const fade = root.querySelector<HTMLElement>('.ws-fade');
+  const info = root.querySelector<HTMLElement>('.ws-info');
+  // Önündeki projenin videosu ekranda oynar (tek video öğesi, sessiz, döngüde)
+  const vid = document.createElement('video'); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'none'; vid.setAttribute('aria-hidden', 'true');
+  let vidSlug: string | null = null;
+  const itemOf = (stId: string | undefined | null) => { if (!stId?.startsWith('p:')) return null; const slug = stId.slice(2); for (const r of cfg.rooms) { const it = r.items.find((i) => i.slug === slug); if (it) return it; } return null; };
+  function syncNear() {
+    const it = !openId ? itemOf(hot?.id) : null;
+    // video
+    const want = it?.video && !reduce ? it.slug : null;
+    if (want !== vidSlug) {
+      vid.pause(); vidSlug = want;
+      const mp4ok = !!vid.canPlayType('video/mp4; codecs="avc1.42E01E"');
+      if (want && it?.video) { vid.src = mp4ok || !it.webm ? it.video : it.webm; vid.play().catch(() => {}); } else vid.removeAttribute('src');
+    }
+    // bilgi kartı: proje kendini anlatır
+    if (!info) return;
+    if (!it) { info.hidden = true; return; }
+    info.hidden = false;
+    info.querySelector('[data-i-title]')!.textContent = it.title;
+    const cl = info.querySelector<HTMLElement>('[data-i-client]')!; cl.textContent = it.client ?? ''; cl.hidden = !it.client;
+    info.querySelector('[data-i-sum]')!.textContent = it.summary;
+    info.querySelector('[data-i-meta]')!.textContent = [it.stage, it.team ? T.teamWork : '', it.video ? T.videoOn : ''].filter(Boolean).join(' · ');
+  }
   const roomNameEls = [...root.querySelectorAll<HTMLElement>('[data-room-name]')];
   const hotspots = [...root.querySelectorAll<HTMLAnchorElement>('[data-station]')];
   const labels = [...root.querySelectorAll<HTMLElement>('[data-label]')];
@@ -210,7 +232,7 @@ export function startAtelier(root: HTMLElement) {
   function setRoom(id: string, at?: { x: number; y: number; dir?: string }) {
     if (!rooms[id]) return;
     room = rooms[id]; buildGrid(); loadRoom(id); paintBg(true);
-    const p = at ?? room.start; me.x = p.x; me.y = p.y; me.dir = at?.dir ?? 'right'; path = []; pendingOpen = null; keys.clear(); hot = null;
+    const p = at ?? room.start; me.x = p.x; me.y = p.y; me.dir = at?.dir ?? 'right'; path = []; pendingOpen = null; keys.clear(); hot = null; syncNear();
     markSeen(id);
     syncRoomDom();
     const url = new URL(location.href); if (id === 'hub') url.searchParams.delete('oda'); else url.searchParams.set('oda', id); url.searchParams.delete('nesne'); history.replaceState(history.state, '', url);
@@ -307,6 +329,7 @@ export function startAtelier(root: HTMLElement) {
     if (panelId === 'ortak') showTeamTab(panel, st.id === 'ortak-defter' ? 'katki' : 'urun');
     panel.querySelectorAll<HTMLImageElement>('img[data-src]').forEach((im) => { im.src = im.dataset.src!; im.removeAttribute('data-src'); });
     root.classList.add('is-open');
+    syncNear();
     if (room.id === 'hub' && panelId === 'ortak') markSeen('ortak');
     setCamTarget(focusCamera(st));
     const url = new URL(location.href); url.searchParams.set('nesne', st.id); history.replaceState(history.state, '', url);
@@ -318,7 +341,7 @@ export function startAtelier(root: HTMLElement) {
     if (!openId) return;
     const st = stationById(openId);
     panels.forEach((p) => { p.hidden = true; p.classList.remove('open'); p.querySelectorAll('video').forEach((v) => v.pause()); });
-    openId = null; root.classList.remove('is-open');
+    openId = null; root.classList.remove('is-open'); syncNear();
     if (st) { me.x = st.spot.x; me.y = st.spot.y; me.dir = st.face; }
     setCamTarget(baseCamera());
     const url = new URL(location.href); url.searchParams.delete('nesne'); history.replaceState(history.state, '', url);
@@ -417,7 +440,7 @@ export function startAtelier(root: HTMLElement) {
     }
     let best: StationDef | null = null, bd = 22;
     for (const s of room.stations) { const d = Math.hypot(me.x - s.spot.x, me.y - s.spot.y); if (d < bd) { bd = d; best = s; } }
-    if (best !== hot) { hot = best; if (tour === 'walk' && hot?.id === 'ortak-monitor') setTour('near'); updateHints(); }
+    if (best !== hot) { hot = best; if (tour === 'walk' && hot?.id === 'ortak-monitor') setTour('near'); updateHints(); syncNear(); }
   }
 
   function render(now: number) {
@@ -430,7 +453,7 @@ export function startAtelier(root: HTMLElement) {
     placeOverlays(now);
   }
   function drawWorld(c: CanvasRenderingContext2D, now: number) {
-    const st: DrawState = { img, wake, hot: hot?.id ?? null, reduce };
+    const st: DrawState = { img, wake, hot: hot?.id ?? null, reduce, video: vidSlug ? { slug: vidSlug, el: vid } : null };
     c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
     if (bgScale) c.drawImage(bg, 0, 0, W, H);
     const list = [...room.drawables.map((d) => ({ y: d.sortY, f: () => d.draw(c, now, st) })), { y: me.y, f: () => drawCharacter(c, me.x, me.y, me.dir, me.moving ? me.frame + 1 : 0, reduce ? 0 : now) }];
@@ -469,6 +492,8 @@ export function startAtelier(root: HTMLElement) {
       prompt.style.transform = `translate(${p.x}px, ${p.y + 8}px) translate(-50%, 0)`;
       action.hidden = mode !== 'touch'; action.textContent = verb;
     } else { prompt.hidden = true; action.hidden = true; }
+    // bilgi kartı projenin karşı yarısında dursun (projeyi kapatmasın)
+    if (info && !info.hidden && hot) { const c = toScreen(hot.box.x + hot.box.w / 2, hot.box.y + hot.box.h / 2); info.dataset.at = c.y < view.clientHeight * 0.5 ? 'bottom' : 'top'; }
     const show = started && now < senUntil && !openId;
     sen.hidden = !show;
     if (show) { const p = toScreen(me.x, me.y - 36); sen.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -100%)`; }

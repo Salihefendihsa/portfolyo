@@ -182,7 +182,7 @@ export function drawBackground(c: Ctx, img: Record<string, HTMLImageElement | nu
 
 // ---------- Mobilyalar ----------
 export interface Drawable { sortY: number; draw: (c: Ctx, t: number, s: DrawState) => void; }
-export interface DrawState { img: Record<string, HTMLImageElement | null>; wake: number; hot: string | null; reduce: boolean; }
+export interface DrawState { img: Record<string, HTMLImageElement | null>; wake: number; hot: string | null; reduce: boolean; video?: { slug: string; el: HTMLVideoElement } | null; }
 
 function chair(c: Ctx, x: number, y: number) {
   floorShadow(c, x, y, 16, 3);
@@ -464,7 +464,7 @@ export interface RoomDef {
   drawOver?: (c: Ctx, s: DrawState, t: number) => void;
   lights: (c: Ctx, s: DrawState, t: number) => void;
 }
-export interface GalleryItem { slug: string; title: string; imgKey: string; }
+export interface GalleryItem { slug: string; title: string; imgKey: string; imgKeys: string[]; }
 
 // Merkez atölye (hol): köşeler kategori odalarına açılan kapılardır
 const HUB_DOORS: Record<string, string> = { urun: 'urunler', kurgu: 'tasarim-video', deney: 'gelistirici', arcade: 'oyunlar', kitaplik: 'egitim', tezgah: 'musteri', yz: 'yapay-zeka', 'ortak-dosya': 'ortak' };
@@ -488,6 +488,46 @@ function plaque(c: Ctx, cx: number, y: number, w: number, text: string) {
   rr(c, cx - w / 2, y, w, h, 1.4, '#fffaf1'); c.fillStyle = 'rgba(0,0,0,0.12)'; c.fillRect(cx - w / 2 + 1, y + h, w - 2, 0.7);
   c.fillStyle = '#1d1a22'; c.textAlign = 'center'; c.textBaseline = 'top';
   lines.forEach((l, i) => c.fillText(l, cx, y + 1.3 + i * 3.9));
+  c.restore();
+}
+
+// Ekranda proje oynar: önündeysen videosu, değilse görüntüleri yavaşça yakınlaşarak sırayla akar.
+function cover(c: Ctx, src: CanvasImageSource, iw: number, ih: number, x: number, y: number, w: number, h: number, z = 1, px = 0.5) {
+  const ir = iw / ih, tr = w / h;
+  let sw = iw, sh = ih; if (ir > tr) sw = ih * tr; else sh = iw / tr;
+  sw /= z; sh /= z;
+  const sx = (iw - sw) * px, sy = Math.min((ih - sh) * 0.15, ih - sh);
+  c.drawImage(src, sx, Math.max(0, sy), sw, sh, x, y, w, h);
+}
+const ready = (im: HTMLImageElement | null | undefined): im is HTMLImageElement => !!im && im.complete && im.naturalWidth > 0;
+function screen(c: Ctx, s: DrawState, it: GalleryItem, x: number, y: number, w: number, h: number, colors: [string, string], t: number) {
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+  c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+  const v = s.video && s.video.slug === it.slug ? s.video.el : null;
+  if (v && v.readyState >= 2 && v.videoWidth) {
+    c.fillStyle = '#000'; c.fillRect(x, y, w, h);
+    const vr = v.videoWidth / v.videoHeight;
+    if (vr < w / h) { const dw = h * vr; c.drawImage(v, x + (w - dw) / 2, y, dw, h); } else cover(c, v, v.videoWidth, v.videoHeight, x, y, w, h, 1, 0.5);
+    // oynuyor işareti
+    c.fillStyle = 'rgba(212,87,74,0.95)'; c.beginPath(); c.arc(x + 3, y + 3, 1.2, 0, Math.PI * 2); c.fill();
+    c.restore(); return;
+  }
+  const ims = it.imgKeys.map((k) => s.img[k]).filter(ready);
+  if (!ims.length) { c.restore(); card(c, null, x, y, w, h, colors, it.title); return; }
+  const hotHere = s.hot === `p:${it.slug}`;
+  const period = hotHere ? 2600 : 4200, fadeT = 700;
+  const seed = it.slug.length * 977;
+  const tt = s.reduce ? 0 : t + seed;
+  const i = Math.floor(tt / period) % ims.length, k = (tt % period) / period;
+  const zoomOf = (kk: number) => (s.reduce ? 1 : 1 + 0.12 * kk);
+  const panOf = (n: number, kk: number) => (s.reduce ? 0.5 : n % 2 ? 0.2 + 0.6 * kk : 0.8 - 0.6 * kk);
+  const a = ims[i];
+  cover(c, a, a.naturalWidth, a.naturalHeight, x, y, w, h, zoomOf(k), panOf(i, k));
+  if (ims.length > 1 && !s.reduce && (tt % period) > period - fadeT) {
+    const b = ims[(i + 1) % ims.length]; c.globalAlpha = ((tt % period) - (period - fadeT)) / fadeT;
+    cover(c, b, b.naturalWidth, b.naturalHeight, x, y, w, h, zoomOf(0), panOf(i + 1, 0)); c.globalAlpha = 1;
+  }
+  if (ims.length > 1) { for (let d = 0; d < ims.length; d++) { c.fillStyle = d === i ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.4)'; c.beginPath(); c.arc(x + w / 2 + (d - (ims.length - 1) / 2) * 2.2, y + h - 1.6, 0.6, 0, Math.PI * 2); c.fill(); } }
   c.restore();
 }
 
@@ -516,7 +556,7 @@ export function galleryRoom(id: string, title: string, colors: [string, string],
       c.fillStyle = 'rgba(40,20,10,0.25)'; c.fillRect(x + 1.5, y + 1.5, fw, fh);
       rr(c, x - 2, y - 2, fw + 4, fh + 4, 1.6, lg(c, x, y, x + fw, y + fh, [[0, '#d9b98a'], [1, '#a77d4c']]));
       rr(c, x - 0.6, y - 0.6, fw + 1.2, fh + 1.2, 0.8, '#fffaf1');
-      card(c, s.img[it.imgKey], x, y, fw, fh, colors, it.title);
+      screen(c, s, it, x, y, fw, fh, colors, t);
       c.fillStyle = lg(c, x, y, x + fw, y + fh, [[0, 'rgba(255,255,255,0.16)'], [0.45, 'rgba(255,255,255,0)']]); c.fillRect(x, y, fw, fh);
       plaque(c, x + fw / 2, y + fh + 3.2, fw + 2, it.title);
       c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = rg(c, x + fw / 2, y - 6, 0, 30, [[0, 'rgba(255,230,180,0.35)'], [1, 'rgba(255,230,180,0)']]); c.fillRect(x - 10, y - 8, fw + 20, fh + 24); c.restore();
@@ -537,7 +577,7 @@ export function galleryRoom(id: string, title: string, colors: [string, string],
         cabinet(c, x + 4, yFront - 8, yFront, kw - 8, 12, '#efe6d6', '#d8cbb3');
         rr(c, x + kw / 2 - 1.2, yFront - 24, 2.4, 12, 1, P.metal);
         rr(c, x - 1, yFront - 44, kw + 2, 22, 2, '#1d1a22');
-        card(c, s.img[it.imgKey], x + 0.6, yFront - 42.4, kw - 1.2, 18.8, colors, it.title);
+        screen(c, s, it, x + 0.6, yFront - 42.4, kw - 1.2, 18.8, colors, t);
         c.fillStyle = lg(c, x, yFront - 44, x + kw, yFront - 22, [[0, 'rgba(255,255,255,0.18)'], [0.5, 'rgba(255,255,255,0)']]); c.fillRect(x + 0.6, yFront - 42.4, kw - 1.2, 18.8);
         plaque(c, x + kw / 2, yFront - 20.4, kw + 6, it.title);
         void t;

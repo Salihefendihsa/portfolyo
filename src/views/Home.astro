@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Atelier from '../components/Atelier.astro';
-import AllProjects from '../components/AllProjects.astro';
 import { type Lang } from '../lib/i18n';
 
 interface Props { lang: Lang }
@@ -9,5 +8,4 @@ const { lang } = Astro.props;
 ---
 <Base lang={lang} path="" bodyClass="home-game">
   <Atelier lang={lang} />
-  <AllProjects lang={lang} />
 </Base>

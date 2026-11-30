@@ -64,11 +64,14 @@ const fallbackHref: Record<string, string> = {
   kitaplik: catHref('kitaplik'), tezgah: catHref('tezgah'), yz: catHref('yz'),
 };
 const stationIds = Object.keys(stations).filter((id) => lead || !id.startsWith('ortak'));
-const roomList = categories.map((c) => ({ id: c.id, title: c.title[lang], colors: CAT_COLOR[c.id] ?? ['#555', '#999'], items: projectsIn(c.id).map((p) => ({ slug: p.slug, title: p.title[lang] })) })).filter((r) => r.items.length);
-const projImages: Record<string, string> = {};
-for (const p of projects) { const im = imageOf(p); if (im) projImages[p.slug] = asset(im.src); }
+// Her proje ekranında akacak görüntüler (en çok 4) ve varsa tanıtım videosu
+const shotsOf = (p: any) => [p.cover, p.thumb, ...(p.media ?? [])].filter(Boolean).filter((m: any, i: number, a: any[]) => a.findIndex((x: any) => x.src === m.src) === i).slice(0, 4).map((m: any) => asset(m.src));
+const roomList = categories.map((c) => ({ id: c.id, title: c.title[lang], colors: CAT_COLOR[c.id] ?? ['#555', '#999'], items: projectsIn(c.id).map((p) => ({
+  slug: p.slug, title: p.title[lang], summary: p.summary[lang], stage: stageLabel(p.stage, lang), team: !!p.team,
+  ...(p.clientName ? { client: p.clientName } : {}), imgs: shotsOf(p), ...(p.video ? { video: asset(p.video.src), ...(p.video.webm ? { webm: asset(p.video.webm) } : {}) } : {}),
+})) })).filter((r) => r.items.length);
 const cfg = {
-  lang, images, stations, rooms: roomList, projImages,
+  lang, images, stations, rooms: roomList,
   t: {
     tourIntro: T('Salih’in Atölyesi’ne hoş geldin. Buradaki her köşe bir kategorimi, içindeki bütün projeleri açıyor. İlk olarak masadaki bilgisayarı deneyelim.', 'Welcome to Salih’s Workshop. Every corner here opens one of my categories with all of its projects. Let’s try the computer on the table first.'),
     tourWalk: T('Güzel! Şimdi halının üstündeki ortak çalışma masasına, ışığı yanan bilgisayara yürü.', 'Nice! Now walk to the shared work table on the rug, to the computer that just lit up.'),
@@ -83,6 +86,8 @@ const cfg = {
     hintTap: T('Alttaki düğmeye dokun.', 'Tap the button below.'),
     click: T('Tıkla', 'Click'),
     hubName: T('Atölye', 'Workshop'),
+    teamWork: T('Ortak proje', 'Joint project'),
+    videoOn: T('Ekranda tanıtım videosu oynuyor', 'Intro video playing on the screen'),
     openProject: T('İncele', 'Open'),
     backHub: T('Atölyeye dön', 'Back to the workshop'),
     outroHint: T('Köşelerdeki kapılar kategori odalarına açılıyor; her odada projeler tek tek duruyor.', 'The corners are doors to the category rooms; each room shows every project one by one.'),
@@ -121,6 +126,12 @@ const panelIds = roomList.map((r) => r.id);
     <span class="ws-sen" hidden aria-hidden="true">{T('Sen', 'You')}</span>
     <span class="ws-ring" hidden aria-hidden="true"></span>
     <p class="ws-prompt" hidden aria-live="polite"></p>
+    <div class="ws-info" hidden aria-live="polite">
+      <p class="ws-info-client" data-i-client hidden></p>
+      <p class="ws-info-title" data-i-title></p>
+      <p class="ws-info-sum" data-i-sum></p>
+      <p class="ws-info-meta" data-i-meta></p>
+    </div>
     <button type="button" class="ws-pointer" hidden>{T('Ortak masa', 'Shared table')}</button>
 
     <div class="ws-hud">
@@ -302,6 +313,16 @@ const panelIds = roomList.map((r) => r.id);
   .ws-plate-prog { display: flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; font-weight: 700; margin-top: 0.25rem !important; }
   .ws-plate-prog b { font-family: var(--mono); font-size: 0.8rem; }
   .ws-room { font-size: 0.82rem; font-weight: 700; color: #6b4a1f; margin-top: 0.15rem !important; }
+  .ws-info { position: absolute; z-index: 7; left: 50%; top: 92px; transform: translateX(-50%); width: min(560px, calc(100% - 24px)); padding: 0.8rem 1rem 0.85rem; background: #1d1a22e8; color: #fffaf1; border: 1px solid #ffffff1f; border-radius: 18px; box-shadow: 0 20px 50px -18px #000c; backdrop-filter: blur(8px); pointer-events: none; animation: info-in 0.25s ease-out; }
+  @keyframes info-in { from { opacity: 0; transform: translate(-50%, -6px); } }
+  .ws-info p { margin: 0; max-width: none; }
+  .ws-info-client { color: var(--lamp); font-weight: 700; font-size: 0.8rem; }
+  .ws-info-title { font-family: var(--pixel); font-weight: 800; font-size: 1.15rem; line-height: 1.2; }
+  .ws-info-sum { font-size: 0.92rem; line-height: 1.45; color: #e9e1d2; margin-top: 0.2rem !important; }
+  .ws-info-meta { font-size: 0.78rem; color: #b9aec4; margin-top: 0.35rem !important; }
+  :global(.atelier.is-open) .ws-info { display: none; }
+  .ws-info[data-at='bottom'] { top: auto; bottom: 118px; }
+  @media (max-width: 760px) { .ws-info { top: 96px; } .ws-info[data-at='bottom'] { top: auto; bottom: 150px; } .ws-info-sum { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } }
   .ws-fade { position: absolute; inset: 0; z-index: 20; background: #1b1722; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
   .ws-fade:global(.on) { opacity: 1; }
   @media (min-width: 761px) { .ws-chips { flex-wrap: nowrap !important; max-width: calc(100vw - 2rem); overflow-x: auto; scrollbar-width: none; } .ws-chips button { font-size: 0.78rem !important; padding: 0.28rem 0.65rem !important; min-height: 2.2rem !important; flex: 0 0 auto; } }

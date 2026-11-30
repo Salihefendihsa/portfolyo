@@ -122,3 +122,6 @@ h2.pixel, h3.pixel { font-family: var(--body); font-weight: 700; letter-spacing:
 
 /* Ana sayfa: oyun tüm ilk ekranı kaplar; menü oyunun üst göstergesinde */
 .home-game header.top { display: none; }
+/* Ana sayfa tek ekran: altında başka bölüm yok, sayfa kaymaz */
+.home-game footer.site { display: none; }
+html:has(body.home-game), body.home-game { overflow: hidden; height: 100%; overscroll-behavior: none; }
