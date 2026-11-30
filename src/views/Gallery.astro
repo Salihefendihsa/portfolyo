@@ -19,7 +19,7 @@ const kindLabel = (k: string) => (k === 'video' ? T('Video', 'Video') : k === 'c
         <figure class="big" id={it.id} data-item={it.id} hidden={i !== 0}>
           <div class="frame">
             {it.kind === 'video' && (
-              <video controls muted playsinline preload="none" poster={asset(it.poster)} width={it.w} height={it.h}>{it.webm && <source src={asset(it.webm)} type="video/webm" />}<source src={asset(it.src)} type="video/mp4" /></video>
+              <video controls muted playsinline preload="none" poster={asset(it.poster)} width={it.w} height={it.h}><source src={asset(it.src)} type="video/mp4" />{it.webm && <source src={asset(it.webm)} type="video/webm" />}</video>
             )}
             {it.kind === 'compare' && <Compare lang={lang} sketch={it.sketch} id={`cmp-${it.id}`} />}
             {it.kind === 'image' && <img src={asset(it.src)} alt={it.alt} width={it.w} height={it.h} loading={i === 0 ? 'eager' : 'lazy'} />}

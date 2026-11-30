@@ -63,7 +63,7 @@ const related = p.related.map((r: any) => ({ ...r, project: bySlug(r.slug) })).f
         <h2 id="film-h" class="visually-hidden">{lang === 'tr' ? 'Film kesiti' : 'Film clip'}</h2>
         <figure class="film-fig">
           <video controls muted playsinline preload="none" poster={asset(p.video.poster)} width={p.video.w} height={p.video.h} style={`aspect-ratio:${p.video.w} / ${p.video.h}`}>
-            {p.video.webm && <source src={asset(p.video.webm)} type="video/webm" />}<source src={asset(p.video.src)} type="video/mp4" />
+            <source src={asset(p.video.src)} type="video/mp4" />{p.video.webm && <source src={asset(p.video.webm)} type="video/webm" />}
           </video>
           <figcaption>{p.video.caption[lang]} <span class="dim">({p.video.duration}, {t(ui.silent, lang)})</span></figcaption>
         </figure>

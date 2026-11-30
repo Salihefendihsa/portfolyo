@@ -174,7 +174,7 @@ const panelIds = [lead && 'ortak', product && 'urun', film?.video && 'kurgu', ga
             </div>
             <div data-tab="urun">
               {p.video
-                ? <video controls muted playsinline preload="none" poster={asset(p.video.poster)} width={p.video.w} height={p.video.h}>{p.video.webm && <source src={asset(p.video.webm)} type="video/webm" />}<source src={asset(p.video.src)} type="video/mp4" /></video>
+                ? <video controls muted playsinline preload="none" poster={asset(p.video.poster)} width={p.video.w} height={p.video.h}><source src={asset(p.video.src)} type="video/mp4" />{p.video.webm && <source src={asset(p.video.webm)} type="video/webm" />}</video>
                 : p.cover && <img src={asset(p.cover.src)} alt={p.cover.alt[lang]} width={p.cover.w} height={p.cover.h} loading="lazy" />}
               <p>{p.story.flow[lang]}</p>
               <p class="dim">{p.team.tryIt[lang]}</p>
@@ -229,7 +229,7 @@ const panelIds = [lead && 'ortak', product && 'urun', film?.video && 'kurgu', ga
         </div>
         <h2 tabindex="-1">{T('Bir sahne izle', 'Watch a scene')}</h2>
         <div class="film-pair">
-          <video controls muted playsinline preload="none" poster={asset(film.video.poster)} width={film.video.w} height={film.video.h} data-autofocus>{film.video.webm && <source src={asset(film.video.webm)} type="video/webm" />}<source src={asset(film.video.src)} type="video/mp4" /></video>
+          <video controls muted playsinline preload="none" poster={asset(film.video.poster)} width={film.video.w} height={film.video.h} data-autofocus><source src={asset(film.video.src)} type="video/mp4" />{film.video.webm && <source src={asset(film.video.webm)} type="video/webm" />}</video>
           {film.sketch && <div><p class="dim">{T('Aynı karakterin önce tasarım kartı, sonra filmdeki hâli:', 'The same character on the design card, then in the film:')}</p><Compare lang={lang} sketch={film.sketch} id="cmp-atolye" /></div>}
         </div>
         <p class="acts"><a class="btn small ghost" href={href(lang, `projeler/${film.slug}/`)}>{T('Projenin hikâyesi', 'The project story')}</a></p>
