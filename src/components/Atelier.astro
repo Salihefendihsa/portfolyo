@@ -69,19 +69,18 @@ const cfg = {
   },
 };
 const back = T('Atölyeye dön', 'Back to the workshop');
+const other: Lang = lang === 'tr' ? 'en' : 'tr';
+const panelIds = [lead && 'ortak', product && 'urun', film?.video && 'kurgu', game && 'arcade', jpeg && 'deney'].filter(Boolean) as string[];
 ---
 <div class={`atelier ${page ? 'is-page' : 'is-home'}`} data-atelier data-autofocus={page ? '1' : '0'}>
   <script type="application/json" data-cfg set:html={JSON.stringify(cfg)} />
 
-  <div class="ws-intro">
-    <h1 class="pixel ws-name">{page ? T('Atölye', 'Workshop') : site.owner.name}</h1>
-    <p class="ws-lead">{page ? T('Bir cihaza yürü ya da doğrudan seç. Her cihaz başka bir projemi açar.', 'Walk to a device or pick it directly. Each device opens a different project.') : site.owner.intro[lang]}</p>
-  </div>
-
-  <div class="ws-top">
-    <a class="btn small ws-list" href={href(lang, 'projeler/')}>{T('Projeleri listele', 'List projects')}</a>
-    <button type="button" class="btn small ghost ws-helpbtn" data-help aria-keyshortcuts="?"><span aria-hidden="true">?</span> {T('Nasıl oynanır?', 'How to play')}</button>
-  </div>
+  {page && (
+    <div class="ws-intro visually-hidden">
+      <h1>{T('Atölye', 'Workshop')}</h1>
+      <p>{T('Bir cihaza yürü ya da doğrudan seç. Her cihaz başka bir projemi açar.', 'Walk to a device or pick it directly. Each device opens a different project.')}</p>
+    </div>
+  )}
 
   <div class="ws-view" tabindex="0" role="application" aria-roledescription={T('oynanabilir atölye', 'playable workshop')}
     aria-label={T('Salih’in Atölyesi. Yön tuşlarıyla yürü, E ile yakındaki cihazı aç; ya da aşağıdaki cihaz düğmelerini kullan.', 'Salih’s Workshop. Walk with the arrow keys, press E to use a nearby device, or use the device buttons below.')}>
@@ -98,17 +97,65 @@ const back = T('Atölyeye dön', 'Back to the workshop');
     <span class="ws-sen" hidden aria-hidden="true">{T('Sen', 'You')}</span>
     <span class="ws-ring" hidden aria-hidden="true"></span>
     <p class="ws-prompt" hidden aria-live="polite"></p>
-    <button type="button" class="ws-action" hidden></button>
+    <button type="button" class="ws-pointer" hidden>{T('Ortak masa', 'Shared table')}</button>
 
-    <div class="ws-dialog" hidden role="status" aria-live="polite">
-      <p class="ws-dialog-text"></p>
-      <p class="ws-dialog-hint"></p>
-      <div class="ws-dialog-acts">
-        <button type="button" class="btn small" data-tour-ok hidden>{T('Tamam', 'Got it')}</button>
-        <button type="button" class="btn small ghost" data-tour-skip>{T('Rehberi geç', 'Skip the guide')}</button>
-        <a class="btn small ghost" href={href(lang, 'projeler/')}>{T('Projeleri listele', 'List projects')}</a>
+    <div class="ws-hud">
+      <div class="ws-plate" data-progress>
+        <p class="ws-plate-name">{site.owner.name}</p>
+        <p class="ws-plate-prog">
+          <span>{T('Atölyeyi keşfet', 'Explore the workshop')}</span>
+          <b data-count>0/{panelIds.length}</b>
+          <span class="segs" aria-hidden="true">{panelIds.map((g) => <i data-seg={g}></i>)}</span>
+        </p>
+      </div>
+      <div class="ws-top">
+        <a class="px-btn ws-list" href={href(lang, 'projeler/')}><span aria-hidden="true">≡</span> {T('Projeleri listele', 'List projects')}</a>
+        <button type="button" class="px-btn ws-helpbtn" data-help aria-keyshortcuts="?"><span aria-hidden="true" class="q">?</span> <span class="lbl">{T('Nasıl oynanır?', 'How to play')}</span></button>
+        {!page && <a class="px-btn ws-lang" href={href(other, '')} hreflang={other} lang={other} aria-label={T('English version', 'Türkçe sürüm')}>{other.toUpperCase()}</a>}
       </div>
     </div>
+
+    <div class="ws-bottom">
+      <button type="button" class="ws-action" hidden></button>
+      <div class="ws-dialog" hidden role="status" aria-live="polite">
+        <span class="ws-dialog-name" aria-hidden="true">Salih</span>
+        <p class="ws-dialog-text"></p>
+        <p class="ws-dialog-hint"></p>
+        <div class="ws-dialog-acts">
+          <button type="button" class="px-btn primary" data-tour-ok hidden>{T('Tamam', 'Got it')}</button>
+          <button type="button" class="px-btn" data-tour-skip>{T('Rehberi geç', 'Skip the guide')}</button>
+          <a class="px-btn" href={href(lang, 'projeler/')}>{T('Projeleri listele', 'List projects')}</a>
+        </div>
+      </div>
+      <nav class="ws-chips" aria-label={T('Atölyede git', 'Go to')}>
+        {lead && <button type="button" data-go="ortak-monitor">{T('Ortak masa', 'Shared table')}</button>}
+        <button type="button" data-go="urun">{T('Ürünler', 'Products')}</button>
+        <button type="button" data-go="kurgu">{T('Kurgu', 'Editing')}</button>
+        <button type="button" data-go="arcade">{T('Oyun ve deney', 'Game & lab')}</button>
+      </nav>
+      <p class="ws-hint" aria-hidden="true">
+        <span data-for="keyboard">{T('W A S D / oklar: yürü · E: kullan · ?: yardım', 'W A S D / arrows: walk · E: use · ?: help')}</span>
+        <span data-for="mouse">{T('Zemine tıkla: yürü · Cihaza tıkla: aç', 'Click the floor: walk · Click a device: open')}</span>
+        <span data-for="touch">{T('Dokun: yürü · Cihaza dokun: aç', 'Tap: walk · Tap a device: open')}</span>
+      </p>
+    </div>
+
+    {!page && (
+      <div class="ws-start">
+        <div class="ws-card">
+          <p class="ws-card-kicker">{T('Salih’in Atölyesi', 'Salih’s Workshop')}</p>
+          <h1 class="ws-name">{site.owner.name}</h1>
+          <p class="ws-role">{site.owner.role[lang]}</p>
+          <p class="ws-lead">{site.owner.intro[lang]}</p>
+          <button type="button" class="px-btn primary big" data-enter><span aria-hidden="true">▶</span> {T('Atölyeye gir', 'Enter the workshop')}</button>
+          <p class="ws-card-row">
+            <a href={href(lang, 'projeler/')}>{T('Projeleri listele', 'List projects')}</a>
+            <a class="ws-card-lang" href={href(other, '')} hreflang={other} lang={other}><b>{lang.toUpperCase()}</b> / {other.toUpperCase()}</a>
+          </p>
+          <p class="ws-card-note">{T('Klavye, fare ya da dokunmayla oynanır. Her cihaz bir projemi açar.', 'Play with keyboard, mouse or touch. Every device opens one of my projects.')}</p>
+        </div>
+      </div>
+    )}
 
     <!-- İstasyon panelleri: oda arkada, ilgili köşeye yakınlaşmış hâlde kalır -->
     {lead && (
@@ -213,13 +260,6 @@ const back = T('Atölyeye dön', 'Back to the workshop');
     )}
   </div>
 
-  <nav class="ws-chips" aria-label={T('Atölyede git', 'Go to')}>
-    {lead && <button type="button" data-go="ortak-monitor">{T('Ortak masa', 'Shared table')}</button>}
-    <button type="button" data-go="urun">{T('Ürünler', 'Products')}</button>
-    <button type="button" data-go="kurgu">{T('Kurgu', 'Editing')}</button>
-    <button type="button" data-go="arcade">{T('Oyun ve deney', 'Game & lab')}</button>
-  </nav>
-
   <dialog class="ws-help" aria-labelledby="help-h">
     <h2 id="help-h" class="pixel">{T('Nasıl oynanır?', 'How to play')}</h2>
     <div class="help-grid">
@@ -256,51 +296,108 @@ const back = T('Atölyeye dön', 'Back to the workshop');
 </script>
 
 <style>
-  .atelier { position: relative; --stage-h: calc(100svh - 3.6rem); }
-  .ws-view { position: relative; height: var(--stage-h); min-height: 520px; overflow: hidden; background: #120f18; outline: none; touch-action: manipulation; }
+  /* Piksel arayüz: kâğıt rengi düğmeler, mürekkep kenar, sert gölge */
+  .atelier { position: relative; --stage-h: calc(100svh - 3.6rem); --pp: #f3ead6; --pp-2: #e2d4b4; --pk: #1d1a22; }
+  .atelier.is-home { --stage-h: 100svh; }
+  .ws-view { position: relative; height: var(--stage-h); min-height: 520px; overflow: hidden; background: #1b1722; outline: none; touch-action: manipulation; }
   .ws-view:focus-visible { box-shadow: inset 0 0 0 3px var(--volt); }
   .ws-canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
   .ws-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
   :global(.atelier.ready) .ws-poster { display: none; }
-  :global(.atelier.is-open) .ws-intro, :global(.atelier.is-open) .ws-top, :global(.atelier.is-open) .ws-label { opacity: 0; pointer-events: none; }
-  @media (max-width: 760px) { :global(.atelier.is-open) .ws-intro, :global(.atelier.is-open) .ws-top { opacity: 1; } }
 
-  /* Ad ve tanıtım: masaüstünde sol alt (zeminin boş köşesi) */
-  .ws-intro { position: absolute; z-index: 6; left: clamp(16px, 3vw, 40px); bottom: clamp(16px, 4vh, 40px); width: min(440px, 34vw); padding: 1rem 1.2rem; background: #120f18e6; border: 1px solid var(--line); border-radius: 10px; }
-  .ws-name { font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 0.95; margin: 0 0 0.4rem; }
-  .ws-lead { margin: 0; font-size: 1rem; line-height: 1.45; }
-  .ws-top { position: absolute; z-index: 8; top: 14px; right: clamp(16px, 2vw, 28px); display: flex; gap: 0.5rem; }
-  .ws-helpbtn span { display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--paper); color: var(--ink); font-weight: 700; }
+  .px-btn { display: inline-flex; align-items: center; gap: 0.35rem; font: inherit; font-weight: 700; font-size: 0.92rem; line-height: 1.1; min-height: 2.5rem; padding: 0.45rem 0.75rem; color: var(--pk); background: var(--pp); border: 2px solid var(--pk); border-radius: 3px; box-shadow: inset -2px -3px 0 var(--pp-2), 0 3px 0 var(--pk); text-decoration: none; cursor: pointer; white-space: nowrap; }
+  .px-btn:hover { background: #fff6e4; }
+  .px-btn:active { transform: translateY(2px); box-shadow: inset -2px -3px 0 var(--pp-2), 0 1px 0 var(--pk); }
+  .px-btn:focus-visible { outline: 3px solid var(--volt); outline-offset: 2px; }
+  .px-btn.primary { background: var(--lamp); box-shadow: inset -2px -3px 0 #c9802f, 0 3px 0 var(--pk); }
+  .px-btn.primary:hover { background: #f6b964; }
+  .px-btn.big { font-size: 1.15rem; min-height: 3.2rem; padding: 0.6rem 1.6rem; }
+
+  /* Üst gösterge: ad + keşif sayacı solda, düğmeler sağda */
+  .ws-hud { position: absolute; z-index: 8; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem; padding: 12px clamp(12px, 2vw, 24px); pointer-events: none; transition: opacity 0.2s; }
+  .ws-hud > * { pointer-events: auto; }
+  .ws-plate { background: var(--pp); color: var(--pk); border: 2px solid var(--pk); border-radius: 3px; box-shadow: 0 3px 0 var(--pk); padding: 0.4rem 0.7rem 0.45rem; }
+  .ws-plate p { margin: 0; max-width: none; }
+  .ws-plate-name { font-family: var(--pixel); font-size: 1.25rem; line-height: 1; }
+  .ws-plate-prog { display: flex; align-items: center; gap: 0.45rem; font-size: 0.82rem; font-weight: 700; margin-top: 0.25rem !important; }
+  .ws-plate-prog b { font-family: var(--mono); font-size: 0.8rem; }
+  .segs { display: inline-flex; gap: 2px; }
+  .segs i { width: 12px; height: 8px; background: #3a3342; border: 1px solid var(--pk); }
+  .segs i.on { background: var(--lamp); }
+  [data-progress].done .segs i { background: var(--ok); }
+  .ws-top { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.45rem; }
+  .ws-helpbtn .q { display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--pk); color: var(--pp); font-size: 0.85rem; }
+  :global(.atelier.ready:not(.entered)) .ws-hud, :global(.atelier.ready:not(.entered)) .ws-bottom, :global(.atelier.ready:not(.entered)) .ws-label { opacity: 0; pointer-events: none; }
+  :global(.atelier.ready:not(.entered)) .ws-hud > * { pointer-events: none; }
+
+  /* Başlangıç kartı */
+  .ws-start { position: absolute; inset: 0; z-index: 12; display: grid; place-items: center; padding: 16px; background: radial-gradient(ellipse at 50% 45%, #1b172233, #1b1722bb); backdrop-filter: blur(1.5px); }
+  .ws-start[hidden] { display: none; }
+  .ws-card { width: min(460px, 100%); text-align: center; background: var(--pp); color: var(--pk); border: 3px solid var(--pk); border-radius: 4px; box-shadow: 0 0 0 4px var(--pp), 0 0 0 7px var(--pk), 10px 12px 0 7px #0006; padding: 1.4rem 1.3rem 1.1rem; animation: card-in 0.45s cubic-bezier(.2,.9,.3,1.2); }
+  @keyframes card-in { from { transform: translateY(14px) scale(0.97); opacity: 0; } }
+  .ws-card p { max-width: none; }
+  .ws-card-kicker { margin: 0 0 0.3rem; font-weight: 700; font-size: 0.85rem; color: #8a5a2a; }
+  .ws-name { font-family: var(--pixel); font-weight: 400; font-size: clamp(2.3rem, 9vw, 3.1rem); line-height: 0.95; margin: 0 0 0.45rem; letter-spacing: 0.01em; }
+  .ws-role { margin: 0 0 0.7rem; color: #a4501f; font-weight: 700; }
+  .ws-lead { margin: 0 auto 1.1rem; font-size: 1rem; line-height: 1.5; }
+  .ws-card-row { display: flex; justify-content: center; align-items: center; gap: 1rem; margin: 1rem 0 0.6rem; font-weight: 700; }
+  .ws-card-row a { color: var(--pk); }
+  .ws-card-lang { text-decoration: none; border: 2px solid var(--pk); border-radius: 3px; padding: 0.15rem 0.5rem; font-weight: 400; }
+  .ws-card-lang b { text-decoration: underline; }
+  .ws-card-note { margin: 0; font-size: 0.85rem; color: #5b5160; }
 
   .ws-hot { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; pointer-events: none; }
   .ws-spot { position: absolute; left: 0; top: 0; display: block; pointer-events: auto; border-radius: 6px; }
   .ws-spot-text { display: none; }
-  /* JS yokken (ya da yüklenene kadar) cihazlar okunur bağlantı listesi olarak görünür */
+  /* JS yokken cihazlar okunur bağlantı listesi; kart da gizlenir */
+  :global(.atelier:not(.ready)) .ws-start { display: none; }
   :global(.atelier:not(.ready)) .ws-hot { inset: auto 0 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 1rem; pointer-events: auto; z-index: 11; background: linear-gradient(transparent, #120f18ee 30%); }
   :global(.atelier:not(.ready)) .ws-spot { position: static; padding: 0.5rem 0.8rem; border-radius: 8px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 700; }
   :global(.atelier:not(.ready)) .ws-spot-text { display: inline; }
-  :global(.atelier:not(.ready)) .ws-intro { bottom: auto; top: 16px; }
+  :global(.atelier:not(.ready)) .ws-bottom { display: none; }
   .ws-spot:focus-visible { outline: 3px solid var(--volt); outline-offset: 3px; }
-  .ws-label { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; white-space: nowrap; font-size: 0.82rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px; background: #120f18d9; color: var(--paper); border: 1px solid #ffffff22; }
-  .ws-label.near { background: var(--paper); color: var(--ink); }
+  .ws-label { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; white-space: nowrap; font-size: 0.8rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 3px; background: #1d1a22e0; color: var(--pp); border: 1px solid #0008; transition: opacity 0.2s; }
+  .ws-label.near { background: var(--pp); color: var(--pk); border-color: var(--pk); }
   .ws-label.is-ortak { border-color: var(--volt); }
   :global(.atelier.touring) .ws-label.is-ortak { animation: nudge 1.2s ease-in-out 3; }
   @keyframes nudge { 50% { filter: brightness(1.4); box-shadow: 0 0 0 5px #5ab4ff66; } }
-  .ws-sen { position: absolute; left: 0; top: 0; z-index: 4; font-family: var(--pixel); font-size: 1.1rem; padding: 0.05rem 0.5rem; background: var(--lamp); color: var(--ink); border-radius: 4px; pointer-events: none; }
-  .ws-sen::after { content: ''; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--lamp); border-bottom: 0; }
-  .ws-ring { position: absolute; left: 0; top: 0; width: 28px; height: 14px; border: 3px solid var(--paper); border-radius: 50%; pointer-events: none; animation: ring 0.6s ease-out forwards; }
+  .ws-sen { position: absolute; left: 0; top: 0; z-index: 4; font-family: var(--pixel); font-size: 1.1rem; padding: 0.05rem 0.5rem; background: var(--lamp); color: var(--ink); border: 2px solid var(--pk); border-radius: 3px; pointer-events: none; }
+  .ws-sen::after { content: ''; position: absolute; left: 50%; bottom: -8px; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--pk); border-bottom: 0; }
+  .ws-ring { position: absolute; left: 0; top: 0; width: 28px; height: 14px; border: 3px solid #fff6e4; border-radius: 50%; pointer-events: none; animation: ring 0.6s ease-out forwards; }
   @keyframes ring { from { opacity: 1; scale: 0.4; } to { opacity: 0; scale: 1.3; } }
-  .ws-prompt { position: absolute; left: 0; top: 0; z-index: 5; margin: 0; padding: 0.3rem 0.65rem; background: var(--paper); color: var(--ink); font-weight: 700; font-size: 0.95rem; border-radius: 6px; pointer-events: none; white-space: nowrap; }
+  .ws-prompt { position: absolute; left: 0; top: 0; z-index: 5; margin: 0; padding: 0.3rem 0.65rem; background: var(--pp); color: var(--pk); border: 2px solid var(--pk); box-shadow: 0 3px 0 var(--pk); font-weight: 700; font-size: 0.95rem; border-radius: 3px; pointer-events: none; white-space: nowrap; }
   .ws-prompt :global(kbd) { display: inline-block; min-width: 1.4em; text-align: center; padding: 0 0.3em; border: 2px solid var(--ink); border-radius: 4px; font-family: var(--mono); }
-  .ws-action { position: absolute; z-index: 7; left: 50%; bottom: 16px; transform: translateX(-50%); font: inherit; font-weight: 700; font-size: 1.05rem; min-height: 3.2rem; padding: 0.6rem 1.4rem; border-radius: 999px; border: 0; background: var(--lamp); color: var(--ink); box-shadow: 0 6px 0 #a96d26; }
+  .ws-pointer { position: absolute; left: 0; top: 0; z-index: 6; display: flex; align-items: center; gap: 0.3rem; padding: 0.3rem 0.6rem; background: var(--volt); color: var(--pk); border: 2px solid var(--pk); border-radius: 3px; font: inherit; font-weight: 700; font-size: 0.9rem; min-height: 2.6rem; cursor: pointer; box-shadow: 0 3px 0 var(--pk); white-space: nowrap; animation: bob 0.9s ease-in-out infinite; }
+  .ws-pointer[data-dir='right']::after { content: '▶'; }
+  .ws-pointer[data-dir='left']::before { content: '◀'; }
+  .ws-pointer[data-dir='up']::before { content: '▲'; }
+  .ws-pointer[data-dir='down']::after { content: '▼'; }
+  @keyframes bob { 50% { margin-left: 4px; } }
 
-  .ws-dialog { position: absolute; z-index: 9; right: clamp(16px, 3vw, 40px); bottom: clamp(16px, 4vh, 40px); width: min(460px, calc(100% - 32px)); padding: 0.9rem 1rem; background: #f3ead6; color: #1d1a22; border: 3px solid #1d1a22; box-shadow: 0 0 0 3px #f3ead6, 6px 6px 0 3px #00000066; border-radius: 4px; }
-  .ws-dialog-text { margin: 0 0 0.4rem; font-weight: 700; line-height: 1.45; max-width: none; }
+  /* Alt yığın: eylem düğmesi, rehber kutusu ya da kısayollar */
+  .ws-bottom { position: absolute; z-index: 9; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 12px max(12px, env(safe-area-inset-bottom)); pointer-events: none; transition: opacity 0.2s; }
+  .ws-bottom > * { pointer-events: auto; }
+  .ws-action { font: inherit; font-weight: 700; font-size: 1.05rem; min-height: 3.2rem; padding: 0.6rem 1.4rem; border-radius: 3px; border: 2px solid var(--pk); background: var(--lamp); color: var(--ink); box-shadow: inset -2px -3px 0 #c9802f, 0 4px 0 var(--pk); }
+  .ws-dialog { position: relative; width: min(640px, 100%); padding: 1rem 1.1rem 0.85rem; background: var(--pp); color: var(--pk); border: 3px solid var(--pk); border-radius: 4px; box-shadow: 0 0 0 3px var(--pp), 0 0 0 6px var(--pk), 0 10px 0 6px #0005; margin: 14px 6px 6px; }
+  .ws-dialog-name { position: absolute; top: -15px; left: 14px; font-family: var(--pixel); font-size: 1rem; line-height: 1; padding: 0.25rem 0.6rem; background: #a4501f; color: var(--pp); border: 2px solid var(--pk); border-radius: 3px; }
+  .ws-dialog::after { content: '▼'; position: absolute; right: 12px; bottom: 6px; font-size: 0.7rem; color: #a4501f; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .ws-dialog-text { margin: 0.2rem 0 0.35rem; font-weight: 700; font-size: 1.05rem; line-height: 1.45; max-width: none; }
   .ws-dialog-hint { margin: 0 0 0.6rem; color: #4b4451; max-width: none; }
   .ws-dialog-hint:empty { display: none; }
-  .ws-dialog-acts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .ws-dialog .btn.ghost { color: #1d1a22; border-color: #1d1a2255; }
-
+  .ws-dialog-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .ws-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+  .ws-chips button { font: inherit; font-weight: 700; font-size: 0.9rem; min-height: 2.6rem; padding: 0.4rem 0.8rem; color: var(--pp); background: #1d1a22e6; border: 2px solid #0009; border-radius: 3px; box-shadow: 0 3px 0 #0008; cursor: pointer; }
+  .ws-chips button:hover { background: #2a2532; }
+  .ws-chips button:focus-visible { outline: 3px solid var(--volt); outline-offset: 2px; }
+  .ws-hint { margin: 0; font-size: 0.82rem; font-weight: 700; color: var(--pp); text-shadow: 0 1px 0 #000, 0 0 6px #000; max-width: none; }
+  .ws-hint span { display: none; }
+  :global(.atelier[data-input='keyboard']) .ws-hint [data-for='keyboard'], :global(.atelier[data-input='mouse']) .ws-hint [data-for='mouse'], :global(.atelier[data-input='touch']) .ws-hint [data-for='touch'] { display: inline; }
+  :global(.atelier.touring) .ws-chips, :global(.atelier.touring) .ws-hint { display: none; }
+  :global(.atelier.is-open) .ws-bottom, :global(.atelier.is-open) .ws-label, :global(.atelier.is-open) .ws-pointer { opacity: 0; pointer-events: none; }
+  :global(.atelier.is-open) .ws-bottom > * { pointer-events: none; }
+  @media (min-width: 761px) and (orientation: landscape) { .ws-bottom { align-items: flex-start; padding-left: clamp(16px, 3vw, 40px); } .ws-dialog { width: min(560px, 42vw); } }
+  @media (min-width: 761px) { :global(.atelier.is-open) .ws-hud { opacity: 0; pointer-events: none; } :global(.atelier.is-open) .ws-hud > * { pointer-events: none; } }
   .ws-panel { position: absolute; z-index: 10; top: 0; right: 0; bottom: 0; width: min(46%, 640px); overflow-y: auto; padding: 1rem clamp(1rem, 2vw, 1.5rem) 2rem; background: var(--ink-2); border-left: 1px solid var(--line); box-shadow: -20px 0 40px #00000066; animation: slide 0.35s ease-out; }
   @keyframes slide { from { transform: translateX(30px); opacity: 0; } }
   .ws-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; position: sticky; top: -1rem; background: var(--ink-2); padding-block: 0.6rem; z-index: 2; }
@@ -327,7 +424,6 @@ const back = T('Atölyeye dön', 'Back to the workshop');
   .kb-only { display: none; font-family: var(--mono); font-size: 0.75rem; border: 1px solid currentColor; border-radius: 3px; padding: 0 0.25rem; margin-left: 0.3rem; }
   :global(.atelier[data-input='keyboard']) .kb-only { display: inline-block; }
 
-  .ws-chips { display: none; }
   .ws-help { width: min(760px, calc(100vw - 24px)); border: 1px solid var(--line); border-radius: 12px; background: var(--ink-2); color: var(--paper); padding: 1.2rem 1.4rem; }
   .ws-help::backdrop { background: #0a0810cc; }
   .help-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
@@ -342,17 +438,21 @@ const back = T('Atölyeye dön', 'Back to the workshop');
   .pict.tap::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--lamp); }
 
   @media (max-width: 760px) {
-    .atelier { --stage-h: 58svh; }
-    .ws-view { min-height: 360px; }
-    .ws-intro { position: static; width: auto; border: 0; border-radius: 0; padding: 1rem 16px 0.8rem; background: none; }
-    .ws-name { font-size: clamp(2.2rem, 11vw, 3rem); }
-    .ws-top { position: static; padding: 0 16px 0.7rem; }
-    .ws-label:not(.near):not(.is-ortak) { display: none; }
-    .ws-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; padding: 0.6rem 16px 1rem; }
-    .ws-chips button { font: inherit; font-weight: 700; min-height: 2.9rem; border-radius: 8px; border: 1px solid var(--line); background: var(--ink-2); color: var(--paper); }
-    .ws-dialog { left: 10px; right: 10px; top: 10px; bottom: auto; width: auto; font-size: 0.92rem; padding: 0.7rem 0.8rem; }
-    .ws-dialog-text { margin-bottom: 0.25rem; }
-    .ws-dialog .btn.small { min-height: 2.4rem; }
+    .ws-view { min-height: 480px; }
+    .ws-hud { padding: 10px; }
+    .ws-plate { padding: 0.3rem 0.55rem 0.35rem; }
+    .ws-plate-name { font-size: 1.05rem; }
+    .ws-plate-prog > span:first-child { display: none; }
+    .ws-top { gap: 0.35rem; }
+    .ws-top .px-btn { min-height: 2.5rem; padding: 0.35rem 0.6rem; font-size: 0.85rem; }
+    .ws-helpbtn .lbl { display: none; }
+    .ws-label { font-size: 0.72rem; }
+    .ws-card { padding: 1.2rem 1rem 1rem; }
+    .ws-lead { font-size: 0.95rem; }
+    .ws-dialog { margin: 14px 0 4px; padding: 0.9rem 0.85rem 0.75rem; }
+    .ws-dialog-text { font-size: 0.98rem; }
+    .ws-dialog-acts .px-btn { min-height: 2.6rem; font-size: 0.88rem; }
+    .ws-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
     .ws-panel { position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 82svh; border-left: 0; border-top: 1px solid var(--line); border-radius: 14px 14px 0 0; animation-name: rise; }
     @keyframes rise { from { transform: translateY(40px); opacity: 0; } }
     .film-pair { grid-template-columns: 1fr; }
@@ -360,6 +460,6 @@ const back = T('Atölyeye dön', 'Back to the workshop');
     .help-grid { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .ws-panel, .ws-ring, .ws-label { animation: none !important; }
+    .ws-panel, .ws-ring, .ws-label, .ws-card, .ws-pointer, .ws-dialog::after { animation: none !important; }
   }
 </style>

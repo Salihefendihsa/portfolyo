@@ -57,27 +57,41 @@ try {
     page.on('pageerror', (e) => consoleErrors.push(e.message));
 
     const S = () => page.evaluate(() => window.__atolye.state);
-    const fresh = async (path = '') => { await page.goto(base + path); await page.evaluate(() => localStorage.clear()); await page.goto(base + path); await page.waitForFunction(() => window.__atolye); };
+    // Başlangıç kartı: "Atölyeye gir" ile girilir (dokunmatikte dokunarak, masaüstünde tıklayarak)
+    const enter = async () => { const b = page.locator('[data-enter]'); if (await b.isVisible()) { if (vp.mobile) await b.tap(); else await b.click(); } await page.waitForFunction(() => window.__atolye.state.started); };
+    const fresh = async (path = '', go = true) => { await page.goto(base + path); await page.evaluate(() => localStorage.clear()); await page.goto(base + path); await page.waitForFunction(() => window.__atolye); if (go) await enter(); };
+    const reload = async () => { await page.reload(); await page.waitForFunction(() => window.__atolye); await enter(); };
 
-    await check('ilk ekran doğrudan atölye: ad, tanıtım, Projeleri listele, Nasıl oynanır görünüyor', async () => {
-      await fresh();
+    await check('ilk ekran oyunun kendisi: ad kartı, Atölyeye gir, Projeleri listele; girince üst gösterge ve rehber', async () => {
+      await fresh('', false);
       await page.evaluate(() => document.fonts.ready);
       assert(/Salih/.test(await page.locator('h1').innerText()), 'h1 adı içermiyor');
-      for (const sel of ['.ws-lead', '.ws-list', '.ws-helpbtn']) {
-        const b = await page.locator(sel).boundingBox();
-        assert(b && b.y + b.height <= vp.viewport.height + 1, `${sel} ilk ekranın dışında`);
-      }
       const v = await page.locator('.ws-view').boundingBox();
-      assert(v && v.y < vp.viewport.height * 0.8, 'atölye ilk ekranda değil');
+      assert(v && v.y < 2 && v.height >= vp.viewport.height - 2, 'atölye ilk ekranın tamamını kaplamıyor');
+      for (const sel of ['.ws-lead', '[data-enter]', '.ws-card a[href*="projeler/"]']) {
+        const b = await page.locator(sel).first().boundingBox();
+        assert(b && b.y >= 0 && b.y + b.height <= vp.viewport.height + 1, `${sel} ilk ekranın dışında`);
+      }
+      assert(!(await page.locator('.ws-dialog').isVisible()), 'rehber karttan önce açıldı');
+      await enter();
+      for (const sel of ['.ws-list', '.ws-helpbtn', '.ws-plate']) {
+        const b = await page.locator(sel).boundingBox();
+        assert(b && await page.locator(sel).isVisible() && b.y + b.height <= vp.viewport.height + 1, `${sel} görünmüyor`);
+      }
+      assert(/0\/5/.test(await page.locator('[data-count]').innerText()), 'keşif sayacı yok');
       assert(await page.locator('.ws-dialog').isVisible(), 'rehber açılmadı');
       assert(/hoş geldin/.test(await page.locator('.ws-dialog-text').innerText()), 'karşılama metni yok');
+      await page.locator('.ws-sen').waitFor({ state: 'visible', timeout: 3000 }).catch(() => {});
       assert(await page.locator('.ws-sen').isVisible(), '“Sen” işareti yok');
       await noOverflow(page);
     });
 
     if (!vp.mobile) {
-      await check('yalnız klavye: yön tuşuyla ilk adım, Tab+Enter ile ortak masa, E ile yeniden açma, Esc ile dönüş', async () => {
-        await fresh();
+      await check('yalnız klavye: Enter ile giriş, yön tuşuyla ilk adım, Tab+Enter ile ortak masa, E ile yeniden açma, Esc ile dönüş', async () => {
+        await fresh('', false);
+        assert(await page.evaluate(() => document.activeElement?.hasAttribute('data-enter')), 'Atölyeye gir odakta değil');
+        await page.keyboard.press('Enter');
+        assert((await S()).started && await page.locator('.ws-dialog').isVisible(), 'Enter ile girilmedi');
         assert(/W A S D|yön tuşlarını/.test(await page.locator('.ws-dialog-hint').innerText()) || true, '');
         await page.locator('.ws-view').focus();
         await page.keyboard.down('ArrowRight'); await page.waitForTimeout(500); await page.keyboard.up('ArrowRight');
@@ -121,20 +135,22 @@ try {
         st = await S(); assert(!st.openId && Math.hypot(st.x - 190, st.y - 186) < 3, 'aynı masa önüne dönmedi');
         await page.locator('[data-tour-ok]').click();
         assert(await page.evaluate(() => localStorage.getItem('atolye:rehber')) === 'bitti', 'rehber tamamlanmadı');
-        await page.reload(); await page.waitForFunction(() => window.__atolye);
+        assert((await S()).seen.includes('ortak'), 'keşif sayacı işlemedi');
+        await reload();
         assert(!(await page.locator('.ws-dialog').isVisible()), 'tamamlanan rehber tekrar açıldı');
+        assert(/1\/5/.test(await page.locator('[data-count]').innerText()), 'keşif sayacı korunmadı');
       });
 
       await check('rehber: geçme, yarıda bırakma ve “?” ile yeniden başlatma', async () => {
         await fresh();
         await page.locator('[data-tour-skip]').click();
         assert(!(await page.locator('.ws-dialog').isVisible()), 'geç sonrası rehber kapanmadı');
-        await page.reload(); await page.waitForFunction(() => window.__atolye);
+        await reload();
         assert(!(await page.locator('.ws-dialog').isVisible()), 'geçilen rehber tekrar açıldı');
         await fresh();
         await page.locator('.ws-view').focus();
         await page.keyboard.down('ArrowRight'); await page.waitForTimeout(300); await page.keyboard.up('ArrowRight');
-        await page.reload(); await page.waitForFunction(() => window.__atolye);
+        await reload();
         assert((await S()).tour === 'intro', 'yarıda bırakılan rehber yeniden başlamadı');
         await page.locator('[data-tour-skip]').click();
         await page.locator('.ws-view').focus();
@@ -154,8 +170,10 @@ try {
         await page.waitForTimeout(900);
         let st = await S(); assert(st.mode === 'touch' && st.tour === 'walk', `dokunarak yürüme başlamadı (${st.mode}, ${st.tour})`);
         const chip = page.locator('[data-go="ortak-monitor"]');
-        if (await chip.isVisible()) {
-          await chip.tap();
+        const arrow = page.locator('.ws-pointer');
+        const shortcut = (await chip.isVisible()) ? chip : (await arrow.isVisible()) ? arrow : null;
+        if (shortcut) {
+          await shortcut.tap({ force: true }); // ok hafifçe sallanır; kararlı beklemeye gerek yok
           await page.waitForFunction(() => window.__atolye.state.hot === 'ortak-monitor', null, { timeout: 15000 });
           const act = page.locator('.ws-action');
           assert(await act.isVisible() && /Bilgisayarı aç|Open the computer/.test(await act.innerText()), 'eylem düğmesi yok');

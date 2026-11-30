@@ -1,4 +1,4 @@
-<a href="https://salihefendihsa.github.io/portfolyo/"><img src="docs/previews/masaustu.png" alt="Salih'in Atölyesi ana sayfası: ilk ekranın tamamı üç çeyrek açılı piksel bir ürün stüdyosu; ortak çalışma masası, ürün masası, kurgu köşesi ve arcade kabini, sol altta ad ve tanıtım, sağ üstte Projeleri listele." width="100%"></a>
+<a href="https://salihefendihsa.github.io/portfolyo/"><img src="docs/previews/masaustu.png" alt="Salih'in Atölyesi ana sayfası: ekranın tamamı ikindi ışığı alan piksel bir ürün stüdyosu; sol üstte ad ve keşif sayacı, sağ üstte Projeleri listele ve Nasıl oynanır, sol altta rehber kutusu." width="100%"></a>
 
 # Salih'in Atölyesi
 
@@ -8,9 +8,9 @@ Hilmi Salih Altınışık'ın oynanabilir portfolyosu. Siteye girince kendini bi
 
 ## 🎮 Atölyede Oyna
 
-<a href="https://salihefendihsa.github.io/portfolyo/"><img src="docs/oynanis/masaustu-kare.png" alt="Oyundan bir kare: karakter ortak çalışma masasına yürüyor, monitörün yanında “E · Bilgisayarı aç” ipucu." width="100%"></a>
+<a href="https://salihefendihsa.github.io/portfolyo/"><img src="docs/oynanis/masaustu-kare.png" alt="Oyundan bir kare: karakter ortak çalışma masasına varmış, monitörün altında “E · Bilgisayarı aç” ipucu, rehber kutusunda “Bilgisayara geldin”." width="100%"></a>
 
-<img src="docs/oynanis/masaustu.gif" alt="Gerçek oynanış kaydı: karakter ilk adımını atıyor, ortak masaya yürüyor, “Bilgisayarı aç” ipucu çıkıyor, ekip projesi açılıyor, Salih'in katkısı gösteriliyor ve atölyeye dönülüyor." width="100%">
+<img src="docs/oynanis/masaustu.gif" alt="Gerçek oynanış kaydı: açılış kartında Atölyeye gir, karakter ilk adımını atıyor, ortak masaya yürüyor, “Bilgisayarı aç” ipucu çıkıyor, ekip projesi açılıyor, Salih'in katkısı gösteriliyor ve atölyeye dönülüyor." width="100%">
 
 **[▶ Tarayıcıda oyna](https://salihefendihsa.github.io/portfolyo/)** · Bilgisayarda yön tuşlarıyla yürü, E ile etkileş. Telefonda gitmek istediğin yere dokun. <sub>([telefon kaydı](docs/oynanis/telefon.mp4) · [masaüstü kaydı, mp4](docs/oynanis/masaustu.mp4))</sub>
 
@@ -52,7 +52,7 @@ Hilmi Salih Altınışık'ın oynanabilir portfolyosu. Siteye girince kendini bi
 <br>
 <table>
 <tr>
-<td width="30%" valign="top"><a href="https://salihefendihsa.github.io/portfolyo/"><img src="docs/previews/mobil.png" alt="Telefonda ilk ekran: ad, tanıtım, Projeleri listele, altında iyi kadrajlanmış atölye ve Ortak masa, Ürünler, Kurgu, Oyun ve deney kısayolları." width="100%"></a></td>
+<td width="30%" valign="top"><a href="https://salihefendihsa.github.io/portfolyo/"><img src="docs/previews/mobil.png" alt="Telefonda atölye: ekranın tamamı oyun; üstte ad, keşif sayacı ve Projeleri listele, ortada büyük karakter ve Ortak masa yön oku, altta rehber kutusu." width="100%"></a></td>
 <td valign="top"><a href="https://salihefendihsa.github.io/portfolyo/?nesne=urun"><img src="docs/previews/atolye-panel.png" alt="Atölyede ürün masası seçilince kamera masaya yaklaşıyor, yanda Maison Berber randevu demosu açılıyor." width="100%"></a><br><sub>Ürün masası randevu demosunu, kurgu köşesi Renk Dalgası filmini, arcade kabini Neon Galaksi 3D'yi, deney cihazı JPEG karşılaştırmasını açar.</sub></td>
 </tr>
 </table>

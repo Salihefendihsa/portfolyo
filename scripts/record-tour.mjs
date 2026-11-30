@@ -39,6 +39,8 @@ async function record(name, ctxOpts, script) {
 
 // Masaüstü: klavyeyle yürü, E ile aç
 await record('masaustu', { viewport: { width: 1280, height: 720 } }, async (page) => {
+  await page.keyboard.press('Enter'); // başlangıç kartı: Atölyeye gir (odakta)
+  await wait(1400);
   await page.locator('.ws-view').focus();
   await page.keyboard.down('ArrowDown'); await wait(650); await page.keyboard.up('ArrowDown'); // ilk adım
   await wait(500);
@@ -57,11 +59,14 @@ await record('masaustu', { viewport: { width: 1280, height: 720 } }, async (page
 
 // Telefon: dokunarak
 await record('telefon', { viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }, async (page) => {
+  await page.locator('[data-enter]').tap();
+  await wait(1400);
   const box = await page.locator('.ws-view').boundingBox();
-  const pt = await page.evaluate(() => { const c = window.__atolye.state.cam; return [(92 - c.x) * c.s, (172 - c.y) * c.s]; });
+  const pt = await page.evaluate(() => { const c = window.__atolye.state.cam; return [(100 - c.x) * c.s, (165 - c.y) * c.s]; });
   await page.touchscreen.tap(box.x + pt[0], box.y + pt[1]);
   await wait(1200);
-  await page.locator('[data-go="ortak-monitor"]').tap();
+  const chip = page.locator('[data-go="ortak-monitor"]');
+  if (await chip.isVisible()) await chip.tap(); else await page.locator('.ws-pointer').tap({ force: true });
   await page.waitForFunction(() => window.__atolye.state.hot === 'ortak-monitor', null, { timeout: 15000 });
   await wait(1200);
   await page.locator('.ws-action').tap();
@@ -80,6 +85,6 @@ ff(`-i "${m}" -an -c:v libvpx-vp9 -b:v 0 -crf 36 -row-mt 1 "${join(out, 'masaust
 ff(`-i "${m}" -vf "fps=7,scale=640:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=80:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" "${join(out, 'masaustu.gif')}"`);
 ff(`-i "${t}" -an -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -movflags +faststart "${join(out, 'telefon.mp4')}"`);
 ff(`-i "${t}" -vf "fps=7,scale=260:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=80:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" "${join(out, 'telefon.gif')}"`);
-ff(`-ss 6 -i "${m}" -frames:v 1 "${join(out, 'masaustu-kare.png')}"`);
+ff(`-ss 8 -i "${m}" -frames:v 1 "${join(out, 'masaustu-kare.png')}"`);
 rmSync(tmp, { recursive: true, force: true });
 for (const f of readdirSync(out)) console.log('✓ docs/oynanis/' + f);

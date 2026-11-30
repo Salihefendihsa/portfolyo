@@ -26,8 +26,9 @@ if (!base) {
 }
 
 const shots = [
-  { file: 'masaustu.png', path: '', viewport: { width: 1440, height: 900 }, scale: 1 },
-  { file: 'mobil.png', path: '', viewport: { width: 390, height: 844 }, scale: 2, touch: true },
+  { file: 'masaustu.png', path: '', viewport: { width: 1440, height: 900 }, scale: 1, enter: true },
+  { file: 'mobil.png', path: '', viewport: { width: 390, height: 844 }, scale: 2, touch: true, enter: true },
+  { file: 'mobil-kart.png', path: '', viewport: { width: 390, height: 844 }, scale: 2, touch: true },
   { file: 'atolye.png', path: 'atolye/', viewport: { width: 1440, height: 900 }, scale: 1 },
   { file: 'atolye-panel.png', path: '?nesne=urun', viewport: { width: 1440, height: 900 }, scale: 1 },
   { file: 'deney.png', path: 'deney-masasi/', viewport: { width: 1280, height: 900 }, scale: 1, element: '#jpeg' },
@@ -68,6 +69,7 @@ try {
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(base + s.path, { waitUntil: 'load' });
     await ready(page);
+    if (s.enter) { await page.evaluate(() => window.__atolye?.enter?.()); await page.waitForTimeout(700); }
     if (s.element) {
       const el = page.locator(s.element);
       await el.scrollIntoViewIfNeeded();

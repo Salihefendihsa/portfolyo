@@ -9,12 +9,14 @@ export const FLOOR_Y = 74;
 type Ctx = CanvasRenderingContext2D;
 const r = (c: Ctx, x: number, y: number, w: number, h: number, f: string) => { c.fillStyle = f; c.fillRect(x, y, w, h); };
 
+// İkindi ışığı: adaçayı sıvalı duvar, bal rengi meşe zemin, lacivert-kehribar halı.
 export const P = {
-  ink: '#120f18', back: '#2b2335', backLo: '#241d2d', backHi: '#33293f', left: '#1d1726', leftHi: '#251d30',
-  trim: '#3e2c22', trimHi: '#5a3f2d', floorA: '#3b2a20', floorB: '#41301f', floorLine: '#2a1d15', floorHi: '#4b3724',
-  wood: '#5a3b26', woodTop: '#73502f', woodHi: '#8a6139', woodDark: '#3b2617', metal: '#4b4658', metalHi: '#6a6478',
-  screen: '#0b0f17', bezel: '#1c1b24', cool: '#5ab4ff', warm: '#f0a84a', paper: '#ece3cf', red: '#c4584a', green: '#5f9a5b',
-  rugA: '#3a2b48', rugB: '#4a3559', rugEdge: '#6b4c7a', plant: '#4f8a5b', plantHi: '#6bab6f', pot: '#8a5a3a',
+  ink: '#1b1722', back: '#5d7a70', backLo: '#557168', backHi: '#6a887d', left: '#45604f', leftHi: '#4d6a59',
+  trim: '#6b4428', trimHi: '#8a5c38', floorA: '#b07a46', floorB: '#a87240', floorLine: '#7d5130', floorHi: '#c08a53',
+  wood: '#7d5232', woodTop: '#9a6a40', woodHi: '#b5824f', woodDark: '#4e321e', metal: '#5b5866', metalHi: '#7a7788',
+  screen: '#0b0f17', bezel: '#1f1d26', cool: '#5ab4ff', warm: '#f0a84a', paper: '#f1e7d0', red: '#c4584a', green: '#5f9a5b',
+  rugA: '#2f3f6b', rugB: '#3a4d80', rugEdge: '#d9a441', plant: '#4f8a5b', plantHi: '#74b874', pot: '#b0663f',
+  shadow: 'rgba(60,30,12,0.28)',
 };
 
 export interface Footprint { x: number; w: number; yBack: number; yFront: number; }
@@ -59,45 +61,63 @@ export const START = { x: 72, y: 150 };
 // ---------- Duvarlar ve zemin (statik katman) ----------
 export function drawBackground(c: Ctx, img: Record<string, HTMLImageElement | null>) {
   r(c, 0, 0, W, H, P.ink);
-  // Arka duvar
+  const hash = (a: number, b: number) => { const s = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return s - Math.floor(s); };
+  // Arka duvar: sıva dokusu
   r(c, 40, 0, W - 40, FLOOR_Y, P.back);
-  for (let y = 4; y < 56; y += 6) r(c, 40, y, W - 40, 1, P.backLo);
-  r(c, 40, 56, W - 40, 14, P.trim); r(c, 40, 56, W - 40, 1, P.trimHi); r(c, 40, 69, W - 40, 5, P.woodDark);
-  for (let x = 48; x < W; x += 16) r(c, x, 58, 1, 11, '#35261d');
+  for (let y = 0; y < 44; y++) for (let x = 40; x < W; x += 2) { const v = hash(x, y); if (v > 0.975) r(c, x, y, 1, 1, P.backHi); else if (v < 0.02) r(c, x, y, 1, 1, P.backLo); }
+  r(c, 40, 0, W - 40, 2, '#4c665d'); // tavan gölgesi
+  // Ahşap lambri (alt duvar)
+  r(c, 40, 44, W - 40, 26, P.wood); r(c, 40, 44, W - 40, 2, P.trimHi); r(c, 40, 46, W - 40, 1, P.woodDark);
+  for (let x = 44; x < W - 4; x += 22) { r(c, x, 49, 18, 17, '#86583a'); r(c, x, 49, 18, 1, P.woodDark); r(c, x, 49, 1, 17, P.woodDark); r(c, x + 17, 50, 1, 16, P.woodHi); r(c, x + 1, 65, 17, 1, P.woodHi); }
+  r(c, 40, 68, W - 40, 6, P.woodDark); r(c, 40, 68, W - 40, 1, P.trim);
   // Sol duvar (perspektif): (0,0)-(40,0)-(40,74)-(0,114)
   for (let y = 0; y < 114; y++) {
-    const right = 40; const bottomEdge = y <= 74 ? right : Math.max(0, 40 - (y - 74));
-    const xEnd = y <= 74 ? 40 : bottomEdge;
-    if (xEnd > 0) r(c, 0, y, xEnd, 1, y % 6 === 0 ? P.left : P.leftHi);
+    const xEnd = y <= 74 ? 40 : Math.max(0, 40 - (y - 74));
+    if (xEnd > 0) r(c, 0, y, xEnd, 1, y % 7 === 0 ? P.left : P.leftHi);
   }
-  // sol duvar süpürgeliği (eğik)
-  for (let i = 0; i < 40; i++) { r(c, 40 - i - 1, 60 + i, 1, 14, i % 2 ? P.trim : P.trimHi); }
+  r(c, 39, 0, 1, 74, '#3d5546'); // köşe çizgisi
+  // sol duvar lambrisi (eğik)
+  for (let i = 0; i < 40; i++) { r(c, 40 - i - 1, 44 + i, 1, 26, i % 4 === 0 ? P.woodDark : P.wood); r(c, 40 - i - 1, 44 + i, 1, 2, P.trimHi); r(c, 40 - i - 1, 68 + i, 1, 6, P.woodDark); }
   // Sol duvardaki kapı
-  for (let i = 0; i < 18; i++) { r(c, 12 + i, 26 + Math.floor(i * 0.9), 1, 52 - Math.floor(i * 0.2), i < 2 || i > 15 ? P.woodDark : '#4a3121'); }
-  r(c, 26, 56, 2, 3, P.warm);
-  // Zemin
+  for (let i = 0; i < 18; i++) { r(c, 12 + i, 26 + Math.floor(i * 0.9), 1, 52 - Math.floor(i * 0.2), i < 2 || i > 15 ? P.woodDark : i % 5 === 0 ? '#6a4429' : '#7a4f30'); }
+  r(c, 26, 56, 2, 3, '#e8c36a');
+  // Zemin: bal rengi meşe tahtalar, tahta başına ton farkı
   for (let y = FLOOR_Y; y < H; y++) {
     const xStart = y < 114 ? Math.max(0, 40 - (y - 74)) : 0;
     r(c, xStart, y, W - xStart, 1, (Math.floor((y - FLOOR_Y) / 8) % 2) ? P.floorA : P.floorB);
   }
-  for (let y = FLOOR_Y + 8; y < H; y += 8) {
+  for (let row = 0, y = FLOOR_Y; y < H; row++, y += 8) {
     const xStart = y < 114 ? Math.max(0, 40 - (y - 74)) : 0;
-    r(c, xStart, y, W - xStart, 1, P.floorLine);
-    const off = ((y / 8) % 3) * 22;
-    for (let x = xStart + 10 + off; x < W; x += 66) r(c, x, y - 7, 1, 7, P.floorLine);
+    const off = (row % 3) * 22;
+    for (let x = xStart - 66 + off; x < W; x += 66) {
+      const v = hash(row, x);
+      if (v > 0.55) { c.fillStyle = v > 0.8 ? 'rgba(255,220,170,0.10)' : 'rgba(80,40,15,0.10)'; c.fillRect(Math.max(xStart, x), y, 66, 8); }
+      if (x > xStart) r(c, x, y + 1, 1, 7, P.floorLine);
+      if (v < 0.3) r(c, Math.max(xStart, x) + 20, y + 4, 6, 1, '#9b6838'); // damar
+    }
+    r(c, xStart, y + 7, W - xStart, 1, P.floorLine);
+    r(c, xStart, y, W - xStart, 1, P.floorHi);
   }
-  for (let y = FLOOR_Y + 3; y < H; y += 8) { const xStart = y < 114 ? Math.max(0, 40 - (y - 74)) : 0; r(c, xStart, y, W - xStart, 1, '#46331f'); }
 
-  // Pencere (gece şehir) arka duvarda
-  r(c, 52, 8, 44, 32, P.trim); r(c, 54, 10, 40, 28, '#141b33');
-  [[58, 14], [70, 12], [88, 18], [62, 22], [80, 15]].forEach(([x, y]) => r(c, x, y, 1, 1, '#c9d4ff'));
-  r(c, 84, 12, 5, 5, '#e8e2c8'); r(c, 86, 13, 3, 3, '#141b33');
-  [[54, 30, 6, 8], [61, 26, 5, 12], [67, 31, 7, 7], [75, 24, 4, 14], [80, 29, 8, 9], [89, 32, 5, 6]].forEach(([x, y, w, h]) => r(c, x, y, w, h, '#1b2238'));
-  [[56, 32], [63, 28], [69, 33], [76, 27], [83, 31], [90, 34]].forEach(([x, y], i) => r(c, x, y, 1, 1, i % 2 ? P.warm : P.cool));
-  r(c, 73, 10, 2, 28, P.trim); r(c, 54, 23, 40, 1, P.trim);
+  // Pencere: ikindi güneşi, uzak tepeler
+  r(c, 50, 6, 50, 36, P.trim); r(c, 50, 6, 50, 1, P.trimHi);
+  const sky = ['#f7d9a0', '#f6cc8e', '#f4bb7c', '#f2a86e', '#ee9463'];
+  for (let i = 0; i < 32; i++) r(c, 52, 8 + i, 46, 1, sky[Math.min(4, Math.floor(i / 6.5))]);
+  r(c, 74, 22, 10, 6, '#fff1c4'); r(c, 75, 21, 8, 8, '#fff1c4'); r(c, 76, 20, 6, 10, '#ffe7a8');
+  r(c, 56, 13, 12, 2, '#fbe6c0'); r(c, 59, 12, 6, 1, '#fbe6c0'); r(c, 84, 16, 10, 2, '#fbe6c0'); // bulutlar
+  for (let x = 52; x < 98; x++) { const h = 6 + Math.round(3 * Math.sin(x / 5) + 2 * Math.sin(x / 2.3)); r(c, x, 40 - h, 1, h, '#9a6a6e'); }
+  for (let x = 52; x < 98; x++) { const h = 3 + Math.round(2 * Math.sin(x / 3.1 + 1)); r(c, x, 40 - h, 1, h, '#6f4f5e'); }
+  r(c, 74, 8, 2, 32, P.trim); r(c, 52, 23, 46, 2, P.trim);
+  r(c, 52, 8, 46, 5, '#e6d3ad'); r(c, 52, 12, 46, 1, '#c9b48a'); r(c, 74, 13, 2, 3, '#c9b48a'); // stor perde
+  r(c, 48, 42, 54, 3, P.trimHi); r(c, 48, 44, 54, 1, P.woodDark); // denizlik
+  r(c, 52, 37, 7, 5, P.pot); r(c, 51, 32, 9, 5, P.plant); r(c, 54, 29, 3, 3, P.plantHi); // pencere önü bitkisi
+
+  // Duvar saati
+  r(c, 141, 8, 9, 9, '#e9dcc0'); r(c, 140, 9, 11, 7, '#e9dcc0'); r(c, 142, 7, 7, 11, '#e9dcc0');
+  r(c, 145, 9, 1, 4, '#2b2833'); r(c, 145, 12, 3, 1, '#2b2833'); r(c, 140, 9, 1, 7, P.trim); r(c, 150, 9, 1, 7, P.trim);
 
   // Mantar pano: ürün kararları
-  r(c, 102, 10, 36, 26, '#5a4230'); r(c, 103, 11, 34, 24, '#7a5a3e');
+  r(c, 102, 10, 36, 26, '#5a4230'); r(c, 103, 11, 34, 24, '#b98a5a');
   r(c, 106, 13, 9, 8, P.paper); r(c, 117, 14, 8, 9, '#f3d58a'); r(c, 127, 13, 8, 7, '#cfe3d4'); r(c, 108, 24, 12, 8, '#c9b9e6'); r(c, 123, 25, 10, 7, P.paper);
   r(c, 110, 12, 2, 2, P.red); r(c, 120, 13, 2, 2, P.cool); r(c, 130, 12, 2, 2, P.red);
   r(c, 108, 16, 5, 1, '#7d7464'); r(c, 108, 18, 4, 1, '#7d7464'); r(c, 119, 17, 4, 1, '#7d6a3a'); r(c, 119, 19, 5, 1, '#7d6a3a');
@@ -114,9 +134,11 @@ export function drawBackground(c: Ctx, img: Record<string, HTMLImageElement | nu
   r(c, 352, 12, 8, 6, '#2f3a4a'); r(c, 353, 13, 6, 3, P.cool);
 
   // Halı (ortak masanın altında)
+  c.fillStyle = P.shadow; c.fillRect(110, 198, 168, 2);
   r(c, 108, 128, 168, 70, P.rugEdge); r(c, 110, 130, 164, 66, P.rugA);
-  for (let y = 134; y < 194; y += 6) r(c, 114, y, 156, 2, P.rugB);
-  for (let x = 110; x < 274; x += 4) { r(c, x, 196, 2, 2, P.rugEdge); r(c, x, 128, 2, 1, P.rugEdge); }
+  r(c, 114, 134, 156, 58, P.rugB); r(c, 117, 137, 150, 52, P.rugA);
+  for (let i = 0; i < 6; i++) { const cx = 132 + i * 24, cy = 163; for (let k = 0; k < 6; k++) { r(c, cx - k, cy - 6 + k, 2 * k + 1, 1, '#c98f3a'); r(c, cx - k, cy + 6 - k, 2 * k + 1, 1, '#c98f3a'); } r(c, cx - 2, cy - 1, 5, 3, '#e9c27a'); }
+  for (let x = 110; x < 274; x += 4) { r(c, x, 198, 2, 2, '#e9c27a'); r(c, x, 127, 2, 1, '#e9c27a'); }
 }
 
 function drawImg(c: Ctx, im: HTMLImageElement | null | undefined, x: number, y: number, w: number, h: number) {
@@ -134,6 +156,7 @@ export interface Drawable { sortY: number; draw: (c: Ctx, t: number, s: DrawStat
 export interface DrawState { img: Record<string, HTMLImageElement | null>; wake: number; hot: string | null; reduce: boolean; }
 
 function box(c: Ctx, x: number, yBack: number, yFront: number, w: number, h: number, top: string, front: string, edge = P.woodDark) {
+  c.fillStyle = P.shadow; c.fillRect(x + 2, yFront, w, 3); c.fillRect(x + w, yFront - h + 2, 3, h);
   r(c, x, yBack - h, w, yFront - yBack, top);
   r(c, x, yFront - h, w, h, front);
   r(c, x, yFront - h, w, 1, P.woodHi);
@@ -263,49 +286,83 @@ export function drawScreens(c: Ctx, s: DrawState) {
 // ---------- Işık katmanı ----------
 export function drawLights(c: Ctx, s: DrawState, t: number) {
   c.save();
+  // sıcak ikindi tonu + kenarlarda hafif kararma
   c.globalCompositeOperation = 'multiply';
-  c.fillStyle = '#8f86a8'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#f4e4cf'; c.fillRect(0, 0, W, H);
+  const v = c.createRadialGradient(W * 0.45, H * 0.6, H * 0.35, W * 0.45, H * 0.6, W * 0.62);
+  v.addColorStop(0, 'rgba(255,255,255,0)'); v.addColorStop(1, 'rgba(120,90,110,0.55)');
+  c.fillStyle = v; c.fillRect(0, 0, W, H);
   c.globalCompositeOperation = 'screen';
   const glow = (x: number, y: number, rad: number, col: string, a: number) => {
     const g = c.createRadialGradient(x, y, 0, x, y, rad);
     g.addColorStop(0, col.replace('A', String(a))); g.addColorStop(1, col.replace('A', '0'));
     c.fillStyle = g; c.fillRect(x - rad, y - rad, rad * 2, rad * 2);
   };
-  glow(112, 118, 110, 'rgba(240,168,74,A)', 0.5); // ayaklı lamba
-  glow(114, 52, 40, 'rgba(240,168,74,A)', 0.3); // masa lambası
-  glow(190, 42, 60, 'rgba(90,180,255,A)', 0.22); // ürün monitörü
-  glow(70, 46, 46, 'rgba(90,180,255,A)', 0.18); // kurgu
-  glow(315, 52, 44, 'rgba(224,122,216,A)', 0.2); // arcade
-  glow(190, 112, 34 + 24 * s.wake, 'rgba(90,180,255,A)', 0.1 + 0.25 * s.wake); // ortak monitör uyanıyor
+  // pencereden düşen güneş huzmeleri (zemine doğru, sağa eğik)
+  const beam = (x0: number, x1: number, a: number) => {
+    c.beginPath(); c.moveTo(x0, 42); c.lineTo(x1, 42); c.lineTo(x1 + 70, 206); c.lineTo(x0 + 70, 206); c.closePath();
+    const g = c.createLinearGradient(0, 42, 0, 206); g.addColorStop(0, `rgba(255,214,150,${a})`); g.addColorStop(1, 'rgba(255,214,150,0)');
+    c.fillStyle = g; c.fill();
+  };
+  beam(53, 73, 0.22); beam(77, 97, 0.18);
+  glow(75, 25, 40, 'rgba(255,220,160,A)', 0.35); // pencere
+  glow(112, 118, 70, 'rgba(240,168,74,A)', 0.22); // ayaklı lamba
+  glow(114, 50, 26, 'rgba(240,168,74,A)', 0.25); // masa lambası
+  glow(315, 52, 36, 'rgba(224,122,216,A)', 0.14); // arcade
+  glow(190, 112, 26 + 20 * s.wake, 'rgba(90,180,255,A)', 0.05 + 0.18 * s.wake); // ortak monitör uyanıyor
+  // havada süzülen toz zerreleri huzmede
+  if (!s.reduce) {
+    c.fillStyle = 'rgba(255,240,200,0.7)';
+    for (let i = 0; i < 14; i++) { const p = ((t / 9000) + i * 0.137) % 1; const x = 58 + (i * 23) % 36 + p * 60, y = 50 + p * 140 + Math.sin(t / 900 + i) * 3; c.fillRect(Math.round(x), Math.round(y), 1, 1); }
+  }
   c.restore();
 }
 
-// ---------- Karakter (12×22) ----------
-export function drawCharacter(c: Ctx, x: number, y: number, dir: string, frame: number) {
-  const px = Math.round(x) - 6, py = Math.round(y) - 22;
-  c.fillStyle = 'rgba(0,0,0,0.35)'; c.fillRect(px + 1, py + 20, 11, 3);
-  const step = frame % 2; const side = dir === 'left' || dir === 'right';
-  // bacaklar ve ayakkabılar
-  const lA = side ? (step ? -1 : 1) : 0, lB = -lA;
-  r(c, px + 3 + lA, py + 15, 2, 5, '#2b3346'); r(c, px + 7 + lB, py + 15, 2, 5, '#2b3346');
-  if (!side) { r(c, px + 3, py + 15 + step, 2, 4, '#2b3346'); r(c, px + 7, py + 16 - step, 2, 4, '#2b3346'); }
-  r(c, px + 2 + lA, py + 20, 4, 2, '#1a1a1f'); r(c, px + 6 + lB, py + 20, 4, 2, '#1a1a1f');
-  // gövde: lacivert kapüşonlu, amber fermuar şeridi
-  r(c, px + 2, py + 8, 8, 8, '#2e3a5c'); r(c, px + 2, py + 8, 8, 1, '#3d4c74'); r(c, px + 1, py + 9, 10, 6, '#2e3a5c');
-  if (dir !== 'up') { r(c, px + 5, py + 9, 2, 6, P.warm); r(c, px + 3, py + 8, 1, 3, '#d8c27a'); r(c, px + 8, py + 8, 1, 3, '#d8c27a'); }
-  else r(c, px + 3, py + 7, 6, 3, '#26304a'); // kapüşon arkadan
-  // kollar
-  r(c, px, py + 9 + (step ? 1 : 0), 2, 6, '#2e3a5c'); r(c, px + 10, py + 9 + (step ? 0 : 1), 2, 6, '#2e3a5c');
-  r(c, px, py + 15 + (step ? 1 : 0), 2, 1, '#d6a27a'); r(c, px + 10, py + 15 + (step ? 0 : 1), 2, 1, '#d6a27a');
-  // baş
-  r(c, px + 3, py + 1, 6, 7, '#d6a27a');
-  r(c, px + 2, py, 8, 3, '#2a1c14'); r(c, px + 2, py + 2, 1, 3, '#2a1c14'); r(c, px + 9, py + 2, 1, 3, '#2a1c14');
-  if (dir === 'up') r(c, px + 3, py + 1, 6, 6, '#2a1c14');
+// ---------- Karakter (14×27): lacivert kapüşonlu, kehribar fermuar, beyaz spor ayakkabı ----------
+export function drawCharacter(c: Ctx, x: number, y: number, dir: string, frame: number, t = 0) {
+  const px = Math.round(x) - 7, py0 = Math.round(y) - 27;
+  const step = frame % 2; const side = dir === 'left' || dir === 'right'; const moving = frame > 0;
+  const bob = !moving && Math.floor(t / 600) % 2 ? 1 : 0; // nefes
+  const py = py0 + bob;
+  c.fillStyle = 'rgba(50,25,10,0.32)'; c.fillRect(px + 2, py0 + 25, 11, 3); c.fillRect(px + 1, py0 + 26, 13, 1);
+  const J = '#34476b', Jd = '#27365a', S = '#f2ede2', Sd = '#9d968a';
+  const Hd = '#2f3f66', Hs = '#25324f', Hh = '#41558a', SK = '#e3ad84', SKd = '#c48d66', HR = '#2b1d16', HRh = '#4a3326';
+  // bacaklar
+  const lA = side ? (step ? -2 : 2) : 0, lB = -lA;
+  const lyA = !side && moving ? step : 0, lyB = !side && moving ? 1 - step : 0;
+  r(c, px + 3 + lA, py0 + 18 - lyA, 3, 6, J); r(c, px + 3 + lA, py0 + 18 - lyA, 1, 6, Jd);
+  r(c, px + 8 + lB, py0 + 18 - lyB, 3, 6, J); r(c, px + 10 + lB, py0 + 18 - lyB, 1, 6, Jd);
+  r(c, px + 2 + lA, py0 + 24 - lyA, 5, 2, S); r(c, px + 2 + lA, py0 + 25 - lyA, 5, 1, Sd);
+  r(c, px + 7 + lB, py0 + 24 - lyB, 5, 2, S); r(c, px + 7 + lB, py0 + 25 - lyB, 5, 1, Sd);
+  // gövde
+  r(c, px + 2, py + 11, 10, 8, Hd); r(c, px + 1, py + 12, 12, 6, Hd); r(c, px + 2, py + 18, 10, 1, Hs);
+  r(c, px + 2, py + 11, 10, 1, Hh); r(c, px + 11, py + 12, 2, 6, Hs);
+  if (dir !== 'up') {
+    r(c, px + 6, py + 12, 2, 6, P.warm); r(c, px + 6, py + 12, 1, 6, '#f6c27a');
+    r(c, px + 4, py + 11, 1, 4, '#d8c27a'); r(c, px + 9, py + 11, 1, 4, '#d8c27a');
+    r(c, px + 3, py + 16, 3, 2, Hs); r(c, px + 8, py + 16, 3, 2, Hs); // cepler
+  } else { r(c, px + 3, py + 10, 8, 4, Hs); r(c, px + 4, py + 10, 6, 1, Hh); } // kapüşon arkadan
+  // kollar (yürürken sallanır)
+  const aA = moving ? (step ? 1 : -1) : 0;
+  r(c, px, py + 12 + aA, 2, 6, Hd); r(c, px, py + 12 + aA, 1, 6, Hs); r(c, px, py + 18 + aA, 2, 2, SK);
+  r(c, px + 12, py + 12 - aA, 2, 6, Hd); r(c, px + 13, py + 12 - aA, 1, 6, Hs); r(c, px + 12, py + 18 - aA, 2, 2, SK);
+  // boyun ve baş
+  r(c, px + 5, py + 9, 4, 2, SKd);
+  r(c, px + 3, py + 2, 8, 8, SK); r(c, px + 4, py + 10, 6, 1, SK); r(c, px + 10, py + 3, 1, 6, SKd);
+  // saç
+  r(c, px + 2, py, 10, 3, HR); r(c, px + 3, py - 1, 8, 1, HR); r(c, px + 4, py - 1, 3, 1, HRh); r(c, px + 3, py, 4, 1, HRh);
+  if (dir === 'up') { r(c, px + 2, py + 2, 10, 7, HR); r(c, px + 4, py + 3, 5, 1, HRh); }
   else {
-    if (dir !== 'right') r(c, px + 4, py + 4, 1, 1, '#1a1a1f');
-    if (dir !== 'left') r(c, px + 7, py + 4, 1, 1, '#1a1a1f');
-    r(c, px + 3, py + 6, 6, 2, '#5a3a28'); // sakal
-    if (dir === 'left') r(c, px + 2, py + 3, 1, 3, '#d6a27a');
-    if (dir === 'right') r(c, px + 9, py + 3, 1, 3, '#d6a27a');
+    r(c, px + 2, py + 3, 1, 4, HR); r(c, px + 11, py + 3, 1, 4, HR);
+    const ex = dir === 'left' ? -1 : dir === 'right' ? 1 : 0;
+    r(c, px + 3, py + 3, 3 + (ex > 0 ? 1 : 0), 1, HR); // perçem
+    // gözler, kaşlar
+    if (dir !== 'right') { r(c, px + 4 + ex, py + 4, 2, 1, '#3a2a20'); r(c, px + 5 + ex, py + 5, 1, 2, '#1c1a22'); }
+    if (dir !== 'left') { r(c, px + 8 + ex, py + 4, 2, 1, '#3a2a20'); r(c, px + 8 + ex, py + 5, 1, 2, '#1c1a22'); }
+    // sakal ve ağız
+    r(c, px + 3, py + 8, 8, 2, '#5a3a28'); r(c, px + 4, py + 10, 6, 1, '#5a3a28'); r(c, px + 3, py + 6, 1, 2, '#5a3a28'); r(c, px + 10, py + 6, 1, 2, '#5a3a28');
+    r(c, px + 6 + ex, py + 8, 2, 1, '#8a4a3a');
+    if (dir === 'left') r(c, px + 2, py + 4, 1, 3, SK);
+    if (dir === 'right') r(c, px + 11, py + 4, 1, 3, SK);
   }
 }

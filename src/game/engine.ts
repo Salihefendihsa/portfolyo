@@ -11,6 +11,7 @@ interface Cfg {
 }
 
 const TOUR_KEY = 'atolye:rehber';
+const SEEN_KEY = 'atolye:gezilen';
 const store = {
   get(k: string) { try { return localStorage.getItem(k); } catch { return null; } },
   set(k: string, v: string) { try { localStorage.setItem(k, v); } catch {} },
@@ -118,6 +119,10 @@ export function startAtelier(root: HTMLElement) {
   let tour: 'off' | 'intro' | 'walk' | 'near' | 'inside' | 'outro' = 'off';
   const cam = { x: 0, y: 0, s: 1, tx: 0, ty: 0, ts: 1 };
   let senUntil = performance.now() + 4500;
+  const startCard = root.querySelector<HTMLElement>('.ws-start');
+  let started = !startCard;
+  const groupOf = (id: string) => (id.startsWith('ortak') ? 'ortak' : id);
+  const seen = new Set<string>((() => { try { return JSON.parse(store.get(SEEN_KEY) || '[]'); } catch { return []; } })());
 
   const $ = <E extends HTMLElement>(sel: string) => root.querySelector<E>(sel)!;
   const prompt = $<HTMLElement>('.ws-prompt');
@@ -132,25 +137,42 @@ export function startAtelier(root: HTMLElement) {
   const labels = [...root.querySelectorAll<HTMLElement>('[data-label]')];
   const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
   const help = root.querySelector<HTMLDialogElement>('dialog.ws-help')!;
+  const pointer = root.querySelector<HTMLElement>('.ws-pointer');
+  pointer?.addEventListener('click', (ev) => { setMode((ev as PointerEvent).pointerType === 'touch' || matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse'); goTo(stationById('ortak-monitor'), false, pointer); });
+  const progressEls = [...root.querySelectorAll<HTMLElement>('[data-progress]')];
+  const groups = panels.map((p) => p.dataset.panel!);
+  function renderProgress() {
+    const n = groups.filter((g) => seen.has(g)).length;
+    progressEls.forEach((el) => {
+      el.querySelector('[data-count]')!.textContent = `${n}/${groups.length}`;
+      el.querySelectorAll<HTMLElement>('[data-seg]').forEach((seg) => seg.classList.toggle('on', seen.has(seg.dataset.seg!)));
+      el.classList.toggle('done', n === groups.length);
+    });
+  }
   const stationById = (id: string) => STATIONS.find((s) => s.id === id)!;
 
   // ---------- Kamera ----------
+  // Oda her zaman yüksekliği doldurur; genişliğe sığmıyorsa kamera karakteri yatayda izler.
   function baseCamera() {
     const vw = view.clientWidth, vh = view.clientHeight;
-    if (isNarrow()) {
-      const s = Math.max(vw / 150, vh / H); // telefonda: 150 mantıksal piksel genişlik
-      // ilk adımdan önce karakter ile ortak masayı birlikte göster, sonra karakteri izle
-      const fx = movedOnce ? me.x : (me.x + 190) / 2, fy = movedOnce ? me.y : 170;
-      return { s, x: clamp(fx - vw / s / 2, 0, W - vw / s), y: clamp(fy - (vh / s) * 0.55, 0, H - vh / s) };
+    // telefonda oda üstte durur, alttaki koyu şerit rehber kutusuna ve düğmelere kalır
+    const narrow = isNarrow() || vh > vw * 1.1; // telefon ya da dikey tablet
+    const s = narrow ? Math.max(Math.min(vw / 128, 4), (vh - Math.min(190, vh * 0.24)) / H) : Math.max(vw / W, vh / H);
+    const viewW = vw / s, viewH = vh / s;
+    if (narrow && viewH >= H) {
+      const both = !movedOnce && viewW > 190 - me.x + 40;
+      return { s, x: clamp((both ? (me.x + 190) / 2 : me.x) - viewW / 2, 0, W - viewW), y: 0 };
     }
-    const s = Math.max(vw / W, vh / H);
-    return { s, x: (W - vw / s) / 2, y: (H - vh / s) / 2 };
+    // ilk adımdan önce: sığıyorsa karakter ve ortak masa birlikte görünsün
+    const both = !movedOnce && viewW > 190 - me.x + 40;
+    const fx = both ? (me.x + 190) / 2 : me.x;
+    return { s, x: clamp(fx - viewW / 2, 0, W - viewW), y: clamp(me.y - viewH * 0.55, 0, H - viewH) };
   }
   function focusCamera(st: StationDef) {
     const vw = view.clientWidth, vh = view.clientHeight;
     const base = baseCamera();
     if (isNarrow()) {
-      const s = base.s * 1.25; const visibleH = vh * 0.3; // panel altta, odanın üst bandı görünür
+      const s = base.s * 1.1; const visibleH = vh * 0.3; // panel altta, odanın üst bandı görünür
       return { s, x: clamp(st.focus.x - vw / s / 2, 0, W - vw / s), y: clamp(st.focus.y - visibleH / s / 2 - 10, 0, H - vh / s) };
     }
     const s = Math.max(base.s, (vh / H) * st.focus.zoom);
@@ -188,6 +210,7 @@ export function startAtelier(root: HTMLElement) {
     if (e.key === '?' && !(e.target as HTMLElement)?.matches?.('input,textarea')) { e.preventDefault(); openHelp(); return; }
     if (openId) { if (e.key === 'Escape') { e.preventDefault(); closePanel(); } return; }
     if (!stageActive()) return;
+    if (!started && (MOVE[e.code] || e.code === 'Enter' && document.activeElement === view)) { enter(); if (!MOVE[e.code]) { e.preventDefault(); return; } }
     if (MOVE[e.code]) { e.preventDefault(); setMode('keyboard'); keys.add(e.code); path = []; pendingOpen = null; }
     if ((e.code === 'KeyE' || (e.code === 'Space' && document.activeElement === view)) && hot) { e.preventDefault(); setMode('keyboard'); open(hot, null); }
   });
@@ -195,7 +218,7 @@ export function startAtelier(root: HTMLElement) {
   addEventListener('blur', () => keys.clear());
 
   view.addEventListener('pointerdown', (e) => {
-    if (openId) return;
+    if (openId || !started) return;
     if ((e.target as HTMLElement).closest('button,a')) return;
     setMode(e.pointerType === 'touch' || e.pointerType === 'pen' ? 'touch' : 'mouse');
     const rect = view.getBoundingClientRect();
@@ -219,12 +242,14 @@ export function startAtelier(root: HTMLElement) {
 
   hotspots.forEach((b) => b.addEventListener('click', (e) => {
     e.preventDefault();
+    if (!started) enter();
     if ((e as PointerEvent).pointerType === 'touch') setMode('touch');
     else if ((e as MouseEvent).detail === 0) setMode('keyboard');
     else setMode('mouse');
     goTo(stationById(b.dataset.station!), true, b);
   }));
   root.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((b) => b.addEventListener('click', () => {
+    if (!started) enter();
     setMode(matchMedia('(pointer: coarse)').matches ? 'touch' : 'mouse');
     goTo(stationById(b.dataset.go!), false, b);
   }));
@@ -243,6 +268,7 @@ export function startAtelier(root: HTMLElement) {
       showTeamTab(panel, tab);
     }
     root.classList.add('is-open');
+    if (!seen.has(groupOf(st.id))) { seen.add(groupOf(st.id)); store.set(SEEN_KEY, JSON.stringify([...seen])); renderProgress(); }
     setCamTarget(focusCamera(st));
     const url = new URL(location.href); url.searchParams.set('nesne', st.id); history.replaceState(history.state, '', url);
     if (tour === 'near' || tour === 'walk' || tour === 'intro') { if (st.id.startsWith('ortak')) setTour('inside'); else dialog.hidden = true; }
@@ -297,7 +323,17 @@ export function startAtelier(root: HTMLElement) {
   }
   root.querySelector('[data-tour-skip]')!.addEventListener('click', () => { setTour('off'); store.set(TOUR_KEY, 'gecildi'); view.focus({ preventScroll: true }); });
   dialogOk.addEventListener('click', () => { setTour('off'); view.focus({ preventScroll: true }); });
+  function enter() {
+    if (started) return;
+    started = true; root.classList.add('entered');
+    if (startCard) startCard.hidden = true;
+    senUntil = performance.now() + 4500;
+    setTour(store.get(TOUR_KEY) ? 'off' : 'intro');
+    view.focus({ preventScroll: true });
+  }
+  root.querySelectorAll('[data-enter]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); if ((e as MouseEvent).detail === 0) setMode('keyboard'); enter(); }));
   function startTour() {
+    if (!started) { started = true; root.classList.add('entered'); if (startCard) startCard.hidden = true; }
     me.x = START.x; me.y = START.y; me.dir = 'right'; movedOnce = false; wake = reduce ? 1 : 0; senUntil = performance.now() + 4500;
     if (openId) closePanel();
     setTour('intro');
@@ -354,7 +390,7 @@ export function startAtelier(root: HTMLElement) {
     const st: DrawState = { img, wake, hot: hot?.id ?? null, reduce };
     wctx.imageSmoothingEnabled = false;
     wctx.drawImage(bg, 0, 0);
-    const list = [...drawables.map((d) => ({ y: d.sortY, f: () => d.draw(wctx, now, st) })), { y: me.y, f: () => drawCharacter(wctx, me.x, me.y, me.dir, me.moving ? me.frame : 0) }];
+    const list = [...drawables.map((d) => ({ y: d.sortY, f: () => d.draw(wctx, now, st) })), { y: me.y, f: () => drawCharacter(wctx, me.x, me.y, me.dir, me.moving ? me.frame + 1 : 0, reduce ? 0 : now) }];
     list.sort((a, b) => a.y - b.y).forEach((d) => d.f());
     drawLights(wctx, st, now);
     drawScreens(wctx, st);
@@ -392,9 +428,23 @@ export function startAtelier(root: HTMLElement) {
       action.hidden = mode !== 'touch'; action.textContent = s.verb;
     } else { prompt.hidden = true; action.hidden = true; }
     // "Sen" işareti
-    const show = now < senUntil && !openId;
+    const show = started && now < senUntil && !openId;
     sen.hidden = !show;
-    if (show) { const p = toScreen(me.x, me.y - 25); sen.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -100%)`; }
+    if (show) { const p = toScreen(me.x, me.y - 30); sen.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -100%)`; }
+    // rehberde hedef ekran dışındaysa kenarda yön oku
+    if (pointer) {
+      const tgt = stationById('ortak-monitor');
+      const want = started && !openId && (tour === 'intro' || tour === 'walk') && STATIONS.includes(tgt);
+      const p = toScreen(tgt.box.x + tgt.box.w / 2, tgt.box.y + tgt.box.h / 2);
+      const vw = view.clientWidth, vh = view.clientHeight;
+      const off = p.x < 24 || p.x > vw - 24 || p.y < 24 || p.y > vh - 24;
+      pointer.hidden = !(want && off);
+      if (want && off) {
+        const x = clamp(p.x, 70, vw - 70), y = clamp(p.y, 90, vh - 200);
+        pointer.dataset.dir = p.x > vw - 24 ? 'right' : p.x < 24 ? 'left' : p.y < 24 ? 'up' : 'down';
+        pointer.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+      }
+    }
     // tıklama halkası
     if (ring && now - ring.t < 600) { const p = toScreen(ring.x, ring.y); ringEl.hidden = false; ringEl.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -50%)`; }
     else { ringEl.hidden = true; ring = null; }
@@ -402,13 +452,17 @@ export function startAtelier(root: HTMLElement) {
 
   // ---------- Başlat ----------
   resize();
+  renderProgress();
   const deep = new URLSearchParams(location.search).get('nesne');
-  if (deep && STATIONS.some((s) => s.id === deep)) { const s = stationById(deep); me.x = s.spot.x; me.y = s.spot.y; open(s, null); }
+  if (deep && STATIONS.some((s) => s.id === deep)) { started = true; root.classList.add('entered'); if (startCard) startCard.hidden = true; const s = stationById(deep); me.x = s.spot.x; me.y = s.spot.y; open(s, null); }
+  else if (!started) { dialog.hidden = true; }
   else if (!store.get(TOUR_KEY)) setTour('intro');
   else setTour('off');
+  if (started) root.classList.add('entered');
   root.classList.add('ready');
   requestAnimationFrame(frame);
   if (!isNarrow() && root.dataset.autofocus === '1') view.focus({ preventScroll: true });
+  if (!started && !isNarrow()) root.querySelector<HTMLElement>('[data-enter]')?.focus({ preventScroll: true });
   // test ve önizleme için küçük bir kapı
-  (window as any).__atolye = { get state() { return { x: me.x, y: me.y, openId, tour, hot: hot?.id ?? null, mode, cam: { ...cam } }; }, startTour, snapshot: () => { const c = document.createElement('canvas'); c.width = W * 4; c.height = H * 4; const x = c.getContext('2d')!; x.imageSmoothingEnabled = false; x.drawImage(world, 0, 0, c.width, c.height); return c.toDataURL('image/png'); } };
+  (window as any).__atolye = { get state() { return { x: me.x, y: me.y, openId, tour, hot: hot?.id ?? null, mode, started, seen: [...seen], cam: { ...cam } }; }, startTour, enter, snapshot: () => { const c = document.createElement('canvas'); c.width = W * 4; c.height = H * 4; const x = c.getContext('2d')!; x.imageSmoothingEnabled = false; x.drawImage(world, 0, 0, c.width, c.height); return c.toDataURL('image/png'); } };
 }

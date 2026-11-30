@@ -17,7 +17,7 @@ const routes = [
   devProject && { href: href(lang, `projeler/${devProject.slug}/?gorunum=gelistirici#nasil`), title: ui.routeHow, text: ui.routeHowText },
 ].filter(Boolean) as any[];
 ---
-<Base lang={lang} path="">
+<Base lang={lang} path="" bodyClass="home-game">
   <Atelier lang={lang} />
 
   <section class="featured" aria-labelledby="secili">
