@@ -1,0 +1,1806 @@
+[
+  {
+    "slug": "renk-dalgasi",
+    "status": "published",
+    "featured": 1,
+    "category": "tasarim-video",
+    "tags": [
+      "Node.js",
+      "three.js",
+      "ffmpeg",
+      "Otomasyon",
+      "Yapay zekâ ajanları"
+    ],
+    "stage": "calisiyor",
+    "year": 2026,
+    "repos": [
+      {
+        "name": "renk-dalgasi",
+        "id": 1471475626
+      }
+    ],
+    "title": {
+      "tr": "Renk Dalgası",
+      "en": "Renk Dalgası"
+    },
+    "summary": {
+      "tr": "Kısa video üreten biri için, hiçbir şey çizmeden Türkçe “Ya … olsaydı?” animasyon filmleri çıkaran koddan film sistemi.",
+      "en": "A code-to-film system that lets a short-video creator produce Turkish “What if…?” animated stories without drawing anything."
+    },
+    "stageNote": {
+      "tr": "Sistem çalışıyor ve sahneleri işliyor. Anlatıcı sesi depoda yok; sistemden henüz yayımlanmış bir film yok.",
+      "en": "The system works and renders scenes. No narrator voice ships in the repo, and no film from it has been published yet."
+    },
+    "cover": {
+      "src": "media/renk-dalgasi/kadro.webp",
+      "w": 1600,
+      "h": 1075,
+      "alt": {
+        "tr": "Renk Dalgası'nın on iki tema kahramanı: korsan, şövalye, firavun, şerif, samuray, astronot ve diğerleri, adlarıyla.",
+        "en": "The twelve theme heroes of Renk Dalgası — pirate, knight, pharaoh, sheriff, samurai, astronaut and others — with their names."
+      }
+    },
+    "primaryAction": {
+      "type": "watch",
+      "href": "projeler/renk-dalgasi/#film",
+      "label": {
+        "tr": "Filmden kesiti izle",
+        "en": "Watch a clip"
+      }
+    },
+    "links": [
+      {
+        "type": "source",
+        "href": "https://github.com/Salihefendihsa/renk-dalgasi",
+        "label": {
+          "tr": "Kaynak kod",
+          "en": "Source code"
+        }
+      }
+    ],
+    "video": {
+      "src": "media/renk-dalgasi/sahneler-15sn.mp4",
+      "poster": "media/renk-dalgasi/sahneler-poster.webp",
+      "duration": "0:15",
+      "w": 540,
+      "h": 960,
+      "caption": {
+        "tr": "Depodaki 50 hazır sahnenin ilk 15 saniyesi (sessiz). Tam makara 2:59.",
+        "en": "The first 15 seconds of the repo's 50-scene reel (silent). The full reel is 2:59."
+      },
+      "webm": "media/renk-dalgasi/sahneler-15sn.webm"
+    },
+    "media": [
+      {
+        "src": "media/renk-dalgasi/soganli-top.webp",
+        "w": 1600,
+        "h": 1067,
+        "alt": {
+          "tr": "“Topun İçindeki Soğan” hikâyesinden kareler; her karede zaman damgası ve o anda okunan kelime görünüyor.",
+          "en": "Frames from the story “The Onion in the Cannon”; each frame shows its timestamp and the word being read."
+        },
+        "caption": {
+          "tr": "Her karenin üstünde saniye, altında o anda okunan kelime var: film anlatıcının sesine göre zamanlanıyor.",
+          "en": "Each frame shows the second at the top and the word being read at the bottom: the film is timed to the narrator."
+        },
+        "mobileSrc": "media/renk-dalgasi/soganli-top-yakin.webp"
+      },
+      {
+        "src": "media/renk-dalgasi/nargile.webp",
+        "w": 1600,
+        "h": 1067,
+        "alt": {
+          "tr": "“Camide Nargile İçen Mimar” hikâyesinin 3D cami dekorundan kareler.",
+          "en": "Frames from the 3D mosque set of the story “The Architect Who Smoked a Hookah in the Mosque”."
+        },
+        "caption": {
+          "tr": "Rivayet etiketli hikâye: üç kaynak gösterilmiş, metin bunun rivayet olduğunu söylüyor.",
+          "en": "A story labelled as legend: three sources are cited and the text says it is a legend."
+        }
+      },
+      {
+        "src": "media/renk-dalgasi/mekanlar.webp",
+        "w": 1100,
+        "h": 1566,
+        "alt": {
+          "tr": "Kodla kurulmuş 48 mekândan bir seçki.",
+          "en": "A selection of the 48 locations built in code."
+        },
+        "caption": {
+          "tr": "Mekânlar zemin, duvar, kubbe, fener gibi parçalarla koddan kuruluyor.",
+          "en": "Locations are assembled in code from parts such as floor, wall, dome and lantern."
+        }
+      }
+    ],
+    "story": {
+      "who": {
+        "tr": "Shorts/Reels için anlatımlı Türkçe hikâye videoları hazırlayan, ama çizim veya animasyon yapmak istemeyen içerik üreticisi. Hikâyeyi yazar, sistem karakteri, dekoru, kamerayı, efektleri ve altyazıyı kurar.",
+        "en": "A creator making narrated Turkish story videos for Shorts/Reels who does not want to draw or animate. They write the story; the system sets up characters, sets, camera, effects and subtitles."
+      },
+      "flow": {
+        "tr": "Yeni hikâye açılır (tema, ilham ve açılış kancası seçilir), cümleler yedi adımlık kalıba göre yazılır, denetleyici kuralları kontrol eder, kareler önizlenir, ses eklenince film yeniden zamanlanır ve 1080×1920 dikey video olarak işlenir.",
+        "en": "Start a new story (pick a theme, an idea and an opening hook), write sentences in a seven-step pattern, let the checker enforce the rules, preview frames, add the narration so the film is re-timed, and render a 1080×1920 vertical video."
+      },
+      "contribution": {
+        "tr": "Sistemin tamamı: karakter çizim motoru, 3D dekorlar, Chrome DevTools üzerinden işleme, koddan üretilen efekt sesleri, hikâye denetleyicisi ve sistemi yöneten ajan tanımları. Depodaki 14 commit'in hepsi benim.",
+        "en": "The whole system: the character renderer, the 3D sets, rendering through Chrome DevTools, code-generated sound effects, the story checker and the agent definitions that drive it. All 14 commits in the repo are mine."
+      },
+      "evidence": {
+        "tr": "Hikâye dosyalarında sahneler cümle kimliklerine bağlı (örneğin bir sahne “C02”de başlayıp “C04”te bitiyor). Kontak sayfalarında her karenin zamanı ve okunan kelime görünüyor. Kod MIT lisanslı; npm bağımlılığı yok.",
+        "en": "In the story files, scenes are tied to sentence IDs (one scene starts at “C02” and ends at “C04”). The contact sheets show each frame's time and spoken word. The code is MIT-licensed with no npm dependencies."
+      },
+      "now": {
+        "tr": "Çalışan bir üretim aracı. Burada 15 saniyelik sahne kesitini izleyebilir, ilk karakter kartıyla filmdeki son hâli karşılaştırabilirsin. Gerçek ElevenLabs hesabıyla ses yolu ve 1080p son işleme süresi henüz doğrulanmadı.",
+        "en": "A working production tool. Here you can watch a 15-second scene clip and compare a character card with its final look in the film. The ElevenLabs voice path with a real account and the 1080p final render time are not verified yet."
+      }
+    },
+    "devView": {
+      "title": {
+        "tr": "Filmin saati anlatıcıdır",
+        "en": "The narrator is the film's clock"
+      },
+      "steps": [
+        {
+          "tr": "Cümle → kimlik: her cümle C01, C02… olarak numaralanır; kelimeler C09.4 gibi adreslenir.",
+          "en": "Sentence → ID: every sentence is numbered C01, C02…; words are addressed like C09.4."
+        },
+        {
+          "tr": "Sahne ve olaylar saniyeye değil bu adreslere bağlanır (“an”: “C02”, “bitis”: “C04”).",
+          "en": "Scenes and events are tied to these addresses, not to seconds (“an”: “C02”, “bitis”: “C04”)."
+        },
+        {
+          "tr": "Ses değişince kelime zamanları yeniden ölçülür ve bütün film yeniden zamanlanır.",
+          "en": "When the narration changes, word times are re-measured and the whole film is re-timed."
+        },
+        {
+          "tr": "Denetleyici, sahneye girmeden iş yapmak ya da kesmeden ışınlanmak gibi hataları işlemden önce yakalar.",
+          "en": "The checker catches errors like acting before entering or teleporting without a cut — before rendering."
+        }
+      ],
+      "sample": {
+        "label": {
+          "tr": "hikayeler/soganli-top/hikaye.json (kısaltılmış)",
+          "en": "hikayeler/soganli-top/hikaye.json (shortened)"
+        },
+        "code": "\"cumleler\": [\n  { \"id\": \"C01\", \"adim\": \"kanca\",   \"metin\": \"Korsanlar topa gülle yerine soğan doldurdu.\" },\n  { \"id\": \"C02\", \"adim\": \"kurulum\", \"metin\": \"Diyelim ki cephane bitmiş, geriye bir aşçı kalmış.\" }\n],\n\"sahneler\": [\n  { \"an\": \"bas\", \"bitis\": \"C02\", \"sahne\": \"aydinlanma\", \"roller\": { \"a\": \"kahraman\" } },\n  { \"an\": \"C02\", \"bitis\": \"C04\", \"sahne\": \"ordu\", \"roller\": { \"a\": \"kahraman\", \"b\": \"uzman\" } }\n]"
+      },
+      "note": {
+        "tr": "Kaynak: belgeler/HIKAYE_SISTEMI.md. Depo 27 test olduğunu belirtiyor; bu testler bu sayfa için yeniden çalıştırılmadı.",
+        "en": "Source: belgeler/HIKAYE_SISTEMI.md. The repo states 27 tests; they were not re-run for this page."
+      },
+      "sourceHref": "https://github.com/Salihefendihsa/renk-dalgasi/blob/main/belgeler/HIKAYE_SISTEMI.md"
+    },
+    "sketch": {
+      "before": {
+        "src": "media/renk-dalgasi/eskiz-asci-kart.webp",
+        "label": {
+          "tr": "Karakter kartı",
+          "en": "Character card"
+        },
+        "alt": {
+          "tr": "Korsan temasının karakter kartından Aşçı Baharat.",
+          "en": "Aşçı Baharat from the pirate theme's character card."
+        }
+      },
+      "after": {
+        "src": "media/renk-dalgasi/eskiz-asci-film.webp",
+        "label": {
+          "tr": "Filmdeki kare (0,3 sn)",
+          "en": "Frame in the film (0.3 s)"
+        },
+        "alt": {
+          "tr": "Aynı karakter “Topun İçindeki Soğan” filminin ilk karesinde, gemi güvertesinde.",
+          "en": "The same character in the first frame of “The Onion in the Cannon”, on the ship's deck."
+        }
+      },
+      "w": 360,
+      "h": 637,
+      "caption": {
+        "tr": "Aynı karakter: tasarım kartında tek başına, filmde 3D güverte dekorunda ve ilk altyazıyla.",
+        "en": "The same character: alone on the design card, then on the 3D deck set with the first subtitle."
+      }
+    },
+    "timeline": [
+      {
+        "date": "2026-11-25",
+        "commit": "9182321",
+        "title": {
+          "tr": "İlk çalışan örnek",
+          "en": "First working version"
+        },
+        "text": {
+          "tr": "Altı insan karakterli ilk kadro; karakter, film, ses ve denetim sistemi tek commit'te.",
+          "en": "The first cast of six human characters; character, film, sound and checking in one commit."
+        },
+        "img": "media/renk-dalgasi/surum-1-kadro.webp",
+        "w": 1200,
+        "h": 676,
+        "alt": {
+          "tr": "İlk sürümün altı karakteri: Melek Nine, Rüzgâr, Defne, Kaan, Cemil Usta ve Ece.",
+          "en": "The six characters of the first version: Melek Nine, Rüzgâr, Defne, Kaan, Cemil Usta and Ece."
+        }
+      },
+      {
+        "date": "2026-11-25",
+        "commit": "ed3f1a2",
+        "title": {
+          "tr": "Önemli değişiklik: tek anlatıcı ve 3D dekor",
+          "en": "Key change: single narrator and 3D sets"
+        },
+        "text": {
+          "tr": "Filmler tek anlatıcılı hikâyeye dönüştü; olaylar kelimeye bağlandı ve 3D cami dekoru geldi.",
+          "en": "Films became single-narrator stories; events were tied to words and the 3D mosque set arrived."
+        },
+        "img": "media/renk-dalgasi/surum-2-nargile.webp",
+        "w": 1200,
+        "h": 800,
+        "alt": {
+          "tr": "Nargile hikâyesinin ilk 3D dekorlu kontak sayfası.",
+          "en": "The first 3D-set contact sheet of the hookah story."
+        }
+      },
+      {
+        "date": "2026-11-25",
+        "commit": "81e615d",
+        "title": {
+          "tr": "Bugünkü hâli",
+          "en": "Today"
+        },
+        "text": {
+          "tr": "12 tema, 12 gövde biçimi, 50 hazır sahne, 48 mekân ve yapay zekâ ajanları için başlangıç rehberi.",
+          "en": "12 themes, 12 body styles, 50 ready scenes, 48 locations and a starter guide for AI agents."
+        },
+        "img": "media/renk-dalgasi/kadro.webp",
+        "w": 1600,
+        "h": 1075,
+        "alt": {
+          "tr": "On iki tema kahramanının son kadrosu.",
+          "en": "The final cast of twelve theme heroes."
+        }
+      }
+    ],
+    "decisions": [
+      {
+        "title": {
+          "tr": "Altyazı neden kelimesi kelimesine sesle aynı anda değişiyor?",
+          "en": "Why do subtitles change exactly with the voice, word by word?"
+        },
+        "problem": {
+          "tr": "Saniyeye göre kurulan sahneler, anlatıcı sesi her değiştiğinde kayıyordu.",
+          "en": "Scenes built on seconds drifted every time the narration changed."
+        },
+        "choice": {
+          "tr": "Olay, plan, efekt ve altyazıyı saniyeye değil cümle-kelime adresine (C09.4) bağladım.",
+          "en": "Events, shots, effects and subtitles are tied to a sentence-word address (C09.4), not to seconds."
+        },
+        "effect": {
+          "tr": "Ses değişince film kendini yeniden zamanlıyor; kontak sayfasında her karenin kelimesi görülüyor.",
+          "en": "When the voice changes, the film re-times itself; the contact sheet shows each frame's word."
+        },
+        "evidence": {
+          "label": "belgeler/HIKAYE_SISTEMI.md",
+          "href": "https://github.com/Salihefendihsa/renk-dalgasi/blob/main/belgeler/HIKAYE_SISTEMI.md"
+        },
+        "img": "media/renk-dalgasi/soganli-top.webp"
+      },
+      {
+        "title": {
+          "tr": "Hikâye neden “rivayet” ya da “kurgu” olduğunu söylüyor?",
+          "en": "Why does a story say it is “legend” or “fiction”?"
+        },
+        "problem": {
+          "tr": "Tarihî görünen kısa videolar, uydurma bilgiyi gerçek gibi yayabiliyor.",
+          "en": "Short videos that look historical can spread made-up facts as truth."
+        },
+        "choice": {
+          "tr": "Her hikâyeye belgeli / rivayet / kurgu etiketi zorunlu; belgeli hikâye en az iki kaynak istiyor, kaynaklar çelişirse sayı verilmiyor.",
+          "en": "Every story must be labelled documented / legend / fiction; a documented story needs at least two sources, and no numbers are given if sources conflict."
+        },
+        "effect": {
+          "tr": "Nargile hikâyesi rivayet etiketiyle ve üç kaynakla geliyor; denetleyici etiketi olmayan hikâyeyi geçirmiyor.",
+          "en": "The hookah story ships labelled as legend with three sources; the checker rejects a story without a label."
+        },
+        "evidence": {
+          "label": "belgeler/HIKAYE_SISTEMI.md · Doğruluk",
+          "href": "https://github.com/Salihefendihsa/renk-dalgasi/blob/main/belgeler/HIKAYE_SISTEMI.md"
+        },
+        "img": "media/renk-dalgasi/nargile.webp"
+      }
+    ],
+    "related": [
+      {
+        "slug": "neon-galaksi",
+        "relation": {
+          "tr": "Aynı three.js bilgisiyle yapılmış oynanabilir bir 3D oyun",
+          "en": "A playable 3D game built with the same three.js know-how"
+        }
+      }
+    ],
+    "workshop": [
+      "kurgu",
+      "eskiz"
+    ],
+    "keywords": {
+      "tr": [
+        "video",
+        "film",
+        "animasyon",
+        "kısa video",
+        "reels",
+        "shorts",
+        "hikâye",
+        "karakter",
+        "3d",
+        "yapay zeka",
+        "otomasyon",
+        "çizim"
+      ],
+      "en": [
+        "video",
+        "film",
+        "animation",
+        "short video",
+        "reels",
+        "shorts",
+        "story",
+        "character",
+        "3d",
+        "ai",
+        "automation"
+      ]
+    }
+  },
+  {
+    "slug": "neon-galaksi",
+    "status": "published",
+    "featured": 2,
+    "category": "oyun-deney",
+    "tags": [
+      "three.js",
+      "Capacitor",
+      "PWA",
+      "Android",
+      "Oyun"
+    ],
+    "stage": "yayinda",
+    "year": 2026,
+    "repos": [
+      {
+        "name": "efendi-games",
+        "id": 1464799101
+      }
+    ],
+    "title": {
+      "tr": "Neon Galaksi 3D",
+      "en": "Neon Galaksi 3D"
+    },
+    "summary": {
+      "tr": "Telefonda ya da tarayıcıda birkaç dakikalık oyun arayan biri için, kartlarla güç toplayıp boss yendiğin ücretsiz 3D uzay savaşı.",
+      "en": "A free 3D space shooter for anyone wanting a few minutes of play on a phone or browser: collect cards, build synergies, beat bosses."
+    },
+    "stageNote": {
+      "tr": "Yayında: v0.8.1 (20 Kasım 2026). Tarayıcıda oynanıyor, Android APK indirilebiliyor. Oyunun kaynak kodu özel; herkese açık depo yalnız derlenmiş siteyi içeriyor.",
+      "en": "Released: v0.8.1 (20 November 2026). Plays in the browser; the Android APK can be downloaded. The game's source is private; the public repo holds only the built site."
+    },
+    "cover": {
+      "src": "media/neon-galaksi/kapak.webp",
+      "w": 1200,
+      "h": 630,
+      "alt": {
+        "tr": "Neon Galaksi 3D kapak görseli: neon yazı, uzay gemisi ve parlayan halkalar.",
+        "en": "Neon Galaksi 3D cover: neon title, a spaceship and glowing rings."
+      }
+    },
+    "primaryAction": {
+      "type": "play",
+      "href": "https://salihefendihsa.github.io/efendi-games/",
+      "label": {
+        "tr": "Oyunu oyna",
+        "en": "Play the game"
+      }
+    },
+    "links": [
+      {
+        "type": "download",
+        "href": "https://salihefendihsa.github.io/efendi-games/indir/",
+        "label": {
+          "tr": "Android APK sayfası",
+          "en": "Android APK page"
+        }
+      },
+      {
+        "type": "source",
+        "href": "https://github.com/Salihefendihsa/efendi-games",
+        "label": {
+          "tr": "Yayın deposu (derlenmiş site)",
+          "en": "Release repo (built site)"
+        }
+      }
+    ],
+    "embed": {
+      "src": "https://salihefendihsa.github.io/efendi-games/",
+      "title": "Neon Galaksi 3D"
+    },
+    "media": [
+      {
+        "src": "media/neon-galaksi/ekran-2.webp",
+        "w": 540,
+        "h": 960,
+        "alt": {
+          "tr": "Oyun ekranı: skor, can, kalkan ve hız çubukları, ortada parlayan gemi.",
+          "en": "Gameplay: score, health, shield and speed bars, a glowing ship in the middle."
+        },
+        "caption": {
+          "tr": "Mobilde dikey oynanış: can, kalkan ve hız altta, skor üstte.",
+          "en": "Portrait play on mobile: health, shield and speed at the bottom, score on top."
+        }
+      },
+      {
+        "src": "media/neon-galaksi/ekran-1.webp",
+        "w": 540,
+        "h": 960,
+        "alt": {
+          "tr": "Neon Galaksi oyun ekranı.",
+          "en": "Neon Galaksi gameplay screen."
+        },
+        "caption": {
+          "tr": "Oyun içinden bir ekran.",
+          "en": "An in-game screen."
+        }
+      },
+      {
+        "src": "media/neon-galaksi/ekran-3.webp",
+        "w": 540,
+        "h": 960,
+        "alt": {
+          "tr": "Neon Galaksi oyun ekranı.",
+          "en": "Neon Galaksi gameplay screen."
+        },
+        "caption": {
+          "tr": "Oyun içinden bir ekran.",
+          "en": "An in-game screen."
+        }
+      },
+      {
+        "src": "media/neon-galaksi/ekran-4.webp",
+        "w": 540,
+        "h": 960,
+        "alt": {
+          "tr": "Neon Galaksi oyun ekranı.",
+          "en": "Neon Galaksi gameplay screen."
+        },
+        "caption": {
+          "tr": "Oyun içinden bir ekran.",
+          "en": "An in-game screen."
+        }
+      }
+    ],
+    "story": {
+      "who": {
+        "tr": "Kısa bir oyun molası isteyen herkes: tarayıcıda hemen açılıyor, Android'de APK ile, iPhone'da “Ana Ekrana Ekle” ile kuruluyor.",
+        "en": "Anyone who wants a short game break: it opens in the browser, installs on Android as an APK, and on iPhone with “Add to Home Screen”."
+      },
+      "flow": {
+        "tr": "Oyuna gir, dalgalar hâlinde gelen düşmanları vur, seviye aralarında kart seçip build kur, sinerjileri aç ve ana gemiye (boss) ulaş.",
+        "en": "Start, shoot waves of enemies, pick cards between levels to build your loadout, unlock synergies and reach the mothership (boss)."
+      },
+      "contribution": {
+        "tr": "Oyunun tasarımı, geliştirilmesi ve yayını: three.js sahnesi, kart sistemi, mobil paketleme (Capacitor), indirme sayfası, gizlilik ve hesap silme sayfaları.",
+        "en": "Design, development and release of the game: the three.js scene, the card system, mobile packaging (Capacitor), the download page, privacy and account-deletion pages."
+      },
+      "evidence": {
+        "tr": "Canlı site 200 dönüyor; indirme sayfası v0.8.1, 6,3 MB, Android 7.0+ ve SHA-256 özetini gösteriyor. Yayın deposunda v0.4.0'dan v0.8.1'e beş yayın commit'i var.",
+        "en": "The live site responds with 200; the download page lists v0.8.1, 6.3 MB, Android 7.0+ and a SHA-256 checksum. The release repo has five release commits from v0.4.0 to v0.8.1."
+      },
+      "now": {
+        "tr": "Hemen oynanabilir. Reklam ve uygulama içi satın alma yok; izinler yalnız İnternet (skor tablosu / bulut kayıt) ve titreşim.",
+        "en": "Playable right now. No ads or in-app purchases; permissions are only Internet (leaderboard / cloud save) and vibration."
+      }
+    },
+    "related": [
+      {
+        "slug": "renk-dalgasi",
+        "relation": {
+          "tr": "Aynı three.js altyapısını film üretmek için kullanan sistem",
+          "en": "The system that uses the same three.js base to make films"
+        }
+      }
+    ],
+    "workshop": [
+      "monitor"
+    ],
+    "keywords": {
+      "tr": [
+        "oyun",
+        "uzay",
+        "3d",
+        "mobil",
+        "android",
+        "apk",
+        "oyna",
+        "tarayıcı oyunu"
+      ],
+      "en": [
+        "game",
+        "space",
+        "3d",
+        "mobile",
+        "android",
+        "apk",
+        "play",
+        "browser game"
+      ]
+    }
+  },
+  {
+    "slug": "yerel-belge-cikarici",
+    "status": "published",
+    "featured": 3,
+    "category": "gelistirici",
+    "tags": [
+      "C#",
+      ".NET 9",
+      "PdfPig",
+      "Tesseract",
+      "Test"
+    ],
+    "stage": "calisiyor",
+    "year": 2026,
+    "repos": [
+      {
+        "name": "navlonix-localdocuments",
+        "id": 1432941301
+      }
+    ],
+    "title": {
+      "tr": "Yerel Belge Çıkarıcı",
+      "en": "Local Document Extractor"
+    },
+    "summary": {
+      "tr": ".NET uygulaması geliştiren biri için, PDF ve görsellerden metni dışarı göndermeden, sınırlı ve açık sonuçlu biçimde çıkaran kütüphane.",
+      "en": "A library for .NET developers that extracts text from PDFs and images locally, within hard limits and with explicit outcomes."
+    },
+    "stageNote": {
+      "tr": "Çalışıyor: Windows derlemesi ve 13 otomatik test geçti, CI yeşil. Gerçek Tesseract çalıştırması ve Linux henüz doğrulanmadı; NuGet'te yayımlanmadı.",
+      "en": "Working: the Windows build and 13 automated tests pass, CI is green. Real Tesseract runs and Linux are not verified yet; not published to NuGet."
+    },
+    "cover": {
+      "src": "media/belge/kapak.svg",
+      "w": 1200,
+      "h": 675,
+      "alt": {
+        "tr": "Belgenin sınır kontrollerinden geçip ayrı bir çalışan süreçte okunduğunu ve açık bir durumla döndüğünü gösteren şema.",
+        "en": "Diagram: a document passes limit checks, is read in a separate worker process and returns an explicit status."
+      }
+    },
+    "primaryAction": {
+      "type": "demo",
+      "href": "deney-masasi/#belge",
+      "label": {
+        "tr": "Örnek dosyalarla dene",
+        "en": "Try with sample files"
+      }
+    },
+    "links": [
+      {
+        "type": "source",
+        "href": "https://github.com/Salihefendihsa/navlonix-localdocuments",
+        "label": {
+          "tr": "Kaynak kod",
+          "en": "Source code"
+        }
+      }
+    ],
+    "sample": {
+      "title": {
+        "tr": "Doğrulanmış çıktı",
+        "en": "Verified output"
+      },
+      "command": "dotnet test tests/Navlonix.LocalDocuments.Tests/Navlonix.LocalDocuments.Tests.csproj",
+      "output": "RealWorker_ExtractsTextFromSyntheticPdf          → Extracted, 1 sayfa, pdf-text-layer\nRealWorker_RejectsCorruptPdfWithoutLeakingParserErrors → Corrupt, metin yok\nRealWorker_BlankPdfDoesNotInventText              → NoTextLayer, metin yok\nMissingImageRecognizer_DoesNotPretendToReadText   → OcrUnavailable\nRealWorker_TimeoutReturnsSlotAndTracksCleanup     → TimedOut, artık süreç: 0",
+      "note": {
+        "tr": "Test adları ve beklenen durumlar tests/…/ExtractionTests.cs dosyasından; VALIDATION.md 13/13 geçtiğini kaydediyor.",
+        "en": "Test names and expected statuses are from tests/…/ExtractionTests.cs; VALIDATION.md records 13/13 passing."
+      }
+    },
+    "story": {
+      "who": {
+        "tr": "Kullanıcının yüklediği belgeden metin okuması gereken ama belgeyi bir buluta göndermek istemeyen .NET geliştiricisi. Bir lojistik uygulamasında belge kontrolü için yazılan koddan ayrıldı.",
+        "en": "A .NET developer who must read text from uploaded documents without sending them to a cloud service. It was extracted from document-checking code in a logistics app."
+      },
+      "flow": {
+        "tr": "Uygulama dosya baytlarını verir; kütüphane boyut ve türü kontrol eder, PDF'i ayrı bir çalışan süreçte okur, görseli (bağlıysa) yerel OCR ile tanır ve her durumda istisna yerine açık bir durum döndürür.",
+        "en": "The app passes file bytes; the library checks size and type, reads PDFs in a separate worker process, recognises images with local OCR if available, and always returns an explicit status instead of throwing."
+      },
+      "contribution": {
+        "tr": "Kütüphane, çalışan süreç, kapasite yuvası ve testler. Depo, kodun özel bir üründen MIT lisansıyla ayrıldığını PROVENANCE.md'de belirtiyor.",
+        "en": "The library, the worker process, the capacity slot and the tests. The repo notes in PROVENANCE.md that the code was extracted under MIT from a private product."
+      },
+      "evidence": {
+        "tr": "12 durumlu TextExtractionStatus listesi, test dosyasındaki 13 test ve 25 Ekim 2026 tarihli başarılı CI çalıştırması.",
+        "en": "The 12-value TextExtractionStatus enum, the 13 tests in the test file and a successful CI run on 25 October 2026."
+      },
+      "now": {
+        "tr": "Deney masasında örnek dosyaların hangi duruma düştüğünü sınırları değiştirerek görebilirsin. Bu tarayıcı eşlemesidir; gerçek okuma .NET'te çalışır.",
+        "en": "On the experiment desk you can see which status sample files get while changing the limits. That is a browser mapping; real reading runs in .NET."
+      }
+    },
+    "devView": {
+      "title": {
+        "tr": "Kapasite, süreç gerçekten bitince geri verilir",
+        "en": "Capacity is returned only when the process has really exited"
+      },
+      "steps": [
+        {
+          "tr": "Boyut sınırı çalışan süreç başlamadan uygulanır (TooLarge).",
+          "en": "The byte limit is applied before any worker starts (TooLarge)."
+        },
+        {
+          "tr": "Eşzamanlı sınır doluysa süreç hiç başlatılmaz, Busy döner.",
+          "en": "If the concurrency limit is full, no process starts and Busy is returned."
+        },
+        {
+          "tr": "Süre aşılırsa TimedOut döner; yuva, sürecin çıkışı görülene kadar tutulur.",
+          "en": "On timeout, TimedOut is returned; the slot is held until the process exit is observed."
+        },
+        {
+          "tr": "Hata iletileri belge içeriği taşıyabileceği için loglanmaz; yalnız durum döner.",
+          "en": "Error messages may contain document text, so they are not logged; only the status is returned."
+        }
+      ],
+      "note": {
+        "tr": "Süreç ayrımı bir işletim sistemi kum havuzu değildir; depo bunu açıkça yazıyor.",
+        "en": "Process separation is not an OS sandbox; the repo says so explicitly."
+      },
+      "sourceHref": "https://github.com/Salihefendihsa/navlonix-localdocuments/blob/main/src/Navlonix.LocalDocuments/DocumentTextExtraction.cs"
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Taranmış PDF neden “okunamadı” değil de “NoTextLayer” diyor?",
+          "en": "Why does a scanned PDF say “NoTextLayer” instead of “failed”?"
+        },
+        "problem": {
+          "tr": "Metin katmanı olmayan bir PDF'te boş metin dönmek, belgenin boş olduğu ya da okunduğu izlenimini veriyordu.",
+          "en": "Returning empty text for a PDF without a text layer suggested the document was empty or had been read."
+        },
+        "choice": {
+          "tr": "Hiçbir durum “belge doğrulandı” anlamına gelmiyor; okunamayan belge reddedilmiyor, manuel incelemeye düşüyor. OCR yoksa OcrUnavailable dönüyor, OCR varmış gibi davranılmıyor.",
+          "en": "No status means “document verified”; an unreadable document is not rejected but sent to manual review. Without OCR it returns OcrUnavailable and never pretends to read."
+        },
+        "effect": {
+          "tr": "Çağıran uygulama boş PDF, taranmış PDF ve OCR eksikliğini ayrı ayrı ele alabiliyor; testler bunu kilitliyor.",
+          "en": "The calling app can handle blank PDFs, scanned PDFs and missing OCR separately; tests lock this in."
+        },
+        "evidence": {
+          "label": "ExtractionTests.cs · BlankPdfDoesNotInventText",
+          "href": "https://github.com/Salihefendihsa/navlonix-localdocuments/blob/main/tests/Navlonix.LocalDocuments.Tests/ExtractionTests.cs"
+        },
+        "img": "media/belge/kapak.svg"
+      }
+    ],
+    "related": [
+      {
+        "slug": "profil-uretici",
+        "relation": {
+          "tr": "Aynı “kanıt olmadan iddia yok” yaklaşımıyla yazılmış diğer araç",
+          "en": "Another tool written with the same “no claim without evidence” approach"
+        }
+      }
+    ],
+    "workshop": [
+      "tepsi"
+    ],
+    "experiment": "belge",
+    "keywords": {
+      "tr": [
+        "pdf",
+        "ocr",
+        "belge",
+        "metin çıkarma",
+        "kütüphane",
+        "dotnet",
+        "c#",
+        "test",
+        "araç",
+        "otomasyon"
+      ],
+      "en": [
+        "pdf",
+        "ocr",
+        "document",
+        "text extraction",
+        "library",
+        "dotnet",
+        "c#",
+        "test",
+        "tool"
+      ]
+    }
+  },
+  {
+    "slug": "jpeg-nicemleme",
+    "status": "published",
+    "featured": 4,
+    "category": "egitim",
+    "tags": [
+      "Python",
+      "NumPy",
+      "DCT",
+      "Görüntü sıkıştırma"
+    ],
+    "stage": "ders",
+    "year": 2026,
+    "repos": [
+      {
+        "name": "rsu-jpeg-compression",
+        "id": 1126899350
+      }
+    ],
+    "title": {
+      "tr": "Rastgele Tablo ile JPEG Deneyi",
+      "en": "JPEG Experiment with a Random Table"
+    },
+    "summary": {
+      "tr": "JPEG'in nasıl veri attığını merak eden öğrenci için: kendi rastgele sayı üretecimle yaptığım nicemleme tablosunu standart tabloyla karşılaştıran deney.",
+      "en": "For a student curious how JPEG throws data away: an experiment comparing a quantisation table made by my own random generator with the standard one."
+    },
+    "stageNote": {
+      "tr": "Bitmiş ders projesi (Bilgi Sistemleri Güvenliği). Sonuç olumsuz: standart tablo her test görüntüsünde daha iyi.",
+      "en": "A finished course project (information security). The result is negative: the standard table wins on every test image."
+    },
+    "cover": {
+      "src": "media/jpeg-nicemleme/karsilastirma.webp",
+      "w": 1400,
+      "h": 467,
+      "alt": {
+        "tr": "Üç test görüntüsünde PSNR, SSIM ve seyreklik karşılaştırma grafiği: standart tablo PSNR'de her görüntüde önde.",
+        "en": "Chart comparing PSNR, SSIM and sparsity on three test images: the standard table leads PSNR on every image."
+      }
+    },
+    "primaryAction": {
+      "type": "demo",
+      "href": "deney-masasi/#jpeg",
+      "label": {
+        "tr": "Deneyi kendin çalıştır",
+        "en": "Run the experiment"
+      }
+    },
+    "links": [
+      {
+        "type": "source",
+        "href": "https://github.com/Salihefendihsa/rsu-jpeg-compression",
+        "label": {
+          "tr": "Kaynak kod ve rapor",
+          "en": "Source and report"
+        }
+      }
+    ],
+    "media": [
+      {
+        "src": "media/jpeg-nicemleme/rsu-tablo.webp",
+        "w": 1000,
+        "h": 800,
+        "alt": {
+          "tr": "Rastgele üreteçle oluşturulmuş 8×8 nicemleme tablosunun ısı haritası.",
+          "en": "Heat map of the 8×8 quantisation table made by the random generator."
+        },
+        "caption": {
+          "tr": "Tohum 42 ile üretilen tablo: değerler 1 ile 224 arasında dağınık.",
+          "en": "The table from seed 42: values scattered between 1 and 224."
+        }
+      }
+    ],
+    "story": {
+      "who": {
+        "tr": "Görüntü sıkıştırmayı ve rastgelelik testlerini öğrenen öğrenci ya da meraklı biri.",
+        "en": "A student or curious reader learning image compression and randomness tests."
+      },
+      "flow": {
+        "tr": "Kendi üretecim (XOR, döndürme, modüler aritmetik) dört rastgelelik testinden geçirilir, 8×8 tablo üretir; aynı DCT hattında standart tabloyla üç görüntü sıkıştırılır ve PSNR, SSIM, seyreklik ölçülür.",
+        "en": "My generator (XOR, rotation, modular arithmetic) passes four randomness tests and makes an 8×8 table; three images are compressed with it and the standard table in the same DCT pipeline, measuring PSNR, SSIM and sparsity."
+      },
+      "contribution": {
+        "tr": "Üreteç, testler, sıkıştırma hattı, ölçümler ve rapor.",
+        "en": "The generator, the tests, the compression pipeline, the measurements and the report."
+      },
+      "evidence": {
+        "tr": "outputs/jpeg_results/comparison_results.json: gradyanda 41,90 dB'e karşı 45,41 dB, damada 40,00'a karşı 51,14, gürültüde 18,97'ye karşı 22,37. Bu sitedeki tarayıcı sürümü gradyan ve dama için aynı sayıları yeniden üretiyor.",
+        "en": "outputs/jpeg_results/comparison_results.json: 41.90 vs 45.41 dB on the gradient, 40.00 vs 51.14 on the checkerboard, 18.97 vs 22.37 on noise. This site's browser version reproduces the same numbers for the gradient and checkerboard."
+      },
+      "now": {
+        "tr": "Deney masasında görüntüyü ve tablonun sertliğini değiştirip farkı kendi gözünle ve PSNR ile görebilirsin.",
+        "en": "On the experiment desk you can change the image and the table strength and see the difference by eye and in PSNR."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Deney başarısız çıktı; neden yine de yayında?",
+          "en": "The experiment failed; why is it still published?"
+        },
+        "problem": {
+          "tr": "Rastgele testlerden geçen bir üreteç, iyi bir nicemleme tablosu verir mi?",
+          "en": "Does a generator that passes randomness tests give a good quantisation table?"
+        },
+        "choice": {
+          "tr": "Sonucu saklamak yerine aynı hatta standart tabloyla yan yana ölçtüm ve olumsuz sonucu raporladım.",
+          "en": "Instead of hiding the result, I measured it side by side with the standard table in the same pipeline and reported the negative result."
+        },
+        "effect": {
+          "tr": "Rastgelelik kalite getirmiyor: standart tablo insan gözünün hassasiyetine göre düşük frekansları korurken rastgele tablo korumuyor. Bu sitedeki demo farkı görünür kılıyor.",
+          "en": "Randomness does not bring quality: the standard table protects low frequencies that the eye is sensitive to, the random table does not. The demo here makes this visible."
+        },
+        "evidence": {
+          "label": "comparison_results.json",
+          "href": "https://github.com/Salihefendihsa/rsu-jpeg-compression/blob/main/outputs/jpeg_results/comparison_results.json"
+        },
+        "img": "media/jpeg-nicemleme/karsilastirma.webp"
+      }
+    ],
+    "related": [],
+    "workshop": [
+      "cihaz"
+    ],
+    "experiment": "jpeg",
+    "keywords": {
+      "tr": [
+        "jpeg",
+        "sıkıştırma",
+        "görüntü",
+        "öğrenme",
+        "eğitim",
+        "rastgele sayı",
+        "dct",
+        "psnr",
+        "ders",
+        "deney"
+      ],
+      "en": [
+        "jpeg",
+        "compression",
+        "image",
+        "learning",
+        "education",
+        "random number",
+        "dct",
+        "psnr",
+        "course",
+        "experiment"
+      ]
+    }
+  },
+  {
+    "slug": "profil-uretici",
+    "status": "published",
+    "featured": null,
+    "category": "gelistirici",
+    "tags": [
+      "Python",
+      "GitHub Actions",
+      "GraphQL",
+      "SVG",
+      "Otomasyon"
+    ],
+    "stage": "calisiyor",
+    "year": 2026,
+    "repos": [
+      {
+        "name": "Salihefendihsa",
+        "id": 719064618
+      }
+    ],
+    "title": {
+      "tr": "Kendini Güncelleyen GitHub Profili",
+      "en": "Self-Updating GitHub Profile"
+    },
+    "summary": {
+      "tr": "Ziyaretçisine güncel ve doğrulanabilir bir tablo göstermek isteyen geliştirici için, profil sayfasını saatlik olarak veriden yeniden üreten otomasyon.",
+      "en": "Automation that rebuilds a developer's profile page from data every hour, so visitors see a current, verifiable picture."
+    },
+    "stageNote": {
+      "tr": "Çalışıyor: saatlik GitHub Actions görevi profil README'sini ve SVG panolarını güncelliyor.",
+      "en": "Working: an hourly GitHub Actions job updates the profile README and SVG boards."
+    },
+    "cover": {
+      "src": "media/profil-uretici/yontem.svg",
+      "w": 1200,
+      "h": 304,
+      "alt": {
+        "tr": "Profil sayfasında otomatik üretilen panolardan biri: mimari, tipli sınırlar, test edilebilir akışlar, insan onayı, gözlem ve iyileştirme adımları.",
+        "en": "One of the boards generated for the profile page: architecture, typed boundaries, testable workflows, human approval, observe and improve."
+      }
+    },
+    "primaryAction": {
+      "type": "live",
+      "href": "https://github.com/Salihefendihsa",
+      "label": {
+        "tr": "Canlı profili aç",
+        "en": "Open the live profile"
+      }
+    },
+    "links": [
+      {
+        "type": "source",
+        "href": "https://github.com/Salihefendihsa/Salihefendihsa",
+        "label": {
+          "tr": "Kaynak kod",
+          "en": "Source code"
+        }
+      }
+    ],
+    "story": {
+      "who": {
+        "tr": "Projelerinin çoğu özel olan ve bunu sayılarla ama gizliliği bozmadan göstermek isteyen geliştirici.",
+        "en": "A developer whose projects are mostly private and who wants to show that with numbers, without breaking privacy."
+      },
+      "flow": {
+        "tr": "data/portfolio.json ve GitHub API okunur; Python betikleri açık/koyu ve masaüstü/mobil SVG panoları çizer, README'nin işaretli bölümlerini yeniden yazar; değişiklik yoksa commit atılmaz.",
+        "en": "data/portfolio.json and the GitHub API are read; Python scripts draw light/dark and desktop/mobile SVG boards and rewrite the marked README sections; nothing is committed if nothing changed."
+      },
+      "contribution": {
+        "tr": "Üretici betikler, SVG çizici, istatistik hesaplayıcı, 4 test dosyası ve iş akışı.",
+        "en": "The generator scripts, the SVG renderer, the statistics script, 4 test files and the workflow."
+      },
+      "evidence": {
+        "tr": "README'de her sayının nasıl ölçüldüğü yazıyor; profil deposu kendi bot commit'leri sayıları şişirmesin diye ölçümden hariç tutuluyor.",
+        "en": "The README explains how each number is measured; the profile repo is excluded so its own bot commits cannot inflate the numbers."
+      },
+      "now": {
+        "tr": "Canlı profil sayfasında çıktıyı görebilirsin.",
+        "en": "You can see the output on the live profile page."
+      }
+    },
+    "related": [
+      {
+        "slug": "yerel-belge-cikarici",
+        "relation": {
+          "tr": "Aynı açık-sınır yaklaşımıyla yazılmış kütüphane",
+          "en": "A library written with the same explicit-limits approach"
+        }
+      }
+    ],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "github",
+        "profil",
+        "readme",
+        "otomasyon",
+        "actions",
+        "svg",
+        "python"
+      ],
+      "en": [
+        "github",
+        "profile",
+        "readme",
+        "automation",
+        "actions",
+        "svg",
+        "python"
+      ]
+    }
+  },
+  {
+    "slug": "navlonix",
+    "status": "published",
+    "featured": null,
+    "category": "urunler",
+    "tags": [
+      ".NET 9",
+      "React",
+      "Expo",
+      "PostgreSQL",
+      "Yapay zekâ"
+    ],
+    "stage": "gelistiriliyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Navlonix",
+      "en": "Navlonix"
+    },
+    "summary": {
+      "tr": "Yük sahibi işletmelerle doğrulanmış sürücüleri buluşturan, işi teklif, emanet ödeme ve teslimata kadar takip eden B2B lojistik pazaryeri.",
+      "en": "A B2B logistics marketplace that matches businesses with verified drivers and follows the job through offers, escrow and delivery."
+    },
+    "stageNote": {
+      "tr": "Geliştiriliyor; kaynak kodu özel. Ödeme sağlayıcı ve mevzuat entegrasyonları yol haritasında.",
+      "en": "In development; source is private. Payment-provider and regulatory integrations are on the roadmap."
+    },
+    "cover": {
+      "src": "media/ozel/navlonix.svg",
+      "w": 1200,
+      "h": 600,
+      "alt": {
+        "tr": "Navlonix sistem şeması: .NET 9 API, web uygulaması, mobil uygulama ve tanıtım sitesi.",
+        "en": "Navlonix system diagram: .NET 9 API, web app, mobile app and marketing site."
+      }
+    },
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/navlonix/",
+      "label": {
+        "tr": "Projeyi incele",
+        "en": "Read about it"
+      }
+    },
+    "links": [],
+    "story": {
+      "who": {
+        "tr": "Ağır yükünü hâlâ telefonla, pazarlıkla ve nakit riskiyle taşıtan işletmeler ve yük arayan doğrulanmış sürücüler.",
+        "en": "Businesses that still arrange freight by phone, haggling and cash risk, and verified drivers looking for loads."
+      },
+      "flow": {
+        "tr": "İşletme yük ilanı verir, sürücüler yapay zekânın hesapladığı adil taban fiyat üzerinden teklif verir, platform işi emanet ödeme, takip ve QR'lı teslim onayıyla sonuna kadar götürür.",
+        "en": "A business posts a load, drivers bid on an AI-computed fair base price, and the platform carries the job through escrow, tracking and QR delivery confirmation."
+      },
+      "contribution": {
+        "tr": "Kurucu ve baş geliştirici.",
+        "en": "Founder and lead engineer."
+      },
+      "evidence": {
+        "tr": "Bu tanıtım, herkese açık GitHub profilimde yayımladığım metne dayanıyor. Ürünün belge okuma parçası açık kaynak olarak ayrıldı: Yerel Belge Çıkarıcı.",
+        "en": "This description is based on the text published on my public GitHub profile. The product's document-reading part was released as open source: Local Document Extractor."
+      },
+      "now": {
+        "tr": "Herkese açık demo bu sitede yok. Açık kaynak parçasını deneyebilirsin.",
+        "en": "There is no public demo on this site. You can try its open-source part."
+      }
+    },
+    "related": [
+      {
+        "slug": "yerel-belge-cikarici",
+        "relation": {
+          "tr": "Bu üründen ayrılan açık kaynak belge okuma kütüphanesi",
+          "en": "The open-source document-reading library extracted from this product"
+        }
+      }
+    ],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "lojistik",
+        "yük",
+        "nakliye",
+        "pazaryeri",
+        "sürücü",
+        "teklif",
+        "ürün",
+        "işletme"
+      ],
+      "en": [
+        "logistics",
+        "freight",
+        "marketplace",
+        "driver",
+        "offer",
+        "product",
+        "business"
+      ]
+    }
+  },
+  {
+    "slug": "onayli-ajan-sistemi",
+    "status": "published",
+    "featured": null,
+    "category": "yapay-zeka",
+    "tags": [
+      "Python",
+      "SQLite",
+      "Yapay zekâ ajanları"
+    ],
+    "stage": "gelistiriliyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Onaylı Çok Ajanlı Çalışma Sistemi",
+      "en": "Approval-First Multi-Agent System"
+    },
+    "summary": {
+      "tr": "Yapay zekâ ajanlarına sınırlı işler yaptıran, dış dünyaya dokunan her adımı insan onayına bekleten çalışma sistemi.",
+      "en": "An operating system that gives AI agents bounded work and makes every step that touches the outside world wait for human approval."
+    },
+    "stageNote": {
+      "tr": "Geliştiriliyor; kaynak kodu özel. Zamanlayıcı ve canlı ağ erişimi hazırlık kapıları geçilene kadar kapalı.",
+      "en": "In development; source is private. The scheduler and live network access stay off until readiness gates pass."
+    },
+    "cover": {
+      "src": "media/ozel/ajan-sistemi.svg",
+      "w": 1200,
+      "h": 600,
+      "alt": {
+        "tr": "Sistem şeması: orkestratör, departman ajanları, operasyon kontrol katmanı ve güvenilirlik laboratuvarı.",
+        "en": "System diagram: orchestrator, department agents, operations control plane and reliability lab."
+      }
+    },
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/onayli-ajan-sistemi/",
+      "label": {
+        "tr": "Projeyi incele",
+        "en": "Read about it"
+      }
+    },
+    "links": [],
+    "story": {
+      "who": {
+        "tr": "Birden çok yazılım projesini yapay zekâ ajanlarıyla yürütmek isteyen ama ajanların sessizce önemli bir iş yapmasını istemeyen ekip sahibi.",
+        "en": "Someone running several software projects with AI agents who does not want agents to quietly take consequential actions."
+      },
+      "flow": {
+        "tr": "Planlayıcı işi böler; mühendislik, araştırma, finans, kalite ve güvenlik ajanları en az yetkiyle çalışır; L0–L5 eylem seviyelerinde dış ya da geri alınamaz adımlar onay bekler.",
+        "en": "A planner splits the work; engineering, research, finance, quality and security agents run with least privilege; at action levels L0–L5, external or irreversible steps wait for approval."
+      },
+      "contribution": {
+        "tr": "Tek geliştirici.",
+        "en": "Solo engineer."
+      },
+      "evidence": {
+        "tr": "Bu tanıtım, herkese açık GitHub profilimde yayımladığım metne dayanıyor (hash zincirli denetim kaydı, kira süreli iş kuyruğu, 500'den fazla test).",
+        "en": "This description is based on the text published on my public GitHub profile (hash-chained audit trail, leased job queue, 500+ tests)."
+      },
+      "now": {
+        "tr": "Herkese açık demo yok.",
+        "en": "No public demo."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "yapay zeka",
+        "ajan",
+        "otomasyon",
+        "onay",
+        "güvenlik",
+        "karar destek"
+      ],
+      "en": [
+        "ai",
+        "agent",
+        "automation",
+        "approval",
+        "safety",
+        "decision support"
+      ]
+    }
+  },
+  {
+    "slug": "web-tasarim-laboratuvari",
+    "status": "published",
+    "featured": null,
+    "category": "tasarim-video",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind",
+      "CSS"
+    ],
+    "stage": "ders",
+    "year": 2026,
+    "repos": [
+      {
+        "name": "web-tasarimi-odevler",
+        "id": 1165932947
+      }
+    ],
+    "title": {
+      "tr": "Web Tasarımı Laboratuvarı",
+      "en": "Web Design Lab"
+    },
+    "summary": {
+      "tr": "Web tasarımı dersinde tasarım belirteçleri, akışkan yazı boyutu, üç kırılım noktası ve tema geçişiyle kurduğum kişisel sayfa ve arayüz kiti.",
+      "en": "A personal page and UI kit from a web design course, with design tokens, fluid type, three breakpoints and a theme toggle."
+    },
+    "stageNote": {
+      "tr": "Ders projesi; CSS kararları ayrı bir belgede yazılı.",
+      "en": "Course project; CSS decisions are written in a separate document."
+    },
+    "cover": {
+      "src": "media/web-tasarim/masaustu.webp",
+      "w": 1400,
+      "h": 875,
+      "alt": {
+        "tr": "Web laboratuvarı kişisel sayfasının masaüstü ekran görüntüsü.",
+        "en": "Desktop screenshot of the web lab personal page."
+      }
+    },
+    "primaryAction": {
+      "type": "code",
+      "href": "https://github.com/Salihefendihsa/web-tasarimi-odevler",
+      "label": {
+        "tr": "Kodu ve CSS kararlarını incele",
+        "en": "See the code and CSS decisions"
+      }
+    },
+    "links": [],
+    "media": [
+      {
+        "src": "media/web-tasarim/mobil.webp",
+        "w": 600,
+        "h": 1300,
+        "alt": {
+          "tr": "Aynı sayfanın mobil görünümü.",
+          "en": "The same page on mobile."
+        },
+        "caption": {
+          "tr": "Mobil kırılım noktasında aynı sayfa.",
+          "en": "The same page at the mobile breakpoint."
+        }
+      }
+    ],
+    "story": {
+      "who": {
+        "tr": "Ders kapsamında; tasarım belirteçlerini ve duyarlı düzeni öğrenmek için.",
+        "en": "For a course; to learn design tokens and responsive layout."
+      },
+      "flow": {
+        "tr": "Sayfa tema değiştirir, üç kırılım noktasında yeniden düzenlenir ve proje pencereleri açar.",
+        "en": "The page switches theme, reflows at three breakpoints and opens project modals."
+      },
+      "contribution": {
+        "tr": "Tasarım ve kodun tamamı.",
+        "en": "All design and code."
+      },
+      "evidence": {
+        "tr": "web-lab-hello/CSS-KARARLARI.md ve depodaki masaüstü, tablet, mobil ekran görüntüleri.",
+        "en": "web-lab-hello/CSS-KARARLARI.md and the desktop, tablet and mobile screenshots in the repo."
+      },
+      "now": {
+        "tr": "Ekran görüntüleri ve kod incelenebilir.",
+        "en": "Screenshots and code can be reviewed."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "web",
+        "tasarım",
+        "css",
+        "arayüz",
+        "react",
+        "ders"
+      ],
+      "en": [
+        "web",
+        "design",
+        "css",
+        "interface",
+        "react",
+        "course"
+      ]
+    }
+  },
+  {
+    "slug": "ortak-cuzdan",
+    "status": "published",
+    "featured": null,
+    "category": "urunler",
+    "tags": [
+      "JavaScript",
+      "localStorage",
+      "Mobil web"
+    ],
+    "stage": "ders",
+    "year": 2026,
+    "repos": [
+      {
+        "name": "Fonksiyonel-Programlama-LAB2",
+        "id": 1172876525
+      }
+    ],
+    "title": {
+      "tr": "OrtakCüzdan",
+      "en": "OrtakCüzdan"
+    },
+    "summary": {
+      "tr": "Ev arkadaşlarının ortak harcamalarını kaydedip kimin kime ne kadar borçlu olduğunu otomatik hesaplayan mobil web uygulaması.",
+      "en": "A mobile web app where flatmates log shared expenses and see who owes whom, calculated automatically."
+    },
+    "stageNote": {
+      "tr": "Ders projesi (Fonksiyonel Programlama); tarayıcıda yerel veriyle çalışıyor.",
+      "en": "Course project (functional programming); runs in the browser with local data."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "code",
+      "href": "https://github.com/Salihefendihsa/Fonksiyonel-Programlama-LAB2",
+      "label": {
+        "tr": "Kodu incele",
+        "en": "See the code"
+      }
+    },
+    "links": [],
+    "story": {
+      "who": {
+        "tr": "Kirayı, faturayı ve market alışverişini paylaşan ev arkadaşları.",
+        "en": "Flatmates sharing rent, bills and groceries."
+      },
+      "flow": {
+        "tr": "Grup kurulur, altı kategoriden harcama girilir, uygulama hesaplaşmayı ve aylık özeti çıkarır, veri JSON olarak dışa aktarılır.",
+        "en": "Create a group, add expenses in six categories, get the settlement and monthly summary, export data as JSON."
+      },
+      "contribution": {
+        "tr": "Problem tanımı, gereksinim analizi ve uygulama.",
+        "en": "Problem definition, requirements analysis and the app."
+      },
+      "evidence": {
+        "tr": "Depodaki problem tanımı belgesi ve uygulama kodu.",
+        "en": "The problem-definition document and app code in the repo."
+      },
+      "now": {
+        "tr": "Kod incelenebilir; canlı demo yayımlanmadı.",
+        "en": "The code can be reviewed; no live demo is published."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "harcama",
+        "borç",
+        "ev arkadaşı",
+        "bütçe",
+        "para",
+        "ders"
+      ],
+      "en": [
+        "expense",
+        "debt",
+        "flatmates",
+        "budget",
+        "money",
+        "course"
+      ]
+    }
+  },
+  {
+    "slug": "llm-sohbet",
+    "status": "published",
+    "featured": null,
+    "category": "yapay-zeka",
+    "tags": [
+      "C#",
+      ".NET 8",
+      "LLM",
+      "SSE",
+      "Test"
+    ],
+    "stage": "ders",
+    "year": 2026,
+    "repos": [
+      {
+        "name": "LLMChatbot",
+        "id": 1127904071
+      }
+    ],
+    "title": {
+      "tr": "Akışlı LLM Sohbet Sunucusu",
+      "en": "Streaming LLM Chat Server"
+    },
+    "summary": {
+      "tr": "OpenAI uyumlu herhangi bir modelle çok turlu, akışlı sohbet sunan; araç çağırma ve istem enjeksiyonu korumasıyla .NET arka ucu.",
+      "en": "A .NET backend for multi-turn streaming chat with any OpenAI-compatible model, with tool calling and prompt-injection guarding."
+    },
+    "stageNote": {
+      "tr": "Ders projesi; depodaki test çıktısı 42/42 geçti diyor.",
+      "en": "Course project; the committed test output says 42/42 passed."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "code",
+      "href": "https://github.com/Salihefendihsa/LLMChatbot",
+      "label": {
+        "tr": "Kodu incele",
+        "en": "See the code"
+      }
+    },
+    "links": [],
+    "story": {
+      "who": {
+        "tr": "Kendi sohbet arka ucunu kurmak isteyen geliştirici.",
+        "en": "A developer who wants their own chat backend."
+      },
+      "flow": {
+        "tr": "İstemci mesaj gönderir, sunucu yanıtı SSE ile parça parça akıtır, geçmişi bellekte ya da SQLite'ta tutar, gerektiğinde araç çağırır.",
+        "en": "The client sends a message, the server streams the reply over SSE, keeps history in memory or SQLite and calls tools when needed."
+      },
+      "contribution": {
+        "tr": "Katmanlı mimari, istemci ve testler.",
+        "en": "Layered architecture, client and tests."
+      },
+      "evidence": {
+        "tr": "test_results_final.txt: 42 başarılı, 0 başarısız.",
+        "en": "test_results_final.txt: 42 passed, 0 failed."
+      },
+      "now": {
+        "tr": "Kod incelenebilir.",
+        "en": "The code can be reviewed."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "yapay zeka",
+        "sohbet",
+        "chatbot",
+        "llm",
+        "dotnet",
+        "ders"
+      ],
+      "en": [
+        "ai",
+        "chat",
+        "chatbot",
+        "llm",
+        "dotnet",
+        "course"
+      ]
+    }
+  },
+  {
+    "slug": "sekil-siniflandirici",
+    "status": "published",
+    "featured": null,
+    "category": "yapay-zeka",
+    "tags": [
+      "C#",
+      "ML.NET",
+      "OpenCvSharp"
+    ],
+    "stage": "ders",
+    "year": 2026,
+    "repos": [
+      {
+        "name": "ShapeClassifier",
+        "id": 1127901370
+      }
+    ],
+    "title": {
+      "tr": "Geometrik Şekil Sınıflandırıcı",
+      "en": "Geometric Shape Classifier"
+    },
+    "summary": {
+      "tr": "Daire, üçgen ve kareyi görüntü işleme özellikleri ve ML.NET ile ayırt eden sınıflandırıcı.",
+      "en": "A classifier that tells circles, triangles and squares apart using image-processing features and ML.NET."
+    },
+    "stageNote": {
+      "tr": "Ders projesi; README 18 görüntülük testte %94 doğruluk bildiriyor.",
+      "en": "Course project; the README reports 94% accuracy on an 18-image test split."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "code",
+      "href": "https://github.com/Salihefendihsa/ShapeClassifier",
+      "label": {
+        "tr": "Kodu incele",
+        "en": "See the code"
+      }
+    },
+    "links": [],
+    "story": {
+      "who": {
+        "tr": "Klasik görüntü işleme ile makine öğrenmesini birleştirmeyi öğrenen öğrenci.",
+        "en": "A student learning to combine classic image processing with machine learning."
+      },
+      "flow": {
+        "tr": "Sentetik veri üretilir, OpenCvSharp ile ön işlenir, alan, çevre ve Hu momentleri çıkarılır, ML.NET modeli eğitilir.",
+        "en": "Synthetic data is generated, preprocessed with OpenCvSharp, area, perimeter and Hu moments are extracted, and an ML.NET model is trained."
+      },
+      "contribution": {
+        "tr": "Uygulamanın tamamı.",
+        "en": "The whole app."
+      },
+      "evidence": {
+        "tr": "README'deki örnek çıktı (MicroAccuracy 0,9444).",
+        "en": "Sample output in the README (MicroAccuracy 0.9444)."
+      },
+      "now": {
+        "tr": "Kod incelenebilir.",
+        "en": "The code can be reviewed."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "yapay zeka",
+        "makine öğrenmesi",
+        "görüntü",
+        "sınıflandırma",
+        "ders"
+      ],
+      "en": [
+        "ai",
+        "machine learning",
+        "image",
+        "classification",
+        "course"
+      ]
+    }
+  },
+  {
+    "slug": "coklu-cevirmen",
+    "status": "published",
+    "featured": null,
+    "category": "oyun-deney",
+    "tags": [
+      "C#",
+      "WPF",
+      "MVVM",
+      "Test"
+    ],
+    "stage": "ders",
+    "year": 2026,
+    "repos": [
+      {
+        "name": "MultiLangTranslator",
+        "id": 1127897904
+      }
+    ],
+    "title": {
+      "tr": "Paralel Çok Dilli Çevirmen",
+      "en": "Parallel Multi-Language Translator"
+    },
+    "summary": {
+      "tr": "Bir metni sekiz dile aynı anda çeviren, önbellek ve geçmiş tutan WPF masaüstü uygulaması.",
+      "en": "A WPF desktop app that translates text into eight languages at once, with caching and history."
+    },
+    "stageNote": {
+      "tr": "Ders projesi; çevrimdışı sahte sağlayıcıyla test ediliyor.",
+      "en": "Course project; tested with an offline mock provider."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "code",
+      "href": "https://github.com/Salihefendihsa/MultiLangTranslator",
+      "label": {
+        "tr": "Kodu incele",
+        "en": "See the code"
+      }
+    },
+    "links": [],
+    "story": {
+      "who": {
+        "tr": "Aynı metni birçok dilde görmek isteyen kullanıcı.",
+        "en": "Someone who wants the same text in many languages."
+      },
+      "flow": {
+        "tr": "Metin girilir, dil otomatik algılanır, sekiz çeviri paralel istenir; sonuçlar 10 dakika önbellekte, son 10 iş geçmişte tutulur.",
+        "en": "Enter text, the language is detected, eight translations run in parallel; results are cached for 10 minutes and the last 10 are kept in history."
+      },
+      "contribution": {
+        "tr": "Uygulamanın tamamı ve testler.",
+        "en": "The whole app and its tests."
+      },
+      "evidence": {
+        "tr": "Depodaki xUnit/Moq testleri.",
+        "en": "The xUnit/Moq tests in the repo."
+      },
+      "now": {
+        "tr": "Kod incelenebilir.",
+        "en": "The code can be reviewed."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "çeviri",
+        "dil",
+        "masaüstü",
+        "wpf",
+        "ders"
+      ],
+      "en": [
+        "translation",
+        "language",
+        "desktop",
+        "wpf",
+        "course"
+      ]
+    }
+  },
+  {
+    "slug": "antivirus-simulatoru",
+    "status": "published",
+    "featured": null,
+    "category": "egitim",
+    "tags": [
+      "C#",
+      "WinForms",
+      "Güvenlik"
+    ],
+    "stage": "ders",
+    "year": 2026,
+    "repos": [
+      {
+        "name": "AntivirusSimulator",
+        "id": 1127898853
+      }
+    ],
+    "title": {
+      "tr": "Antivirüs Simülatörü",
+      "en": "Antivirus Simulator"
+    },
+    "summary": {
+      "tr": "İmza ve SHA-256 özetiyle tarama, karantina ve iptal edilebilir eşzamansız taramayı öğretmek için yapılmış eğitim simülatörü.",
+      "en": "A teaching simulator for signature and SHA-256 hash scanning, quarantine and cancellable asynchronous scans."
+    },
+    "stageNote": {
+      "tr": "Ders projesi. Depoda antivirüslerin bilerek yakaladığı EICAR test dosyası var.",
+      "en": "Course project. The repo contains the EICAR test file that antivirus tools deliberately flag."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "code",
+      "href": "https://github.com/Salihefendihsa/AntivirusSimulator",
+      "label": {
+        "tr": "Kodu incele",
+        "en": "See the code"
+      }
+    },
+    "links": [],
+    "story": {
+      "who": {
+        "tr": "Antivirüslerin temel çalışma mantığını öğrenen öğrenci.",
+        "en": "A student learning how antivirus tools basically work."
+      },
+      "flow": {
+        "tr": "Klasör seçilir, dosyalar imza ve özet listesine göre taranır, şüpheliler karantinaya alınır.",
+        "en": "Pick a folder, files are scanned against signature and hash lists, suspicious files are quarantined."
+      },
+      "contribution": {
+        "tr": "Uygulamanın tamamı.",
+        "en": "The whole app."
+      },
+      "evidence": {
+        "tr": "Depodaki uygulama ve test projesi.",
+        "en": "The app and test project in the repo."
+      },
+      "now": {
+        "tr": "Kod incelenebilir.",
+        "en": "The code can be reviewed."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "güvenlik",
+        "antivirüs",
+        "eğitim",
+        "öğrenme",
+        "ders"
+      ],
+      "en": [
+        "security",
+        "antivirus",
+        "education",
+        "learning",
+        "course"
+      ]
+    }
+  },
+  {
+    "slug": "ntp-alistirmalari",
+    "status": "published",
+    "featured": null,
+    "category": "oyun-deney",
+    "tags": [
+      "C#",
+      "WinForms",
+      "Konsol"
+    ],
+    "stage": "ders",
+    "year": 2024,
+    "repos": [
+      {
+        "name": "mayinTarlasi",
+        "id": 895105156
+      },
+      {
+        "name": "proje2_flippybird",
+        "id": 880727109
+      },
+      {
+        "name": "arabaYarisi",
+        "id": 895111536
+      }
+    ],
+    "title": {
+      "tr": "İlk C# Oyunları (2024)",
+      "en": "First C# Games (2024)"
+    },
+    "summary": {
+      "tr": "Nesne tabanlı programlama dersinde yazdığım ilk küçük oyunlar: mayın tarlası, zıplayan kuş ve iki kişilik yarış.",
+      "en": "The first small games I wrote in an object-oriented programming course: minesweeper, a flapping bird and a two-player race."
+    },
+    "stageNote": {
+      "tr": "Ders alıştırmaları; README'leri yok.",
+      "en": "Course exercises; they have no READMEs."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "code",
+      "href": "https://github.com/Salihefendihsa/mayinTarlasi",
+      "label": {
+        "tr": "Mayın tarlasının kodu",
+        "en": "Minesweeper code"
+      }
+    },
+    "links": [
+      {
+        "type": "source",
+        "href": "https://github.com/Salihefendihsa/proje2_flippybird",
+        "label": {
+          "tr": "Zıplayan kuş",
+          "en": "Flapping bird"
+        }
+      },
+      {
+        "type": "source",
+        "href": "https://github.com/Salihefendihsa/arabaYarisi",
+        "label": {
+          "tr": "Yarış",
+          "en": "Race"
+        }
+      }
+    ],
+    "story": {
+      "who": {
+        "tr": "Ders kapsamında.",
+        "en": "For a course."
+      },
+      "flow": {
+        "tr": "15×15 alanda 30 mayın, yerçekimli zıplama ve A/L tuşlarıyla iki kişilik yarış.",
+        "en": "30 mines on a 15×15 grid, gravity-based flapping, and a two-player race on the A and L keys."
+      },
+      "contribution": {
+        "tr": "Kodun tamamı.",
+        "en": "All code."
+      },
+      "evidence": {
+        "tr": "Depolardaki kaynak dosyalar (Ekim–Kasım 2024).",
+        "en": "Source files in the repos (October–November 2024)."
+      },
+      "now": {
+        "tr": "Kod incelenebilir.",
+        "en": "The code can be reviewed."
+      }
+    },
+    "related": [
+      {
+        "slug": "neon-galaksi",
+        "relation": {
+          "tr": "İki yıl sonra yayına alınan 3D oyun",
+          "en": "The 3D game released two years later"
+        }
+      }
+    ],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "oyun",
+        "c#",
+        "ders",
+        "mayın tarlası",
+        "flappy"
+      ],
+      "en": [
+        "game",
+        "c#",
+        "course",
+        "minesweeper",
+        "flappy"
+      ]
+    }
+  }
+]

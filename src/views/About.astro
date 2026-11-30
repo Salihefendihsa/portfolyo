@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, t, type Lang } from '../lib/i18n';
+import { href, site, featured, projects } from '../lib/data';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = (tr: string, en: string) => (lang === 'tr' ? tr : en);
+const counts = { all: projects.length, tryable: projects.filter((p) => p.experiment || p.primaryAction.type === 'play').length };
+---
+<Base lang={lang} path="hakkimda/" title={t(ui.aboutTitle, lang)} current="about">
+  <section class="narrow about">
+    <h1 class="pixel">{site.owner.fullName}</h1>
+    <p class="lead">{site.owner.role[lang]}</p>
+    <p>{site.owner.intro[lang]}</p>
+    <p>{T('Projelerimin çoğunun kaynak kodu özel: kendi ürünlerim, müşteri ve ortak işleri. Burada yalnız gösterebildiklerimi ve kanıtı olanları bulursun.', 'Most of my projects have private source: my own products, client and partner work. Here you only find what I can show and what I can back up.')}</p>
+    <h2>{t(ui.education, lang)}</h2>
+    <p>{site.owner.education[lang]}</p>
+    <h2>{t(ui.contact, lang)}</h2>
+    <ul class="contact">
+      <li><a href={site.owner.githubUrl}>github.com/{site.owner.github}</a></li>
+    </ul>
+    <div class="acts">
+      <a class="btn" href={href(lang, 'cv/')}>{t(ui.cv, lang)}</a>
+      <a class="btn ghost" href={href(lang, 'notlar/')}>{t(ui.notesTitle, lang)}</a>
+      <a class="btn ghost" href={href(lang, 'galeri/')}>{t(ui.galleryTitle, lang)}</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .about { padding-block: clamp(1.5rem, 4vw, 2.5rem) 3rem; }
+  .about h1 { font-size: var(--step-3); }
+  .about h2 { font-size: var(--step-1); color: var(--lamp); margin-top: 1.8rem; }
+  .lead { font-size: var(--step-1); }
+  .contact { padding-left: 1.2rem; }
+  .acts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+</style>

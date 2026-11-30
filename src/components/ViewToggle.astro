@@ -1,0 +1,19 @@
+---
+import { ui, t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<div class="view-toggle" role="group" aria-label={t(ui.viewSwitchLabel, lang)}>
+  <button type="button" data-view-btn="visitor" aria-pressed="true">{t(ui.viewVisitor, lang)}</button>
+  <button type="button" data-view-btn="dev" aria-pressed="false">{t(ui.viewDeveloper, lang)}</button>
+</div>
+<script>
+  import { initViewToggle } from '../scripts/view';
+  initViewToggle();
+</script>
+<style>
+  .view-toggle { display: inline-flex; padding: 3px; border-radius: 999px; background: #100e16; border: 1px solid var(--line); }
+  .view-toggle button { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 0.45rem 1rem; min-height: 2.5rem; background: transparent; color: var(--paper-dim); cursor: pointer; }
+  .view-toggle button[aria-pressed='true'] { background: var(--paper); color: var(--ink); }
+  .view-toggle button[data-view-btn='dev'][aria-pressed='true'] { background: var(--volt); color: #071423; }
+</style>

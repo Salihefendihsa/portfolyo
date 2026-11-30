@@ -1,0 +1,116 @@
+@import '@fontsource/atkinson-hyperlegible-next/latin-400.css';
+@import '@fontsource/atkinson-hyperlegible-next/latin-ext-400.css';
+@import '@fontsource/atkinson-hyperlegible-next/latin-700.css';
+@import '@fontsource/atkinson-hyperlegible-next/latin-ext-700.css';
+@import '@fontsource/tiny5/latin-400.css';
+@import '@fontsource/tiny5/latin-ext-400.css';
+@import '@fontsource/jetbrains-mono/latin-400.css';
+
+:root {
+  color-scheme: dark;
+  --ink: #17141f;
+  --ink-2: #211c2b;
+  --ink-3: #2e2839;
+  --line: #3d3549;
+  --paper: #ece3cf;
+  --paper-dim: #b5aa94;
+  --lamp: #f0a84a;
+  --lamp-soft: #f0a84a22;
+  --volt: #5ab4ff;
+  --ok: #8fd18a;
+  --body: 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif;
+  --pixel: 'Tiny5', 'Atkinson Hyperlegible Next', monospace;
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --measure: 68ch;
+  --gutter: clamp(16px, 4vw, 48px);
+  --step--1: 0.9rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3rem;
+  --step-2: 1.7rem;
+  --step-3: clamp(2rem, 4.2vw, 3rem);
+  --step-4: clamp(2.6rem, 7vw, 5.2rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img, video, svg { max-width: 100%; height: auto; display: block; }
+a { color: var(--paper); text-decoration-color: var(--lamp); text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+a:hover { color: var(--lamp); }
+:focus-visible { outline: 3px solid var(--volt); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { line-height: 1.15; margin: 0 0 0.5em; font-weight: 700; text-wrap: balance; }
+h1 { font-size: var(--step-3); }
+h2 { font-size: var(--step-2); }
+h3 { font-size: var(--step-1); }
+p { margin: 0 0 1em; max-width: var(--measure); }
+.pixel { font-family: var(--pixel); font-weight: 400; letter-spacing: 0.01em; }
+code, pre, kbd { font-family: var(--mono); font-size: 0.88em; }
+.wrap { width: min(1240px, 100%); margin-inline: auto; padding-inline: var(--gutter); }
+.narrow { width: min(820px, 100%); margin-inline: auto; padding-inline: var(--gutter); }
+.dim { color: var(--paper-dim); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.skip { position: absolute; left: 1rem; top: -4rem; background: var(--lamp); color: var(--ink); padding: 0.6rem 1rem; z-index: 100; font-weight: 700; }
+.skip:focus { top: 1rem; }
+
+/* Üst gezinme */
+.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--ink) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 1rem; min-height: 3.6rem; }
+.brand { font-family: var(--pixel); font-size: 1.35rem; text-decoration: none; white-space: nowrap; }
+.brand span { color: var(--lamp); }
+.nav { display: flex; gap: 0.25rem; margin-left: auto; flex-wrap: wrap; }
+.nav a { text-decoration: none; padding: 0.4rem 0.7rem; border-radius: 6px; color: var(--paper-dim); }
+.nav a[aria-current='page'] { color: var(--paper); background: var(--ink-3); }
+.nav a:hover { color: var(--paper); }
+.lang { font-size: var(--step--1); color: var(--paper-dim); text-decoration: none; border: 1px solid var(--line); padding: 0.3rem 0.6rem; border-radius: 6px; white-space: nowrap; }
+@media (max-width: 760px) {
+  .top .wrap { flex-wrap: wrap; gap: 0.25rem 0.75rem; padding-block: 0.4rem; }
+  .nav { order: 3; width: 100%; margin-left: 0; justify-content: space-between; }
+  .nav a { padding: 0.35rem 0.45rem; font-size: 0.95rem; }
+  .lang { margin-left: auto; }
+}
+
+/* Düğmeler */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 2.9rem; padding: 0.55rem 1.15rem; border-radius: 8px;
+  font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+  border: 2px solid var(--lamp); background: var(--lamp); color: var(--ink);
+}
+.btn:hover { background: #f6bd6c; color: var(--ink); }
+.btn.ghost { background: transparent; color: var(--paper); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--lamp); color: var(--paper); }
+.btn.live { background: transparent; border-color: var(--volt); color: var(--paper); }
+.btn.live::before { content: ''; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--volt); box-shadow: 0 0 10px var(--volt); }
+.btn.small { min-height: 2.3rem; padding: 0.3rem 0.8rem; font-size: var(--step--1); }
+
+.stage { display: inline-block; font-size: var(--step--1); padding: 0.1rem 0.55rem; border-radius: 4px; border: 1px solid var(--line); color: var(--paper-dim); }
+.stage[data-stage='yayinda'], .stage[data-stage='calisiyor'] { border-color: #5ab4ff66; color: #bfe0ff; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0; margin: 0; list-style: none; }
+.tags li { font-size: 0.82rem; color: var(--paper-dim); background: var(--ink-3); padding: 0.1rem 0.5rem; border-radius: 4px; }
+
+main { display: block; }
+section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+
+footer.site { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--paper-dim); font-size: var(--step--1); }
+footer.site .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; }
+
+.panel { background: var(--ink-2); border: 1px solid var(--line); border-radius: 10px; }
+figure { margin: 0; }
+figcaption { color: var(--paper-dim); font-size: var(--step--1); margin-top: 0.5rem; max-width: var(--measure); }
+pre.code { background: #100e16; border: 1px solid var(--line); border-radius: 8px; padding: 1rem; overflow-x: auto; line-height: 1.5; color: #d9d2c3; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Piksel yazı yalnız ad, marka ve sayfa başlıklarında; bölüm başlıkları okunaklı gövde yazısıyla */
+h2.pixel, h3.pixel { font-family: var(--body); font-weight: 700; letter-spacing: 0; }

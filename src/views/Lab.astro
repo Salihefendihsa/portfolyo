@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import JpegLab from '../components/JpegLab.astro';
+import DocLab from '../components/DocLab.astro';
+import ActionLink from '../components/ActionLink.astro';
+import { ui, t, type Lang } from '../lib/i18n';
+import { href, asset, bySlug } from '../lib/data';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const game = bySlug('neon-galaksi');
+const T = (tr: string, en: string) => (lang === 'tr' ? tr : en);
+---
+<Base lang={lang} path="deney-masasi/" title={t(ui.labTitle, lang)} current="lab" description={t(ui.labIntro, lang)}>
+  <div class="wrap lab">
+    <h1 class="pixel">{t(ui.labTitle, lang)}</h1>
+    <p class="dim">{t(ui.labIntro, lang)}</p>
+    <nav class="lab-toc" aria-label={T('Demolar', 'Demos')}>
+      <a href="#jpeg">{T('JPEG deneyi', 'JPEG experiment')}</a>
+      <a href="#belge">{T('Belge okunur mu?', 'Will the file be read?')}</a>
+      {game && <a href="#oyun">{game.title[lang]}</a>}
+    </nav>
+    <JpegLab lang={lang} />
+    <DocLab lang={lang} />
+    {game && (
+      <section class="exp game" id="oyun" aria-labelledby="oyun-h">
+        <div>
+          <h2 id="oyun-h" class="pixel">{game.title[lang]}</h2>
+          <p>{game.summary[lang]}</p>
+          <p class="dim small">{T('Oyun kendi sitesinde açılır. Hesap gerekmez; skor tablosu için internet kullanır.', 'The game opens on its own site. No account needed; it uses the internet for the leaderboard.')}</p>
+          <div class="exp-acts"><ActionLink lang={lang} action={game.primaryAction} /><a class="btn ghost" href={href(lang, `projeler/${game.slug}/`)}>{T('Bu projenin hikâyesi', "This project's story")}</a></div>
+        </div>
+        <img src={asset(game.media[0].src)} alt={game.media[0].alt[lang]} width={game.media[0].w} height={game.media[0].h} loading="lazy" />
+      </section>
+    )}
+  </div>
+</Base>
+
+<style>
+  .lab { padding-block: clamp(1.5rem, 4vw, 2.5rem) 3rem; }
+  .lab h1 { font-size: var(--step-3); }
+  .lab-toc { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0.5rem; }
+  .lab-toc a { padding: 0.4rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: 0.95rem; }
+  .lab :global(.exp) { margin-top: 1.5rem; padding: clamp(1rem, 3vw, 2rem); background: var(--ink-2); border: 1px solid var(--line); border-radius: 12px; }
+  .lab :global(.exp h2) { color: var(--lamp); font-size: var(--step-2); }
+  .lab :global(.controls) { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; align-items: start; }
+  .lab :global(fieldset) { border: 0; padding: 0; margin: 0; }
+  .lab :global(legend), .lab :global(.lbl) { font-weight: 700; margin: 0 0 0.4rem; }
+  .lab :global(.controls fieldset label) { margin-right: 1rem; display: inline-flex; gap: 0.35rem; align-items: center; min-height: 2.4rem; }
+  .lab :global(input[type='radio']), .lab :global(input[type='checkbox']) { accent-color: var(--lamp); width: 1.1rem; height: 1.1rem; }
+  .lab :global(.slider) { display: grid; gap: 0.3rem; min-width: min(100%, 18rem); }
+  .lab :global(.slider input) { accent-color: var(--lamp); width: 100%; min-height: 2rem; }
+  .lab :global(.verdict) { font-weight: 700; font-size: 1.05rem; }
+  .lab :global(.small) { font-size: var(--step--1); }
+  .lab :global(.exp-acts) { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 220px); gap: 1.5rem; align-items: center; }
+  .game img { border-radius: 10px; border: 1px solid var(--line); }
+  @media (max-width: 640px) { .game { grid-template-columns: 1fr; } .game img { max-width: 220px; } }
+</style>

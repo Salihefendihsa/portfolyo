@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+raw-media/
+.npmrc
+*.log
+.DS_Store
+# Özel depo envanteri ve onay bekleyen taslaklar bu depoya girmez
+private/
+inventory/

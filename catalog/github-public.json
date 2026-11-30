@@ -1,0 +1,256 @@
+{
+  "owner": "Salihefendihsa",
+  "scannedAt": "2026-11-30",
+  "repos": [
+    {
+      "id": 1127898853,
+      "name": "AntivirusSimulator",
+      "description": "Antivirus Simulation Project - NTP Homework",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-01-04T20:07:10Z",
+      "url": "https://github.com/Salihefendihsa/AntivirusSimulator"
+    },
+    {
+      "id": 895111536,
+      "name": "arabaYarisi",
+      "description": "",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2024-11-27T15:23:59Z",
+      "url": "https://github.com/Salihefendihsa/arabaYarisi"
+    },
+    {
+      "id": 1121039807,
+      "name": "auraproject-ai-service",
+      "description": "AI outfit-recommendation service — FastAPI, OpenAI/Gemini self-critique, wardrobe hashing, pose-locked virtual try-on.",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2025-12-23T06:53:27Z",
+      "url": "https://github.com/Salihefendihsa/auraproject-ai-service"
+    },
+    {
+      "id": 1464799101,
+      "name": "efendi-games",
+      "description": "Neon Galaksi 3D — tarayıcıda oyna, Android APK, iPhone ana ekran (yalnızca derlenmiş site)",
+      "homepage": "https://salihefendihsa.github.io/efendi-games/",
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-11-20T09:39:50Z",
+      "url": "https://github.com/Salihefendihsa/efendi-games"
+    },
+    {
+      "id": 1172876525,
+      "name": "Fonksiyonel-Programlama-LAB2",
+      "description": "LAB 2: Problem Tanimi ve OrtakCuzdan Harcama Takip Uygulamasi - 235541042 Hilmi Salih Altinisik",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-03-04T19:29:09Z",
+      "url": "https://github.com/Salihefendihsa/Fonksiyonel-Programlama-LAB2"
+    },
+    {
+      "id": 1127904071,
+      "name": "LLMChatbot",
+      "description": "Streaming, multi-turn LLM chatbot on the OpenAI-compatible Chat Completions API — .NET backend, console client and tests.",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-01-04T20:21:55Z",
+      "url": "https://github.com/Salihefendihsa/LLMChatbot"
+    },
+    {
+      "id": 895105156,
+      "name": "mayinTarlasi",
+      "description": "",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2024-11-27T15:11:55Z",
+      "url": "https://github.com/Salihefendihsa/mayinTarlasi"
+    },
+    {
+      "id": 1127897904,
+      "name": "MultiLangTranslator",
+      "description": "WPF/MVVM desktop app translating text into multiple languages in parallel — auto-detection, caching, history, offline mock provider (.NET 8).",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-01-04T20:04:12Z",
+      "url": "https://github.com/Salihefendihsa/MultiLangTranslator"
+    },
+    {
+      "id": 1432941301,
+      "name": "navlonix-localdocuments",
+      "description": "Local PDF text extraction and image OCR for .NET, with bounded helper processes, cancellation and explicit failure states.",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-10-25T07:34:56Z",
+      "url": "https://github.com/Salihefendihsa/navlonix-localdocuments"
+    },
+    {
+      "id": 891660818,
+      "name": "netpLab5-Odev",
+      "description": "",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2024-11-20T18:20:49Z",
+      "url": "https://github.com/Salihefendihsa/netpLab5-Odev"
+    },
+    {
+      "id": 873253403,
+      "name": "NTP_Lab",
+      "description": "",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2024-10-15T21:43:22Z",
+      "url": "https://github.com/Salihefendihsa/NTP_Lab"
+    },
+    {
+      "id": 880724471,
+      "name": "ntp_lab_odev2-3",
+      "description": "",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2024-10-30T08:40:56Z",
+      "url": "https://github.com/Salihefendihsa/ntp_lab_odev2-3"
+    },
+    {
+      "id": 880726356,
+      "name": "ntp_lab_odev2-3-78910-",
+      "description": "",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2024-10-30T08:43:26Z",
+      "url": "https://github.com/Salihefendihsa/ntp_lab_odev2-3-78910-"
+    },
+    {
+      "id": 891663849,
+      "name": "ntpLab5.1_Odev",
+      "description": "",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2024-11-20T18:26:01Z",
+      "url": "https://github.com/Salihefendihsa/ntpLab5.1_Odev"
+    },
+    {
+      "id": 895109699,
+      "name": "ntplabodev6.2",
+      "description": "",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2024-11-27T15:21:33Z",
+      "url": "https://github.com/Salihefendihsa/ntplabodev6.2"
+    },
+    {
+      "id": 895106566,
+      "name": "ntplabodevuygulama6.1",
+      "description": "",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2024-11-27T15:18:48Z",
+      "url": "https://github.com/Salihefendihsa/ntplabodevuygulama6.1"
+    },
+    {
+      "id": 747878450,
+      "name": "oryantasyon",
+      "description": "Bu video Fırat Üniversitesi Yazılım Mühendisliği bölümünğn Yazılım Mühendislii Oryantasyonu dersi kapsamında hazırlanmıştır.",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2024-01-24T20:23:21Z",
+      "url": "https://github.com/Salihefendihsa/oryantasyon"
+    },
+    {
+      "id": 880727109,
+      "name": "proje2_flippybird",
+      "description": "",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2024-10-30T08:44:47Z",
+      "url": "https://github.com/Salihefendihsa/proje2_flippybird"
+    },
+    {
+      "id": 1471475626,
+      "name": "renk-dalgasi",
+      "description": "Koddan çizilen sinematik Türkçe 'Ya … olsaydı?' filmleri için üretim sistemi",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-11-25T22:23:36Z",
+      "url": "https://github.com/Salihefendihsa/renk-dalgasi"
+    },
+    {
+      "id": 1126899350,
+      "name": "rsu-jpeg-compression",
+      "description": "",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-01-02T19:28:26Z",
+      "url": "https://github.com/Salihefendihsa/rsu-jpeg-compression"
+    },
+    {
+      "id": 719064618,
+      "name": "Salihefendihsa",
+      "description": "Profile README",
+      "homepage": "https://github.com/Salihefendihsa",
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-11-29T06:07:58Z",
+      "url": "https://github.com/Salihefendihsa/Salihefendihsa"
+    },
+    {
+      "id": 1127901370,
+      "name": "ShapeClassifier",
+      "description": "Geometric shape recognition with OpenCvSharp preprocessing, Hu-moment features and an ML.NET classifier (.NET 8).",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-01-04T20:19:02Z",
+      "url": "https://github.com/Salihefendihsa/ShapeClassifier"
+    },
+    {
+      "id": 1160000215,
+      "name": "web-lab-1",
+      "description": "",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-02-17T12:27:09Z",
+      "url": "https://github.com/Salihefendihsa/web-lab-1"
+    },
+    {
+      "id": 1160008222,
+      "name": "web-lab-hello",
+      "description": "",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-02-17T13:14:13Z",
+      "url": "https://github.com/Salihefendihsa/web-lab-hello"
+    },
+    {
+      "id": 1165932947,
+      "name": "web-tasarimi-odevler",
+      "description": "",
+      "homepage": null,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-03-12T14:15:43Z",
+      "url": "https://github.com/Salihefendihsa/web-tasarimi-odevler"
+    }
+  ]
+}

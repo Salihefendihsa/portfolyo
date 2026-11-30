@@ -1,0 +1,36 @@
+---
+// Önce / sonra karşılaştırması. Kaydırıcı gerçek bir <input type="range">: fare, dokunma ve ok tuşlarıyla çalışır.
+import { ui, t, type Lang } from '../lib/i18n';
+import { asset } from '../lib/data';
+interface Props { lang: Lang; sketch: any; id?: string }
+const { lang, sketch, id = 'cmp' } = Astro.props;
+---
+<figure class="compare" data-compare style={`--pos:50%; aspect-ratio:${sketch.w} / ${sketch.h}`}>
+  <img src={asset(sketch.after.src)} alt={sketch.after.alt[lang]} width={sketch.w} height={sketch.h} loading="lazy" />
+  <div class="before"><img src={asset(sketch.before.src)} alt={sketch.before.alt[lang]} width={sketch.w} height={sketch.h} loading="lazy" /></div>
+  <span class="lbl l">{sketch.before.label[lang]}</span>
+  <span class="lbl r">{sketch.after.label[lang]}</span>
+  <span class="bar" aria-hidden="true"></span>
+  <input type="range" min="0" max="100" value="50" id={id} aria-label={t(ui.sketchSlider, lang)} />
+</figure>
+<p class="dim cmp-help">{sketch.caption[lang]} {t(ui.sketchHelp, lang)}</p>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-compare]').forEach((fig) => {
+    const input = fig.querySelector('input')!;
+    const set = () => fig.style.setProperty('--pos', `${input.value}%`);
+    input.addEventListener('input', set);
+    set();
+  });
+</script>
+<style>
+  .compare { position: relative; width: min(100%, 420px); border-radius: 10px; overflow: hidden; border: 1px solid var(--line); margin: 0; background: #100e16; }
+  .compare > img, .before img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .bar { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1px; background: var(--lamp); pointer-events: none; }
+  .bar::after { content: ''; position: absolute; top: 50%; left: 50%; width: 22px; height: 22px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--lamp); border: 3px solid var(--ink); }
+  .lbl { position: absolute; top: 0.6rem; font-size: 0.8rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 4px; background: #17141fcc; }
+  .lbl.l { left: 0.6rem; } .lbl.r { right: 0.6rem; }
+  input[type='range'] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  .compare:has(input:focus-visible) { outline: 3px solid var(--volt); outline-offset: 3px; }
+  .cmp-help { font-size: var(--step--1); margin-top: 0.6rem; }
+</style>

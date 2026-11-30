@@ -1,0 +1,126 @@
+---
+// Yerel Belge Çıkarıcı'nın karar sırasının tarayıcı eşlemesi. Gerçek okuma yapmaz; örnek dosyaların
+// özelliklerine göre kütüphanenin hangi durumu döndüreceğini ve bunu hangi testin kilitlediğini gösterir.
+import { type Lang } from '../lib/i18n';
+import { href, bySlug } from '../lib/data';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = bySlug('yerel-belge-cikarici');
+const T = (tr: string, en: string) => (lang === 'tr' ? tr : en);
+const files = [
+  { id: 'fatura', name: T('fatura.pdf', 'invoice.pdf'), kind: 'pdf', mb: 0.08, pages: 1, text: true, d: T('Metin katmanlı, 1 sayfa', 'Has a text layer, 1 page') },
+  { id: 'tarama', name: T('taranmis-irsaliye.pdf', 'scanned-waybill.pdf'), kind: 'pdf', mb: 1.9, pages: 2, text: false, d: T('Taranmış görüntü, metin katmanı yok', 'Scanned image, no text layer') },
+  { id: 'katalog', name: T('urun-katalogu.pdf', 'product-catalogue.pdf'), kind: 'pdf', mb: 6.4, pages: 32, text: true, d: T('32 sayfa', '32 pages') },
+  { id: 'arsiv', name: T('yillik-arsiv.pdf', 'yearly-archive.pdf'), kind: 'pdf', mb: 14, pages: 12, text: true, d: '14 MB' },
+  { id: 'sifreli', name: T('sozlesme-sifreli.pdf', 'contract-locked.pdf'), kind: 'pdf', mb: 0.3, pages: 4, text: true, encrypted: true, d: T('Parolayla şifreli', 'Password protected') },
+  { id: 'bozuk', name: T('yarim-indirilmis.pdf', 'half-downloaded.pdf'), kind: 'pdf', mb: 0.5, pages: 0, corrupt: true, d: T('Dosyanın sonu eksik', 'The end of the file is missing') },
+  { id: 'ehliyet', name: T('ehliyet-foto.jpg', 'licence-photo.jpg'), kind: 'image', mb: 2.2, d: T('Telefonla çekilmiş fotoğraf', 'A photo taken on a phone') },
+  { id: 'not', name: 'notlar.docx', kind: 'other', mb: 0.04, d: T('Word belgesi', 'Word document') },
+];
+---
+{p && (
+<section class="exp" id="belge" aria-labelledby="belge-h" data-doc data-lang={lang}>
+  <div class="exp-head">
+    <h2 id="belge-h" class="pixel">{T('Bu dosya okunur mu?', 'Will this file be read?')}</h2>
+    <p>{T('Bir örnek dosya seç, sınırları değiştir. Kütüphane hiçbir durumda istisna fırlatmaz; her dosya için açık bir durum döner. Bu bir eşlemedir: gerçek okuma .NET kütüphanesinde, senin dosyan değil örnek dosyaların özellikleriyle yapılır.', 'Pick a sample file and change the limits. The library never throws; every file gets an explicit status. This is a mapping: real reading happens in the .NET library, using the sample files’ properties, not your files.')}</p>
+  </div>
+  <div class="doc-grid">
+    <fieldset class="files">
+      <legend>{T('1. Örnek dosya', '1. Sample file')}</legend>
+      {files.map((f, i) => (
+        <label>
+          <input type="radio" name="file" value={f.id} checked={i === 0} data-kind={f.kind} data-mb={f.mb} data-pages={f.pages ?? 0} data-text={f.text ? '1' : '0'} data-enc={f.encrypted ? '1' : '0'} data-corrupt={f.corrupt ? '1' : '0'} />
+          <span><b>{f.name}</b><small>{f.d}</small></span>
+        </label>
+      ))}
+    </fieldset>
+    <div class="limits">
+      <p class="lbl">{T('2. Sınırlar', '2. Limits')}</p>
+      <label class="slider"><span>{T('En büyük dosya', 'Max file size')}: <output data-o="mb">10 MB</output></span><input type="range" min="1" max="20" value="10" data-l="mb" /></label>
+      <label class="slider"><span>{T('En çok sayfa', 'Max pages')}: <output data-o="pages">20</output></span><input type="range" min="1" max="50" value="20" data-l="pages" /></label>
+      <label class="slider"><span>{T('Şu an çalışan işler (sınır 2)', 'Jobs already running (limit 2)')}: <output data-o="busy">0</output></span><input type="range" min="0" max="2" value="0" data-l="busy" /></label>
+      <label class="check"><input type="checkbox" data-l="ocr" /> {T('Sunucuda Tesseract OCR kurulu', 'Tesseract OCR is installed on the server')}</label>
+    </div>
+    <div class="result" aria-live="polite">
+      <p class="lbl">{T('3. Sonuç', '3. Result')}</p>
+      <p class="status" data-status></p>
+      <p data-why></p>
+      <p class="dim small" data-test></p>
+    </div>
+  </div>
+  <div class="exp-acts">
+    <button type="button" class="btn ghost" data-reset>{T('Baştan dene', 'Start over')}</button>
+    <a class="btn" href={href(lang, `projeler/${p.slug}/`)}>{T('Bu projenin hikâyesi', "This project's story")}</a>
+  </div>
+</section>
+)}
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-doc]');
+  if (root) {
+    const tr = root.dataset.lang === 'tr';
+    const L = (a: string, b: string) => (tr ? a : b);
+    const val = (k: string) => root.querySelector<HTMLInputElement>(`[data-l="${k}"]`)!;
+    const out: Record<string, [string, string, string]> = {
+      TooLarge: [L('Dosya boyut sınırını aşıyor. Ayrı süreç hiç başlatılmadı.', 'The file is over the size limit. No worker process was started.'), 'ByteLimit_IsAppliedBeforeTheWorker', 'warn'],
+      Busy: [L('Eşzamanlı iş sınırı dolu; süreç başlatılmadı. Biraz sonra tekrar denenebilir.', 'The concurrency limit is full; no process was started. It can be retried shortly.'), L('Kapasite yuvası (ProcessSlotGate) testleri', 'Capacity slot (ProcessSlotGate) tests'), 'warn'],
+      Encrypted: [L('PDF şifreli. Açmaya çalışılmaz, manuel incelemeye düşer.', 'The PDF is encrypted. It is not opened; it goes to manual review.'), L('Durum listesi: TextExtractionStatus.Encrypted', 'Status list: TextExtractionStatus.Encrypted'), 'warn'],
+      Corrupt: [L('Dosya ayrıştırılamadı. Ayrıştırıcının hata metni dışarı sızdırılmaz.', 'The file could not be parsed. The parser’s error text is not leaked.'), 'RealWorker_RejectsCorruptPdfWithoutLeakingParserErrors', 'bad'],
+      TooManyPages: [L('Sayfa sınırı aşıldı; açık bir durumla döner.', 'The page limit was exceeded; an explicit status is returned.'), 'RealWorker_PageLimitHasExplicitOutcome', 'warn'],
+      NoTextLayer: [L('PDF geçerli ama metin katmanı yok. Metin uydurulmaz; taranmış belge manuel incelemeye düşer.', 'The PDF is valid but has no text layer. No text is invented; the scanned document goes to manual review.'), 'RealWorker_BlankPdfDoesNotInventText', 'warn'],
+      Extracted: [L('Metin katmanından metin çıkarıldı (yöntem: pdf-text-layer). Metin loglanmaz.', 'Text was extracted from the text layer (method: pdf-text-layer). The text is not logged.'), 'RealWorker_ExtractsTextFromSyntheticPdf', 'ok'],
+      OcrUnavailable: [L('Görsel için yerel OCR motoru yok. Kütüphane OCR varmış gibi davranmaz.', 'There is no local OCR engine for images. The library does not pretend to have one.'), 'MissingImageRecognizer_DoesNotPretendToReadText', 'warn'],
+      OcrExtracted: [L('Yerel Tesseract ile metin tanınır (yöntem: image-ocr). Not: gerçek Tesseract çalıştırması depoda henüz doğrulanmadı.', 'Text is recognised with local Tesseract (method: image-ocr). Note: a real Tesseract run is not yet verified in the repo.'), L('VALIDATION.md: doğrulanmadı', 'VALIDATION.md: not verified'), 'ok'],
+      Unsupported: [L('Desteklenmeyen dosya türü. Yalnız PDF, PNG, JPEG ve WebP okunur.', 'Unsupported file type. Only PDF, PNG, JPEG and WebP are read.'), 'UnsupportedInputReturnsExplicitStatus', 'bad'],
+    };
+    function run() {
+      const f = root!.querySelector<HTMLInputElement>('input[name=file]:checked')!.dataset;
+      const maxMb = +val('mb').value, maxPages = +val('pages').value, busy = +val('busy').value, ocr = val('ocr').checked;
+      root!.querySelector('[data-o="mb"]')!.textContent = `${maxMb} MB`;
+      root!.querySelector('[data-o="pages"]')!.textContent = String(maxPages);
+      root!.querySelector('[data-o="busy"]')!.textContent = String(busy);
+      let s: string;
+      if (+f.mb! > maxMb) s = 'TooLarge';
+      else if (f.kind === 'pdf') {
+        if (busy >= 2) s = 'Busy';
+        else if (f.enc === '1') s = 'Encrypted';
+        else if (f.corrupt === '1') s = 'Corrupt';
+        else if (+f.pages! > maxPages) s = 'TooManyPages';
+        else if (f.text !== '1') s = 'NoTextLayer';
+        else s = 'Extracted';
+      } else if (f.kind === 'image') s = ocr ? (busy >= 2 ? 'Busy' : 'OcrExtracted') : 'OcrUnavailable';
+      else s = 'Unsupported';
+      const [why, test, tone] = out[s];
+      const st = root!.querySelector<HTMLElement>('[data-status]')!;
+      st.textContent = s === 'OcrExtracted' ? 'Extracted' : s; st.dataset.tone = tone;
+      root!.querySelector('[data-why]')!.textContent = why;
+      root!.querySelector('[data-test]')!.textContent = `${L('Bu davranışı gösteren kaynak', 'Where this behaviour is pinned down')}: ${test}`;
+    }
+    root.addEventListener('input', run);
+    root.querySelector('[data-reset]')!.addEventListener('click', () => {
+      (root.querySelector('input[name=file]') as HTMLInputElement).checked = true;
+      val('mb').value = '10'; val('pages').value = '20'; val('busy').value = '0'; val('ocr').checked = false; run();
+    });
+    run();
+  }
+</script>
+
+<style>
+  .doc-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; margin-top: 1rem; }
+  @media (max-width: 900px) { .doc-grid { grid-template-columns: 1fr; } }
+  .files { border: 0; padding: 0; margin: 0; display: grid; gap: 0.35rem; }
+  .files label { position: relative; cursor: pointer; }
+  .files input { position: absolute; opacity: 0; }
+  .files span { display: grid; padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 8px; }
+  .files small { color: var(--paper-dim); }
+  .files input:checked + span { border-color: var(--lamp); background: var(--lamp-soft); }
+  .files input:focus-visible + span { outline: 3px solid var(--volt); outline-offset: 2px; }
+  .limits { display: grid; gap: 0.9rem; align-content: start; }
+  .check { display: flex; gap: 0.5rem; align-items: center; }
+  .check input { width: 1.2rem; height: 1.2rem; accent-color: var(--lamp); }
+  .status { font-family: var(--mono); font-size: 1.5rem; font-weight: 700; margin: 0.2rem 0 0.5rem; }
+  .status[data-tone='ok'] { color: var(--ok); }
+  .status[data-tone='warn'] { color: var(--lamp); }
+  .status[data-tone='bad'] { color: #ff8f8f; }
+  .result { background: #100e16; border: 1px solid var(--line); border-radius: 10px; padding: 1rem; align-self: start; }
+</style>

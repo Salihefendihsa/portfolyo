@@ -1,0 +1,70 @@
+{
+  "note": "Tarama burayı doldurur; yayına alma kararı insanındır. Bir depoyu yayına almak için catalog/projects.json içine kayıt ekleyin, istemiyorsanız kimliğini \"ignored\" listesine taşıyın.",
+  "pending": [
+    {
+      "id": 1121039807,
+      "name": "auraproject-ai-service",
+      "description": "AI outfit-recommendation service — FastAPI, OpenAI/Gemini self-critique, wardrobe hashing, pose-locked virtual try-on.",
+      "url": "https://github.com/Salihefendihsa/auraproject-ai-service",
+      "homepage": null,
+      "pushedAt": "2025-12-23T06:53:27Z",
+      "foundAt": "2026-11-30",
+      "reviewNote": "Yayından önce sahibinin incelemesi gerekiyor: depodaki görsellerin kaynağı ve kullanım izni doğrulanmalı."
+    }
+  ],
+  "ignored": [
+    {
+      "id": 891660818,
+      "name": "netpLab5-Odev",
+      "reason": "2024 ders alıştırması, ilk C# oyunları kaydında özetlendi"
+    },
+    {
+      "id": 873253403,
+      "name": "NTP_Lab",
+      "reason": "2024 ders alıştırması, ilk C# oyunları kaydında özetlendi"
+    },
+    {
+      "id": 880724471,
+      "name": "ntp_lab_odev2-3",
+      "reason": "2024 ders alıştırması, ilk C# oyunları kaydında özetlendi"
+    },
+    {
+      "id": 880726356,
+      "name": "ntp_lab_odev2-3-78910-",
+      "reason": "2024 ders alıştırması, ilk C# oyunları kaydında özetlendi"
+    },
+    {
+      "id": 891663849,
+      "name": "ntpLab5.1_Odev",
+      "reason": "2024 ders alıştırması, ilk C# oyunları kaydında özetlendi"
+    },
+    {
+      "id": 895109699,
+      "name": "ntplabodev6.2",
+      "reason": "2024 ders alıştırması, ilk C# oyunları kaydında özetlendi"
+    },
+    {
+      "id": 895106566,
+      "name": "ntplabodevuygulama6.1",
+      "reason": "2024 ders alıştırması, ilk C# oyunları kaydında özetlendi"
+    },
+    {
+      "id": 747878450,
+      "name": "oryantasyon",
+      "reason": "README ile bağlantılı video başlığı uyuşmuyor"
+    },
+    {
+      "id": 1160000215,
+      "name": "web-lab-1",
+      "reason": "boş depo"
+    },
+    {
+      "id": 1160008222,
+      "name": "web-lab-hello",
+      "reason": "web-tasarimi-odevler içinde zaten var; README temizlenmeli"
+    }
+  ],
+  "renamed": [],
+  "missing": [],
+  "linkIssues": []
+}

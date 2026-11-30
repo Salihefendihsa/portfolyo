@@ -1,0 +1,57 @@
+---
+// "2 dakikada en iyi işlerim": seçili üç proje, her birinin en iyi ekranı ve tek cümlelik katkı.
+import Base from '../layouts/Base.astro';
+import ActionLink from '../components/ActionLink.astro';
+import { ui, t, type Lang } from '../lib/i18n';
+import { href, asset, featured } from '../lib/data';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const stops = featured.slice(0, 3).map((p) => {
+  const best = p.media?.[0] && p.slug !== 'neon-galaksi' ? p.media[0] : { src: p.cover.src, w: p.cover.w, h: p.cover.h, alt: p.cover.alt };
+  return { p, best };
+});
+---
+<Base lang={lang} path="rota/" title={t(ui.tourTitle, lang)} current="projects">
+  <section class="wrap tour" data-tour>
+    <h1 class="pixel">{t(ui.tourTitle, lang)}</h1>
+    <ol class="stops">
+      {stops.map(({ p, best }, i) => (
+        <li class="stop" id={`durak-${i + 1}`} data-stop>
+          <p class="step dim">{ui.tourStep[lang](i + 1, stops.length)}</p>
+          <div class="stop-grid">
+            <img src={asset(best.src)} alt={best.alt[lang]} width={best.w} height={best.h} class={best.src.includes('karsilastirma') ? 'light' : ''} />
+            <div>
+              <h2>{p.title[lang]}</h2>
+              <p>{p.summary[lang]}</p>
+              <p><b>{lang === 'tr' ? 'Benim payım' : 'My part'}:</b> {p.story.contribution[lang].split('. ')[0]}.</p>
+              <div class="acts">
+                <ActionLink lang={lang} action={p.primaryAction} small />
+                <a class="btn ghost small" href={href(lang, `projeler/${p.slug}/`)}>{lang === 'tr' ? 'Ayrıntılar' : 'Details'}</a>
+              </div>
+            </div>
+          </div>
+          <nav class="tour-nav">
+            {i > 0 && <a class="btn ghost small" href={`#durak-${i}`}>{t(ui.tourPrev, lang)}</a>}
+            {i < stops.length - 1 && <a class="btn small" href={`#durak-${i + 2}`}>{t(ui.tourNext, lang)}</a>}
+          </nav>
+        </li>
+      ))}
+    </ol>
+    <p class="done">{t(ui.tourDone, lang)} <a href={href(lang, 'projeler/')}>{t(ui.allProjects, lang)}</a> · <a href={href(lang, 'atolye/')}>{t(ui.nav.workshop, lang)}</a></p>
+  </section>
+</Base>
+<style>
+  .tour { padding-block: clamp(1.5rem, 4vw, 2.5rem) 3rem; }
+  .tour h1 { font-size: var(--step-3); }
+  .stops { list-style: none; padding: 0; margin: 0; }
+  .stop { min-height: calc(100dvh - 5rem); display: flex; flex-direction: column; justify-content: center; padding-block: 1.5rem; border-bottom: 1px solid var(--line); scroll-margin-top: 4rem; }
+  .stop-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(1rem, 4vw, 2.5rem); align-items: center; }
+  .stop-grid img { border-radius: 10px; border: 1px solid var(--line); max-height: 62vh; width: auto; max-width: 100%; }
+  .stop-grid img.light { background: #fff; padding: 0.5rem; }
+  .stop h2 { font-size: var(--step-2); }
+  .step { font-family: var(--pixel); font-size: 1.1rem; }
+  .acts, .tour-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tour-nav { margin-top: 1.25rem; }
+  .done { margin-top: 2rem; }
+  @media (max-width: 760px) { .stop-grid { grid-template-columns: 1fr; } .stop { min-height: 0; } }
+</style>

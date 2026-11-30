@@ -1,0 +1,258 @@
+---
+import Base from '../layouts/Base.astro';
+import ActionLink from '../components/ActionLink.astro';
+import ViewToggle from '../components/ViewToggle.astro';
+import Compare from '../components/Compare.astro';
+import { ui, t, type Lang } from '../lib/i18n';
+import { href, asset, stageLabel, categoryOf, bySlug } from '../lib/data';
+
+interface Props { lang: Lang; p: any }
+const { lang, p } = Astro.props;
+const cat = categoryOf(p.category);
+const qs = ['who', 'flow', 'contribution', 'evidence', 'now'] as const;
+const lead = p.media?.[0];
+const fmtDate = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const related = p.related.map((r: any) => ({ ...r, project: bySlug(r.slug) })).filter((r: any) => r.project);
+---
+<Base lang={lang} path={`projeler/${p.slug}/`} title={p.title[lang]} description={p.summary[lang]} image={p.cover?.src} current="projects">
+  <article class="project">
+    <header class="wrap p-head">
+      <p class="crumb"><a href={href(lang, 'projeler/')} data-back-to-library>{t(ui.backToProjects, lang)}</a> <span class="dim">/ {cat.title[lang]}</span></p>
+      <h1 class="pixel">{p.title[lang]}</h1>
+      <p class="p-summary">{p.summary[lang]}</p>
+      <p class="p-stage"><span class="stage" data-stage={p.stage}>{stageLabel(p.stage, lang)}</span> {p.private && <span class="stage">{t(ui.privateSource, lang)}</span>} <span class="dim">{p.stageNote[lang]}</span></p>
+      <div class="p-actions">
+        {!p.primaryAction.href.startsWith(`projeler/${p.slug}/`) && <ActionLink lang={lang} action={p.primaryAction} />}
+        {p.links.map((l: any) => <a class="btn ghost" href={l.href} target="_blank" rel="noopener">{l.label[lang]}<span class="visually-hidden"> ({t(ui.openInNewTab, lang)})</span></a>)}
+      </div>
+      <ul class="tags">{p.tags.map((tag: string) => <li>{tag}</li>)}</ul>
+    </header>
+
+    {p.video && (
+      <section class="wrap film" id="film" aria-labelledby="film-h">
+        <h2 id="film-h" class="visually-hidden">{lang === 'tr' ? 'Film kesiti' : 'Film clip'}</h2>
+        <figure class="film-fig">
+          <video controls muted playsinline preload="none" poster={asset(p.video.poster)} width={p.video.w} height={p.video.h}>
+            {p.video.webm && <source src={asset(p.video.webm)} type="video/webm" />}<source src={asset(p.video.src)} type="video/mp4" />
+          </video>
+          <figcaption>{p.video.caption[lang]} <span class="dim">({p.video.duration}, {t(ui.silent, lang)})</span></figcaption>
+        </figure>
+        <div class="film-text"><p>{p.story.flow[lang]}</p></div>
+      </section>
+    )}
+
+    {p.embed && (
+      <section class="wrap play" id="oyna" aria-labelledby="oyna-h">
+        <h2 id="oyna-h" class="pixel">{lang === 'tr' ? 'Burada oyna' : 'Play here'}</h2>
+        <div class="embed" data-embed={p.embed.src} data-title={p.embed.title}>
+          <img src={asset(p.cover.src)} alt={p.cover.alt[lang]} width={p.cover.w} height={p.cover.h} />
+          <div class="embed-cta">
+            <button type="button" class="btn">{t(ui.embedLoad, lang)}</button>
+            <p class="dim">{t(ui.embedNote, lang)}</p>
+          </div>
+        </div>
+        <div class="shots">
+          {(p.media ?? []).map((m: any) => (
+            <figure><img src={asset(m.src)} alt={m.alt[lang]} width={m.w} height={m.h} loading="lazy" /></figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {!p.video && !p.embed && p.cover && (
+      <section class="wrap cover-sec">
+        <figure class={`cover ${p.cover.src.endsWith('.svg') ? 'is-diagram' : ''} ${p.slug === 'jpeg-nicemleme' ? 'is-chart' : ''}`}>
+          <img src={asset(p.cover.src)} alt={p.cover.alt[lang]} width={p.cover.w} height={p.cover.h} />
+        </figure>
+      </section>
+    )}
+
+    {p.sample && (
+      <section class="wrap sample" aria-labelledby="ornek">
+        <h2 id="ornek" class="pixel">{p.sample.title[lang]}</h2>
+        <pre class="code"><code><span class="prompt">&gt; {p.sample.command}</span>
+{p.sample.output}</code></pre>
+        <p class="dim">{p.sample.note[lang]}</p>
+      </section>
+    )}
+
+    <section class="wrap story" id="nasil" aria-labelledby="hikaye">
+      <div class="story-head">
+        <h2 id="hikaye" class="pixel">{p.devView ? t(ui.howItWorks, lang) : (lang === 'tr' ? 'Proje hakkında' : 'About the project')}</h2>
+        {p.devView && (
+          <div class="switch-wrap">
+            <ViewToggle lang={lang} />
+            <p class="dim">{t(ui.viewSwitchHint, lang)}</p>
+          </div>
+        )}
+      </div>
+      <div class={`story-grid ${p.devView && lead ? 'has-dev' : ''}`}>
+        {p.devView && lead && (
+          <figure class="film-sheet">
+            <picture>
+              {lead.mobileSrc && <source media="(max-width: 600px)" srcset={asset(lead.mobileSrc)} />}
+              <img src={asset(lead.src)} alt={lead.alt[lang]} width={lead.w} height={lead.h} loading="lazy" />
+            </picture>
+            <figcaption>{lead.caption[lang]}</figcaption>
+          </figure>
+        )}
+        <div class="story-side">
+        <dl class="qa visitor-only">
+          {qs.map((k) => (<><dt>{ui.q[k][lang]}</dt><dd>{p.story[k][lang]}</dd></>))}
+        </dl>
+        {p.devView && (
+          <div class="dev dev-only">
+            <h3>{p.devView.title[lang]}</h3>
+            <ol class="dev-steps">{p.devView.steps.map((s: any) => <li>{s[lang]}</li>)}</ol>
+            {p.devView.sample && (<figure><figcaption class="code-cap">{p.devView.sample.label[lang]}</figcaption><pre class="code"><code>{p.devView.sample.code}</code></pre></figure>)}
+            <p class="dim">{p.devView.note[lang]} <a href={p.devView.sourceHref} target="_blank" rel="noopener">{lang === 'tr' ? 'Kaynağı aç' : 'Open the source'}<span class="visually-hidden"> ({t(ui.openInNewTab, lang)})</span></a></p>
+          </div>
+        )}
+        </div>
+      </div>
+    </section>
+
+    {p.sketch && (
+      <section class="wrap sketch" id="eskiz" aria-labelledby="eskiz-h">
+        <h2 id="eskiz-h" class="pixel">{t(ui.sketchTitle, lang)}</h2>
+        <Compare lang={lang} sketch={p.sketch} id={`cmp-${p.slug}`} />
+      </section>
+    )}
+
+    {!p.video && !p.embed && (p.media ?? []).length > 0 && (
+      <section class="wrap more-media">
+        {p.media.map((m: any) => (
+          <figure><img src={asset(m.src)} alt={m.alt[lang]} width={m.w} height={m.h} loading="lazy" /><figcaption>{m.caption[lang]}</figcaption></figure>
+        ))}
+      </section>
+    )}
+
+    {p.timeline && (
+      <section class="wrap timeline" id="surum" aria-labelledby="surum-h">
+        <h2 id="surum-h" class="pixel">{t(ui.fromFirst, lang)}</h2>
+        <ol>
+          {p.timeline.map((s: any) => (
+            <li>
+              <figure><img src={asset(s.img)} alt={s.alt[lang]} width={s.w} height={s.h} loading="lazy" /></figure>
+              <h3>{s.title[lang]}</h3>
+              <p>{s.text[lang]}</p>
+              <p class="dim"><time datetime={s.date}>{fmtDate(s.date)}</time> · <a href={`https://github.com/Salihefendihsa/${p.repos[0].name}/commit/${s.commit}`} target="_blank" rel="noopener">commit {s.commit}</a></p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {p.decisions && (
+      <section class="wrap decisions" id="notlar" aria-labelledby="notlar-h">
+        <h2 id="notlar-h" class="pixel">{t(ui.buildNotes, lang)}</h2>
+        {p.decisions.map((d: any) => (
+          <article class="note">
+            <h3>{d.title[lang]}</h3>
+            <dl>
+              <dt>{t(ui.noteProblem, lang)}</dt><dd>{d.problem[lang]}</dd>
+              <dt>{t(ui.noteChoice, lang)}</dt><dd>{d.choice[lang]}</dd>
+              <dt>{t(ui.noteEffect, lang)}</dt><dd>{d.effect[lang]}</dd>
+            </dl>
+            <p class="dim"><a href={d.evidence.href} target="_blank" rel="noopener">{d.evidence.label}</a></p>
+          </article>
+        ))}
+      </section>
+    )}
+
+    <section class="wrap related" aria-labelledby="devam">
+      <h2 id="devam" class="pixel">{t(ui.related, lang)}</h2>
+      <ul>
+        {related.map((r: any) => (
+          <li><a href={href(lang, `projeler/${r.slug}/`)}><b>{r.project.title[lang]}</b><span>{r.relation[lang]}</span></a></li>
+        ))}
+        <li><a href={href(lang, 'projeler/')} data-back-to-library><b>{t(ui.allProjects, lang)}</b><span>{lang === 'tr' ? 'Arama ve filtrelerle bütün arşiv' : 'The whole archive with search and filters'}</span></a></li>
+      </ul>
+    </section>
+  </article>
+</Base>
+
+<script>
+  // Kütüphaneden gelindiyse, geri dönüşte arama ve filtreler korunsun
+  try {
+    const q = sessionStorage.getItem('kutuphane:sorgu');
+    if (q != null) document.querySelectorAll<HTMLAnchorElement>('[data-back-to-library]').forEach((a) => { const u = new URL(a.href); u.search = q; a.href = u.toString(); });
+  } catch {}
+  // Oyunu yalnız istenince yükle
+  document.querySelectorAll<HTMLElement>('[data-embed]').forEach((box) => {
+    box.querySelector('button')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = box.dataset.embed!; f.title = box.dataset.title!; f.allow = 'fullscreen; autoplay; gamepad';
+      f.setAttribute('loading', 'eager');
+      box.replaceChildren(f);
+      f.focus();
+    });
+  });
+</script>
+
+<style>
+  .p-head { padding-block: clamp(1.5rem, 4vw, 2.5rem) 1rem; }
+  .crumb { font-size: var(--step--1); margin-bottom: 0.75rem; }
+  .p-head h1 { font-size: var(--step-4); margin-bottom: 0.3em; }
+  .p-summary { font-size: var(--step-1); line-height: 1.45; max-width: 52ch; }
+  .p-stage { display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; align-items: baseline; max-width: 70ch; }
+  .p-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.2rem 0 1rem; }
+  section.wrap { padding-block: clamp(1.5rem, 4vw, 2.5rem); }
+  h2.pixel { color: var(--lamp); font-size: var(--step-2); }
+
+  .film { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: start; }
+  .film video { width: 100%; border-radius: 10px; background: #000; border: 1px solid var(--line); aspect-ratio: 540 / 960; }
+  .film-sheet img { border-radius: 10px; border: 1px solid var(--line); }
+  .film-text p { font-size: var(--step-1); line-height: 1.5; color: var(--paper); }
+  .story-grid.has-dev { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: start; }
+  .story-grid.has-dev .qa { grid-template-columns: 1fr; gap: 0.2rem; }
+  .story-grid.has-dev .qa dd { border-top: 0; padding-top: 0.15rem; padding-bottom: 0.4rem; }
+  @media (max-width: 900px) { .story-grid.has-dev { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .film { grid-template-columns: 1fr; } .film-fig { max-width: 320px; } }
+
+  .embed { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 1px solid var(--volt); background: #000; }
+  .embed img { width: 100%; height: 100%; object-fit: cover; opacity: 0.45; }
+  .embed-cta { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; padding: 1rem; }
+  .embed-cta p { margin-top: 0.6rem; color: var(--paper); }
+  .embed :global(iframe) { width: 100%; height: 100%; border: 0; display: block; }
+  .shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.8rem; }
+  .shots img { border-radius: 8px; border: 1px solid var(--line); }
+  @media (max-width: 760px) { .embed { display: none; } .play h2 { display: none; } .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .cover img { border-radius: 10px; border: 1px solid var(--line); width: 100%; }
+  .cover.is-chart img { background: #fff; padding: 0.75rem; }
+
+  .sample .prompt { color: var(--lamp); }
+  .story-head { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .story-head h2 { margin: 0; }
+  .switch-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
+  .switch-wrap p { margin: 0; font-size: var(--step--1); max-width: 30ch; }
+  .qa { display: grid; grid-template-columns: minmax(10rem, 16rem) minmax(0, 1fr); gap: 0.4rem 2rem; margin: 0; }
+  .qa dt { font-weight: 700; color: var(--lamp); padding-top: 0.9rem; border-top: 1px solid var(--line); }
+  .qa dd { margin: 0; padding-top: 0.9rem; border-top: 1px solid var(--line); max-width: 68ch; }
+  @media (max-width: 760px) { .qa { grid-template-columns: 1fr; } .qa dd { border-top: 0; padding-top: 0.2rem; } }
+  .dev { background: #0f1622; border: 1px solid #2a5f8f; border-radius: 10px; padding: clamp(1rem, 3vw, 1.75rem); }
+  .dev h3 { color: var(--volt); }
+  .dev-steps { padding-left: 1.3rem; display: grid; gap: 0.5rem; max-width: 70ch; }
+  .code-cap { margin: 0 0 0.4rem; font-family: var(--mono); font-size: 0.8rem; }
+  .dev-only { display: none; }
+  :global(html[data-view='dev']) .dev-only { display: block; }
+  :global(html[data-view='dev']) .visitor-only { display: none; }
+
+  .timeline ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; counter-reset: stop; }
+  .timeline li { border-top: 3px solid var(--lamp); padding-top: 0.8rem; }
+  .timeline img { border-radius: 8px; border: 1px solid var(--line); aspect-ratio: 16 / 10; object-fit: cover; width: 100%; margin-bottom: 0.7rem; }
+  .timeline p { font-size: 0.97rem; }
+  @media (max-width: 760px) { .timeline ol { grid-template-columns: 1fr; } }
+
+  .note { border-left: 3px solid var(--volt); padding: 0.2rem 0 0.2rem 1.2rem; margin-bottom: 1.8rem; max-width: 80ch; }
+  .note dt { font-weight: 700; color: var(--paper-dim); font-size: var(--step--1); margin-top: 0.6rem; }
+  .note dd { margin: 0.1rem 0 0; }
+  .more-media { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+  .more-media img { border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+
+  .related ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0.6rem; }
+  .related a { display: grid; gap: 0.2rem; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; height: 100%; }
+  .related a:hover { border-color: var(--lamp); color: var(--paper); }
+  .related span { color: var(--paper-dim); font-size: 0.95rem; }
+</style>

@@ -1,0 +1,60 @@
+{
+  "owner": {
+    "name": "Salih Altınışık",
+    "fullName": "Hilmi Salih Altınışık",
+    "github": "Salihefendihsa",
+    "githubUrl": "https://github.com/Salihefendihsa",
+    "role": {
+      "tr": "Yazılım geliştirici · ürün kuran öğrenci",
+      "en": "Software developer · student who builds products"
+    },
+    "intro": {
+      "tr": "Koddan film üreten bir sistem, tarayıcıda oynanan bir 3D oyun ve iş yazılımlarının arkasındaki sağlam parçalar yapıyorum.",
+      "en": "I build a system that renders films from code, a 3D game you can play in the browser, and the sturdy parts behind business software."
+    },
+    "education": {
+      "tr": "Yazılım Mühendisliği, Fırat Üniversitesi",
+      "en": "Software Engineering, Fırat University"
+    },
+    "educationSource": "Salihefendihsa/oryantasyon README: 'Fırat Üniversitesi Yazılım Mühendisliği bölümü'"
+  },
+  "categories": [
+    {
+      "id": "urunler",
+      "title": { "tr": "Ürünler ve işletme yazılımları", "en": "Products and business software" },
+      "line": { "tr": "Belirli bir kullanıcının günlük işini çözen uygulamalar.", "en": "Apps that solve someone's daily work." }
+    },
+    {
+      "id": "yapay-zeka",
+      "title": { "tr": "Yapay zekâ ve karar destek", "en": "AI and decision support" },
+      "line": { "tr": "Bir girdiyi analiz eden, öneri üreten ya da kararı kolaylaştıran işler.", "en": "Work that analyses an input, suggests something or makes a decision easier." }
+    },
+    {
+      "id": "gelistirici",
+      "title": { "tr": "Geliştirici araçları ve otomasyon", "en": "Developer tools and automation" },
+      "line": { "tr": "Kütüphaneler, kendi kendine çalışan iş akışları ve tekrar kullanılabilir araçlar.", "en": "Libraries, self-running workflows and reusable tools." }
+    },
+    {
+      "id": "tasarim-video",
+      "title": { "tr": "Tasarım, video ve 3D", "en": "Design, video and 3D" },
+      "line": { "tr": "Ekranda görülen çıktı: film, karakter, sahne ve arayüz tasarımı.", "en": "Output you can see: film, characters, scenes and interface design." }
+    },
+    {
+      "id": "egitim",
+      "title": { "tr": "Eğitim ve etkileşimli anlatımlar", "en": "Learning and interactive explainers" },
+      "line": { "tr": "Bir konuyu deneyerek anlamaya yarayan çalışmalar.", "en": "Work that helps you understand a topic by trying it." }
+    },
+    {
+      "id": "oyun-deney",
+      "title": { "tr": "Oyunlar ve deneyler", "en": "Games and experiments" },
+      "line": { "tr": "Oyunlar, tek bir mekanizmayı sınayan küçük çalışmalar ve ders alıştırmaları.", "en": "Games, small pieces that test one mechanism, and course exercises." }
+    }
+  ],
+  "stages": {
+    "yayinda": { "tr": "Yayında", "en": "Released" },
+    "calisiyor": { "tr": "Çalışıyor", "en": "Working" },
+    "gelistiriliyor": { "tr": "Geliştiriliyor", "en": "In development" },
+    "prototip": { "tr": "Prototip", "en": "Prototype" },
+    "ders": { "tr": "Ders projesi", "en": "Course project" }
+  }
+}

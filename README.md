@@ -1,0 +1,98 @@
+<a href="https://salihefendihsa.github.io/portfolyo/"><img src="docs/previews/masaustu.png" alt="Salih'in Atölyesi portfolyosunun masaüstü ana sayfası: solda ad, tek cümlelik tanıtım ve iki düğme; sağda gece çalışılan piksel atölye sahnesi ve öne çıkan Renk Dalgası projesi." width="100%"></a>
+
+# Salih'in Atölyesi
+
+Hilmi Salih Altınışık'ın kişisel portfolyosu. Gece çalışılan bir piksel atölyede her nesne gerçek bir işi açar; acelesi olan ziyaretçi için de aynı içerik sade bir proje kataloğunda durur.
+
+**[Canlı portfolyo](https://salihefendihsa.github.io/portfolyo/)** · **[Atölyeyi gez](https://salihefendihsa.github.io/portfolyo/atolye/)** · **[Bir demo dene](https://salihefendihsa.github.io/portfolyo/deney-masasi/)** · **[Proje kataloğunu aç](https://salihefendihsa.github.io/portfolyo/projeler/)**
+
+<!-- SECKI:START -->
+<!-- scripts/generate-readme.mjs üretir; elle düzenlemeyin. -->
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://salihefendihsa.github.io/portfolyo/projeler/neon-galaksi/"><img src="docs/readme/neon-galaksi.webp" alt="Neon Galaksi 3D kapak görseli: neon yazı, uzay gemisi ve parlayan halkalar." width="100%"></a><br><sub>Oynanabilir ürün</sub><br><a href="https://salihefendihsa.github.io/portfolyo/projeler/neon-galaksi/"><b>Neon Galaksi 3D</b></a><br>Telefonda ya da tarayıcıda birkaç dakikalık oyun arayan biri için, kartlarla güç toplayıp boss yendiğin ücretsiz 3D uzay savaşı.</td>
+<td width="33%" valign="top"><a href="https://salihefendihsa.github.io/portfolyo/projeler/jpeg-nicemleme/"><img src="docs/readme/jpeg-nicemleme.webp" alt="Deney masasındaki JPEG demosu: aynı görüntü orijinal, standart tabloyla ve rastgele tabloyla yan yana, altında PSNR değerleri." width="100%"></a><br><sub>Etkileşimli araç</sub><br><a href="https://salihefendihsa.github.io/portfolyo/projeler/jpeg-nicemleme/"><b>Rastgele Tablo ile JPEG Deneyi</b></a><br>JPEG'in nasıl veri attığını merak eden öğrenci için: kendi rastgele sayı üretecimle yaptığım nicemleme tablosunu standart tabloyla karşılaştıran deney.</td>
+<td width="33%" valign="top"><a href="https://salihefendihsa.github.io/portfolyo/projeler/renk-dalgasi/"><img src="docs/readme/renk-dalgasi.webp" alt="Renk Dalgası'nın on iki tema kahramanı: korsan, şövalye, firavun, şerif, samuray, astronot ve diğerleri, adlarıyla." width="100%"></a><br><sub>Görsel çalışma</sub><br><a href="https://salihefendihsa.github.io/portfolyo/projeler/renk-dalgasi/"><b>Renk Dalgası</b></a><br>Kısa video üreten biri için, hiçbir şey çizmeden Türkçe “Ya … olsaydı?” animasyon filmleri çıkaran koddan film sistemi.</td>
+</tr>
+</table>
+<!-- SECKI:END -->
+
+<details>
+<summary><b>Telefonda ve atölyede nasıl görünüyor?</b></summary>
+<br>
+<table>
+<tr>
+<td width="30%" valign="top"><a href="https://salihefendihsa.github.io/portfolyo/"><img src="docs/previews/mobil.png" alt="Telefonda ilk ekran: ad, tanıtım, iki düğme ve öne çıkan proje." width="100%"></a></td>
+<td valign="top"><a href="https://salihefendihsa.github.io/portfolyo/atolye/?nesne=kurgu"><img src="docs/previews/atolye-panel.png" alt="Atölyede kurgu monitörüne tıklanınca açılan panel: Renk Dalgası'ndan kısa film." width="100%"></a><br><sub>Kurgu monitörü kısa bir film açar; ana monitör oyunu, raftaki cihaz JPEG deneyini, evrak tepsisi belge demosunu açar.</sub></td>
+</tr>
+</table>
+</details>
+
+## Bütün projeler
+
+<!-- KATALOG:START -->
+<!-- scripts/generate-readme.mjs üretir; elle düzenlemeyin. -->
+**Ürünler ve işletme yazılımları** (2)
+
+- [Navlonix](https://salihefendihsa.github.io/portfolyo/projeler/navlonix/): Yük sahibi işletmelerle doğrulanmış sürücüleri buluşturan, işi teklif, emanet ödeme ve teslimata kadar takip eden B2B lojistik pazaryeri. _Geliştiriliyor._
+- [OrtakCüzdan](https://salihefendihsa.github.io/portfolyo/projeler/ortak-cuzdan/): Ev arkadaşlarının ortak harcamalarını kaydedip kimin kime ne kadar borçlu olduğunu otomatik hesaplayan mobil web uygulaması. _Ders projesi._
+
+**Yapay zekâ ve karar destek** (3)
+
+- [Onaylı Çok Ajanlı Çalışma Sistemi](https://salihefendihsa.github.io/portfolyo/projeler/onayli-ajan-sistemi/): Yapay zekâ ajanlarına sınırlı işler yaptıran, dış dünyaya dokunan her adımı insan onayına bekleten çalışma sistemi. _Geliştiriliyor._
+- [Akışlı LLM Sohbet Sunucusu](https://salihefendihsa.github.io/portfolyo/projeler/llm-sohbet/): OpenAI uyumlu herhangi bir modelle çok turlu, akışlı sohbet sunan; araç çağırma ve istem enjeksiyonu korumasıyla .NET arka ucu. _Ders projesi._
+- [Geometrik Şekil Sınıflandırıcı](https://salihefendihsa.github.io/portfolyo/projeler/sekil-siniflandirici/): Daire, üçgen ve kareyi görüntü işleme özellikleri ve ML.NET ile ayırt eden sınıflandırıcı. _Ders projesi._
+
+**Geliştirici araçları ve otomasyon** (2)
+
+- [Yerel Belge Çıkarıcı](https://salihefendihsa.github.io/portfolyo/projeler/yerel-belge-cikarici/): .NET uygulaması geliştiren biri için, PDF ve görsellerden metni dışarı göndermeden, sınırlı ve açık sonuçlu biçimde çıkaran kütüphane. _Çalışıyor._
+- [Kendini Güncelleyen GitHub Profili](https://salihefendihsa.github.io/portfolyo/projeler/profil-uretici/): Ziyaretçisine güncel ve doğrulanabilir bir tablo göstermek isteyen geliştirici için, profil sayfasını saatlik olarak veriden yeniden üreten otomasyon. _Çalışıyor._
+
+**Tasarım, video ve 3D** (2)
+
+- [Renk Dalgası](https://salihefendihsa.github.io/portfolyo/projeler/renk-dalgasi/): Kısa video üreten biri için, hiçbir şey çizmeden Türkçe “Ya … olsaydı?” animasyon filmleri çıkaran koddan film sistemi. _Çalışıyor._
+- [Web Tasarımı Laboratuvarı](https://salihefendihsa.github.io/portfolyo/projeler/web-tasarim-laboratuvari/): Web tasarımı dersinde tasarım belirteçleri, akışkan yazı boyutu, üç kırılım noktası ve tema geçişiyle kurduğum kişisel sayfa ve arayüz kiti. _Ders projesi._
+
+**Eğitim ve etkileşimli anlatımlar** (2)
+
+- [Rastgele Tablo ile JPEG Deneyi](https://salihefendihsa.github.io/portfolyo/projeler/jpeg-nicemleme/): JPEG'in nasıl veri attığını merak eden öğrenci için: kendi rastgele sayı üretecimle yaptığım nicemleme tablosunu standart tabloyla karşılaştıran deney. _Ders projesi._
+- [Antivirüs Simülatörü](https://salihefendihsa.github.io/portfolyo/projeler/antivirus-simulatoru/): İmza ve SHA-256 özetiyle tarama, karantina ve iptal edilebilir eşzamansız taramayı öğretmek için yapılmış eğitim simülatörü. _Ders projesi._
+
+**Oyunlar ve deneyler** (3)
+
+- [Neon Galaksi 3D](https://salihefendihsa.github.io/portfolyo/projeler/neon-galaksi/): Telefonda ya da tarayıcıda birkaç dakikalık oyun arayan biri için, kartlarla güç toplayıp boss yendiğin ücretsiz 3D uzay savaşı. _Yayında._
+- [Paralel Çok Dilli Çevirmen](https://salihefendihsa.github.io/portfolyo/projeler/coklu-cevirmen/): Bir metni sekiz dile aynı anda çeviren, önbellek ve geçmiş tutan WPF masaüstü uygulaması. _Ders projesi._
+- [İlk C# Oyunları (2024)](https://salihefendihsa.github.io/portfolyo/projeler/ntp-alistirmalari/): Nesne tabanlı programlama dersinde yazdığım ilk küçük oyunlar: mayın tarlası, zıplayan kuş ve iki kişilik yarış. _Ders projesi._
+<!-- KATALOG:END -->
+
+## Yeni proje nasıl eklenir?
+
+1. Görselleri `public/media/<slug>/` altına koy (WebP, en fazla ~1600 px genişlik).
+2. `catalog/projects.json` dosyasına bir kayıt ekle. Ana kategori, teknoloji etiketleri, aşama, önizleme, ilgili işler ve atölyedeki yer (`workshop`) bu tek kayıttan yönetilir. Kaynak kodu özel olan projede `"private": true` yaz ve depo adını ya da bağlantısını ekleme.
+3. `npm run validate` şemayı, dosya yollarını ve bağlantıları denetler.
+4. `npm run readme` bu README'deki seçkiyi ve kataloğu yeniler; `npm run previews` ekran görüntülerini çalışan siteden yeniden çeker.
+5. `main` dalına gönderince GitHub Actions derler, denetler ve yayımlar.
+
+Bir projeyi yayından kaldırmak için `"status": "hidden"` yeterli: filtre sayıları, ilgili proje önerileri, atölye nesneleri ve README seçkisi kendiliğinden güncellenir.
+
+`npm run scan` herkese açık depoları tarar ve yeni bulduklarını yayına değil, `catalog/review-queue.json` inceleme listesine ekler. Editoryal metinlere dokunmaz; iki kez çalıştırmak kopya oluşturmaz; yeniden adlandırılan depoyu kimliğinden tanır; kaybolan depoyu ve (`npm run scan -- --links` ile) kırık demo bağlantısını raporlar.
+
+## Komutlar
+
+| Komut | Ne yapar |
+|---|---|
+| `npm run dev` | Geliştirme sunucusu: `http://localhost:4321/portfolyo/` |
+| `npm run build` | Kataloğu doğrular, siteyi derler, çıktıda kırık yol ve özel bilgi sızıntısı arar |
+| `npm test` | Ziyaretçi testleri: 390, 768 ve 1440 px'te atölye, arama, filtre, geri dönüş, doğrudan adres, hareketi azalt ve CV yazdırma |
+| `npm run previews` | Masaüstü ve mobil önizlemeleri ve paylaşım kapağını (`public/og.png`) yeniden üretir |
+| `npm run readme` | README seçkisini ve kataloğunu katalogdan yeniler |
+| `npm run scan` | Herkese açık depoları inceleme listesine tarar |
+
+## Yapı
+
+- **Astro + TypeScript**, tamamen statik. Her proje kendi adresinde: `/projeler/<slug>/`, İngilizcesi `/en/projeler/<slug>/`.
+- **Atölye** el yapımı bir SVG piksel sahnesi; oyun motoru yok. Nesneler gerçek bağlantılar olduğu için fare, dokunma, klavye ve JavaScript kapalıyken de çalışır.
+- **Tek kaynak:** `catalog/projects.json` (şema: `src/lib/schema.mjs`). Atölye, klasik sayfalar, CV ve bu README aynı katalogdan beslenir.
+- **Gizlilik:** Özel depoların envanteri ve onay bekleyen tanıtım taslakları bu depoda tutulmaz. Derleme ve yayın için özel depo okuma yetkisi gerekmez.
+
+Kod MIT lisanslıdır. Proje görselleri ve metinleri Hilmi Salih Altınışık'a aittir.

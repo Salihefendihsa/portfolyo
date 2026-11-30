@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, t, type Lang } from '../lib/i18n';
+import { href, asset, decisions } from '../lib/data';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang} path="notlar/" title={t(ui.notesTitle, lang)} current="projects" description={t(ui.notesIntro, lang)}>
+  <section class="narrow notes">
+    <h1 class="pixel">{t(ui.notesTitle, lang)}</h1>
+    <p class="dim">{t(ui.notesIntro, lang)}</p>
+    {decisions.map((d) => (
+      <article class="note" id={d.id}>
+        <p class="from"><a href={href(lang, `projeler/${d.project.slug}/`)}>{d.project.title[lang]}</a></p>
+        <h2>{d.title[lang]}</h2>
+        {d.img && <img src={asset(d.img)} alt="" loading="lazy" class={d.img.includes('karsilastirma') ? 'light' : ''} />}
+        <dl>
+          <dt>{t(ui.noteProblem, lang)}</dt><dd>{d.problem[lang]}</dd>
+          <dt>{t(ui.noteChoice, lang)}</dt><dd>{d.choice[lang]}</dd>
+          <dt>{t(ui.noteEffect, lang)}</dt><dd>{d.effect[lang]}</dd>
+        </dl>
+        <p class="dim">{lang === 'tr' ? 'Kanıt' : 'Evidence'}: <a href={d.evidence.href} target="_blank" rel="noopener">{d.evidence.label}</a></p>
+      </article>
+    ))}
+  </section>
+</Base>
+<style>
+  .notes { padding-block: clamp(1.5rem, 4vw, 2.5rem) 3rem; }
+  .notes h1 { font-size: var(--step-3); }
+  .note { border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 2rem; }
+  .from { font-size: var(--step--1); margin-bottom: 0.3rem; }
+  .note h2 { font-size: var(--step-2); }
+  .note img { border-radius: 8px; border: 1px solid var(--line); margin: 0.5rem 0 1rem; }
+  .note img.light { background: #fff; padding: 0.5rem; }
+  dt { font-weight: 700; color: var(--lamp); margin-top: 0.8rem; }
+  dd { margin: 0.2rem 0 0; }
+</style>

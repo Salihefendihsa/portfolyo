@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import { ui, t, type Lang } from '../lib/i18n';
+import { href, asset, site } from '../lib/data';
+
+interface Props {
+  lang: Lang;
+  path: string; // dil önekisiz sayfa yolu, ör. "projeler/renk-dalgasi/"
+  title?: string;
+  description?: string;
+  image?: string; // media/... ya da og.png
+  current?: 'workshop' | 'projects' | 'lab' | 'about';
+  bodyClass?: string;
+}
+const { lang, path, title, description, image = 'og.png', current, bodyClass } = Astro.props;
+const other: Lang = lang === 'tr' ? 'en' : 'tr';
+const siteTitle = t(ui.siteTitle, lang);
+const fullTitle = title ? `${title} · ${siteTitle}` : `${site.owner.name} · ${siteTitle}`;
+const desc = description ?? site.owner.intro[lang];
+const canonical = new URL(href(lang, path), Astro.site).toString();
+const ogImage = new URL(asset(image.endsWith('.svg') ? 'og.png' : image), Astro.site).toString();
+const nav = [
+  { id: 'workshop', path: 'atolye/', label: ui.nav.workshop },
+  { id: 'projects', path: 'projeler/', label: ui.nav.projects },
+  { id: 'lab', path: 'deney-masasi/', label: ui.nav.lab },
+  { id: 'about', path: 'hakkimda/', label: ui.nav.about },
+] as const;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="tr" href={new URL(href('tr', path), Astro.site).toString()} />
+    <link rel="alternate" hreflang="en" href={new URL(href('en', path), Astro.site).toString()} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === 'tr' ? 'tr_TR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#17141f" />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#icerik">{t(ui.skip, lang)}</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href={href(lang)}>{lang === 'tr' ? <>Salih<span>'</span>in Atölyesi</> : <>Salih<span>'</span>s Workshop</>}</a>
+        <nav class="nav" aria-label={lang === 'tr' ? 'Ana menü' : 'Main menu'}>
+          {nav.map((n) => (
+            <a href={href(lang, n.path)} aria-current={current === n.id ? 'page' : undefined}>{n.label[lang]}</a>
+          ))}
+        </nav>
+        <a class="lang" href={href(other, path)} hreflang={other} lang={other} data-lang-switch aria-label={t(ui.langSwitchLabel, lang)}>{t(ui.langSwitch, lang)}</a>
+      </div>
+    </header>
+    <main id="icerik" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site">
+      <div class="wrap">
+        <span>{site.owner.fullName} · <a href={site.owner.githubUrl}>GitHub</a></span>
+        <span>{t(ui.footer, lang)} <a href="https://github.com/Salihefendihsa/portfolyo">{t(ui.sourceOfSite, lang)}</a></span>
+      </div>
+    </footer>
+    <script>
+      // Dil değişiminde açık sorgu ve çapa korunsun (aynı proje, aynı filtre, aynı bölüm)
+      const sw = document.querySelector<HTMLAnchorElement>('[data-lang-switch]');
+      if (sw) {
+        const sync = () => { const u = new URL(sw.href); u.search = location.search; u.hash = location.hash; sw.href = u.toString(); };
+        sync();
+        addEventListener('hashchange', sync);
+        addEventListener('urlchange', sync);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,74 @@
+---
+// Yazdırılabilir tek sayfalık CV: yalnız katalogdaki doğrulanmış içerik kullanılır.
+import Base from '../layouts/Base.astro';
+import { ui, t, type Lang } from '../lib/i18n';
+import { site, projects, featured, stageLabel } from '../lib/data';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const T = (tr: string, en: string) => (lang === 'tr' ? tr : en);
+const others = projects.filter((p) => p.featured == null && p.stage !== 'ders');
+const course = projects.filter((p) => p.stage === 'ders' && p.featured == null);
+const tech = [...new Set(projects.flatMap((p) => p.tags))].filter((x) => !/^(Oyun|Otomasyon|Test|Yapay zekâ|Yapay zekâ ajanları|Güvenlik|Görüntü sıkıştırma|Konsol|Mobil web)$/.test(x)).sort((a, b) => a.localeCompare(b, 'tr'));
+const siteUrl = 'salihefendihsa.github.io/portfolyo';
+---
+<Base lang={lang} path="cv/" title={t(ui.cv, lang)} current="about" bodyClass="cv-page">
+  <div class="cv-tools narrow"><button class="btn" type="button" onclick="window.print()">{t(ui.printCv, lang)}</button></div>
+  <article class="cv">
+    <header>
+      <h1>{site.owner.fullName}</h1>
+      <p>{site.owner.role[lang]}</p>
+      <p class="links">github.com/{site.owner.github} · {siteUrl}</p>
+    </header>
+    <section>
+      <h2>{t(ui.selectedProjects, lang)}</h2>
+      {featured.map((p) => (
+        <div class="item">
+          <h3>{p.title[lang]} <span>{stageLabel(p.stage, lang)} · {p.year}</span></h3>
+          <p>{p.summary[lang]}</p>
+          <p class="sub">{p.story.contribution[lang].split('. ')[0].replace(/\.$/, '')}.</p>
+        </div>
+      ))}
+    </section>
+    <section>
+      <h2>{T('Diğer ürünler ve araçlar', 'Other products and tools')}</h2>
+      <ul>{others.map((p) => <li><b>{p.title[lang]}</b> ({stageLabel(p.stage, lang)}{p.private ? `, ${lang === 'tr' ? 'kaynak kodu özel' : 'private source'}` : ''}): {p.summary[lang]}</li>)}</ul>
+    </section>
+    <section class="two">
+      <div>
+        <h2>{t(ui.education, lang)}</h2>
+        <p>{site.owner.education[lang]}</p>
+        <p class="sub">{T('Ders projeleri', 'Course projects')}: {course.map((p) => p.title[lang]).join(', ')}</p>
+      </div>
+      <div>
+        <h2>{t(ui.skills, lang)}</h2>
+        <p>{tech.join(', ')}</p>
+      </div>
+    </section>
+  </article>
+</Base>
+<style>
+  .cv-tools { padding-top: 1.5rem; }
+  .cv { width: min(820px, calc(100% - 2 * var(--gutter))); margin: 1rem auto 3rem; background: #fbf7ee; color: #1d1a22; padding: clamp(1.25rem, 4vw, 2.75rem); border-radius: 6px; font-size: 0.95rem; line-height: 1.5; }
+  .cv h1 { font-size: 1.9rem; margin-bottom: 0.1rem; font-family: var(--pixel); font-weight: 400; }
+  .cv header p { margin: 0; }
+  .cv .links { color: #5b5361; margin-top: 0.2rem; }
+  .cv h2 { font-size: 1.05rem; border-bottom: 2px solid #c98535; padding-bottom: 0.2rem; margin: 1.3rem 0 0.6rem; }
+  .cv h3 { font-size: 1rem; margin: 0 0 0.1rem; }
+  .cv h3 span { font-weight: 400; color: #5b5361; font-size: 0.88rem; }
+  .cv .item { margin-bottom: 0.7rem; }
+  .cv p { margin: 0 0 0.25rem; max-width: none; }
+  .cv .sub { color: #4b4451; font-size: 0.9rem; }
+  .cv ul { padding-left: 1.1rem; margin: 0; }
+  .cv li { margin-bottom: 0.25rem; }
+  .cv .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 640px) { .cv .two { grid-template-columns: 1fr; } }
+  @media print {
+    @page { size: A4; margin: 10mm 12mm; }
+    :global(body.cv-page) { background: #fff; }
+    :global(body.cv-page .top), :global(body.cv-page footer.site), :global(body.cv-page .skip), .cv-tools { display: none !important; }
+    .cv { width: 100%; margin: 0; padding: 0; background: #fff; font-size: 9pt; line-height: 1.38; border-radius: 0; }
+    .cv h1 { font-size: 18pt; }
+    .cv .item { margin-bottom: 0.4rem; }
+    .cv h2 { margin-top: 0.6rem; margin-bottom: 0.35rem; font-size: 10.5pt; }
+  }
+</style>

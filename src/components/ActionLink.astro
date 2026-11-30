@@ -1,0 +1,12 @@
+---
+// Projenin ana eylemi: dış bağlantı yeni sekmede ve ekran okuyucuya söylenerek açılır.
+import { ui, t, type Lang } from '../lib/i18n';
+import { href } from '../lib/data';
+interface Props { lang: Lang; action: any; small?: boolean; variant?: string }
+const { lang, action, small = false, variant } = Astro.props;
+const external = /^https?:\/\//.test(action.href);
+const cls = ['btn', small ? 'small' : '', variant ?? (action.type === 'play' || action.type === 'live' ? 'live' : '')].join(' ');
+---
+<a class={cls} href={href(lang, action.href)} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+  {action.label[lang]}{external && <span class="visually-hidden"> ({t(ui.openInNewTab, lang)})</span>}
+</a>

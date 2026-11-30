@@ -1,0 +1,27 @@
+{
+  "name": "portfolyo",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Salih'in Atölyesi — Hilmi Salih Altınışık'ın kişisel portfolyosu",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/validate-catalog.mjs && astro build && node scripts/check-dist.mjs",
+    "preview": "astro preview",
+    "validate": "node scripts/validate-catalog.mjs",
+    "scan": "node scripts/scan-repos.mjs",
+    "readme": "node scripts/generate-readme.mjs",
+    "previews": "node scripts/previews.mjs",
+    "test": "node scripts/visitor-tests.mjs"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible-next": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@fontsource/tiny5": "5.3.0",
+    "astro": "5.18.2"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1",
+    "zod": "3.25.76"
+  }
+}

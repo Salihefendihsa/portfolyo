@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import Compare from '../components/Compare.astro';
+import { ui, t, type Lang } from '../lib/i18n';
+import { href, asset, galleryItems } from '../lib/data';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const items = galleryItems(lang);
+const T = (tr: string, en: string) => (lang === 'tr' ? tr : en);
+const kindLabel = (k: string) => (k === 'video' ? T('Video', 'Video') : k === 'compare' ? T('Eskiz ve son hâl', 'Sketch and final') : T('Görsel', 'Image'));
+---
+<Base lang={lang} path="galeri/" title={t(ui.galleryTitle, lang)} current="workshop" description={t(ui.galleryIntro, lang)}>
+  <section class="wrap gal" data-gallery>
+    <h1 class="pixel">{t(ui.galleryTitle, lang)}</h1>
+    <p class="dim">{t(ui.galleryIntro, lang)}</p>
+
+    <div class="stage-area">
+      {items.map((it, i) => (
+        <figure class="big" id={it.id} data-item={it.id} hidden={i !== 0}>
+          <div class="frame">
+            {it.kind === 'video' && (
+              <video controls muted playsinline preload="none" poster={asset(it.poster)} width={it.w} height={it.h}>{it.webm && <source src={asset(it.webm)} type="video/webm" />}<source src={asset(it.src)} type="video/mp4" /></video>
+            )}
+            {it.kind === 'compare' && <Compare lang={lang} sketch={it.sketch} id={`cmp-${it.id}`} />}
+            {it.kind === 'image' && <img src={asset(it.src)} alt={it.alt} width={it.w} height={it.h} loading={i === 0 ? 'eager' : 'lazy'} />}
+          </div>
+          <figcaption>
+            <p class="what">{it.caption}</p>
+            <p class="dim">
+              {kindLabel(it.kind)}{it.duration && <> · {it.duration}, {t(ui.silent, lang)}</>} ·
+              <a href={href(lang, `projeler/${it.project.slug}/`)}>{it.project.title[lang]}</a>
+            </p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="strip" role="listbox" aria-label={T('Galerideki işler', 'Works in the gallery')} tabindex="0" data-strip>
+      {items.map((it, i) => (
+        <button type="button" role="option" aria-selected={i === 0 ? 'true' : 'false'} data-pick={it.id} tabindex="-1">
+          <img src={asset(it.kind === 'video' ? it.poster : it.src)} alt="" loading="lazy" />
+          <span class="visually-hidden">{it.project.title[lang]}: {it.caption}</span>
+          {it.kind === 'video' && <span class="badge">▶ {it.duration}</span>}
+        </button>
+      ))}
+    </div>
+    <p class="dim small">{T('Şeritte ok tuşlarıyla gezinebilirsin.', 'Use the arrow keys to move through the strip.')}</p>
+  </section>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-gallery]')!;
+  const picks = [...root.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+  const strip = root.querySelector<HTMLElement>('[data-strip]')!;
+  let index = 0;
+  function show(i: number, focus = false) {
+    index = (i + picks.length) % picks.length;
+    const id = picks[index].dataset.pick!;
+    root.querySelectorAll<HTMLElement>('[data-item]').forEach((f) => {
+      const on = f.dataset.item === id; f.hidden = !on;
+      if (!on) f.querySelectorAll('video').forEach((v) => v.pause());
+    });
+    picks.forEach((b, j) => b.setAttribute('aria-selected', String(j === index)));
+    strip.setAttribute('aria-activedescendant', '');
+    picks[index].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (focus) picks[index].focus();
+    const u = new URL(location.href); u.searchParams.set('is', id); history.replaceState(null, '', u);
+    dispatchEvent(new Event('urlchange'));
+  }
+  picks.forEach((b, i) => b.addEventListener('click', () => show(i)));
+  root.addEventListener('keydown', (e) => {
+    if (!(e.target instanceof HTMLElement) || !e.target.closest('[data-strip]')) return;
+    if (e.key === 'ArrowRight') { show(index + 1, true); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { show(index - 1, true); e.preventDefault(); }
+  });
+  strip.addEventListener('focus', () => picks[index].focus());
+  const start = new URLSearchParams(location.search).get('is');
+  const at = picks.findIndex((b) => b.dataset.pick === start);
+  if (at > 0) show(at);
+</script>
+
+<style>
+  .gal { padding-block: clamp(1.5rem, 4vw, 2.5rem) 3rem; }
+  .gal h1 { font-size: var(--step-3); }
+  .stage-area { margin-top: 1rem; }
+  .big { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 22rem); gap: 1.5rem; align-items: start; }
+  .big[hidden] { display: none; }
+  .frame { display: grid; place-items: center; background: #0d0b12; border: 1px solid var(--line); border-radius: 12px; min-height: min(62vh, 560px); padding: 0.75rem; }
+  .frame img, .frame video { max-height: min(62vh, 560px); width: auto; max-width: 100%; border-radius: 6px; }
+  .frame video { aspect-ratio: 540 / 960; }
+  .what { font-size: var(--step-1); line-height: 1.45; }
+  @media (max-width: 860px) { .big { grid-template-columns: 1fr; } .frame { min-height: 0; } }
+  .strip { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.75rem 2px; margin-top: 1rem; scroll-snap-type: x mandatory; }
+  .strip button { position: relative; flex: none; width: 7.5rem; height: 5rem; padding: 0; border-radius: 6px; overflow: hidden; border: 2px solid var(--line); background: #0d0b12; cursor: pointer; scroll-snap-align: start; }
+  .strip button[aria-selected='true'] { border-color: var(--lamp); }
+  .strip img { width: 100%; height: 100%; object-fit: cover; }
+  .badge { position: absolute; left: 4px; bottom: 4px; font-size: 0.72rem; background: #17141fdd; padding: 0 0.35rem; border-radius: 3px; color: var(--paper); }
+  .small { font-size: var(--step--1); }
+</style>

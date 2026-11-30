@@ -1,0 +1,209 @@
+---
+// Salih'in Atölyesi — elle yerleştirilmiş 240×135'lik piksel ızgarası. Görsel SVG'dir; tıklanabilir nesneler
+// SVG'nin üstünde gerçek <a> öğeleridir (fare, dokunma, klavye ve JS'siz çalışma aynı öğeyle sağlanır).
+import { type Lang } from '../lib/i18n';
+import { href, workshopObject } from '../lib/data';
+
+interface Props { lang: Lang; interactive?: boolean; id?: string; list?: boolean; }
+const { lang, interactive = false, id = 'sahne', list = true } = Astro.props;
+
+const W = 240, H = 135;
+type R = [number, number, number, number, string];
+const r = (list: R[]) => list.map(([x, y, w, h, f]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`).join('');
+
+const neon = workshopObject('monitor');
+const film = workshopObject('kurgu');
+const sketch = workshopObject('eskiz');
+const device = workshopObject('cihaz');
+const tray = workshopObject('tepsi');
+
+const T = (tr: string, en: string) => (lang === 'tr' ? tr : en);
+// Her nesne: yer (ızgara birimi), ad ve ne açacağı. Proje yayından kalkarsa nesne de kalkar.
+const objects = [
+  neon && { key: 'monitor', x: 58, y: 42, w: 56, h: 40, name: T('Ana monitör', 'Main monitor'), opens: T(`${neon.title.tr}: oyna`, `${neon.title.en}: play`), page: `projeler/${neon.slug}/` },
+  film && { key: 'kurgu', x: 116, y: 46, w: 52, h: 36, name: T('Kurgu monitörü', 'Editing monitor'), opens: T(`${film.title.tr}: kısa filmi izle`, `${film.title.en}: watch the short`), page: `projeler/${film.slug}/#film` },
+  sketch && { key: 'eskiz', x: 168, y: 80, w: 30, h: 10, name: T('Eskiz defteri', 'Sketchbook'), opens: T('Karakter kartından filme', 'From character card to film'), page: `projeler/${sketch.slug}/#eskiz` },
+  device && { key: 'cihaz', x: 194, y: 14, w: 22, h: 16, name: T('Raftaki cihaz', 'Device on the shelf'), opens: T('JPEG deneyini çalıştır', 'Run the JPEG experiment'), page: `deney-masasi/#jpeg` },
+  tray && { key: 'tepsi', x: 199, y: 70, w: 22, h: 12, name: T('Evrak tepsisi', 'Paper tray'), opens: T('Belge çıkarıcıyı örnek dosyalarla dene', 'Try the document extractor with sample files'), page: `deney-masasi/#belge` },
+  { key: 'cekmece', x: 178, y: 90, w: 40, h: 40, name: T('Dosya çekmecesi', 'File drawer'), opens: T('Bütün projeler, aranabilir arşiv', 'Every project, searchable archive'), page: 'projeler/' },
+  { key: 'kartvizit', x: 132, y: 83, w: 16, h: 7, name: T('Kartvizit', 'Business card'), opens: T('İletişim ve tek sayfalık CV', 'Contact and one-page CV'), page: 'hakkimda/' },
+  { key: 'anahtar', x: 100, y: 82, w: 18, h: 8, name: T('Ziyaretçi / Geliştirici anahtarı', 'Visitor / Developer switch'), opens: T('Bir projenin nasıl yapıldığını göster', 'Show how a project is built'), page: `projeler/${film?.slug ?? 'renk-dalgasi'}/?gorunum=gelistirici#nasil` },
+].filter(Boolean) as { key: string; x: number; y: number; w: number; h: number; name: string; opens: string; page: string }[];
+
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
+
+// --- Piksel boyama ---
+const wall = r([
+  [0, 0, 240, 96, '#1f1a29'],
+  ...Array.from({ length: 12 }, (_, i): R => [0, 8 + i * 8, 240, 1, '#241e30']),
+  [0, 94, 240, 2, '#2b2436'],
+]);
+const floor = r([
+  [0, 96, 240, 39, '#2a1f19'],
+  ...Array.from({ length: 5 }, (_, i): R => [0, 100 + i * 8, 240, 1, '#33261e']),
+  [12, 104, 1, 8, '#33261e'], [70, 112, 1, 8, '#33261e'], [132, 104, 1, 8, '#33261e'], [96, 120, 1, 8, '#33261e'], [160, 128, 1, 7, '#33261e'],
+]);
+// Pencere: gece, ay ve uzakta şehir ışıkları
+const windowPx = r([
+  [10, 10, 44, 38, '#3a3046'], [12, 12, 40, 34, '#141b33'], [12, 36, 40, 10, '#10152a'],
+  [40, 16, 6, 6, '#e8e2c8'], [41, 15, 4, 1, '#e8e2c8'], [39, 17, 1, 4, '#e8e2c8'], [42, 17, 3, 3, '#141b33'],
+  [16, 15, 1, 1, '#9fb4ff'], [26, 20, 1, 1, '#c9d4ff'], [33, 13, 1, 1, '#9fb4ff'], [21, 26, 1, 1, '#c9d4ff'], [48, 28, 1, 1, '#9fb4ff'],
+  [12, 38, 6, 8, '#1a2036'], [19, 35, 5, 11, '#1a2036'], [25, 39, 7, 7, '#1a2036'], [33, 33, 4, 13, '#1a2036'], [38, 37, 8, 9, '#1a2036'], [47, 40, 5, 6, '#1a2036'],
+  [14, 40, 1, 1, '#f0a84a'], [21, 37, 1, 1, '#f0a84a'], [27, 41, 1, 1, '#5ab4ff'], [34, 36, 1, 1, '#f0a84a'], [35, 40, 1, 1, '#f0a84a'], [41, 39, 1, 1, '#5ab4ff'], [49, 42, 1, 1, '#f0a84a'],
+  [31, 12, 2, 34, '#3a3046'], [12, 28, 40, 1, '#3a3046'],
+]);
+// Mantar pano: ürün kararları, eskizler
+const board = r([
+  [66, 10, 44, 28, '#5a4230'], [67, 11, 42, 26, '#7a5a3e'],
+  [70, 14, 10, 9, '#ece3cf'], [72, 16, 6, 1, '#7d7464'], [72, 18, 5, 1, '#7d7464'], [72, 20, 6, 1, '#7d7464'], [74, 13, 2, 2, '#d9534f'],
+  [84, 13, 12, 10, '#f3d58a'], [86, 15, 8, 1, '#7d6a3a'], [86, 17, 6, 1, '#7d6a3a'], [86, 19, 7, 1, '#7d6a3a'], [89, 12, 2, 2, '#5ab4ff'],
+  [99, 15, 8, 12, '#ece3cf'], [100, 17, 6, 6, '#c9b9e6'], [101, 18, 4, 4, '#7b5aa6'], [102, 16, 2, 1, '#ffffff'], [102, 14, 2, 2, '#d9534f'],
+  [72, 26, 14, 8, '#cfe3d4'], [74, 28, 3, 3, '#3f7a52'], [78, 28, 6, 1, '#3f5a48'], [78, 30, 5, 1, '#3f5a48'], [78, 25, 2, 2, '#f0a84a'],
+  [90, 27, 6, 7, '#ece3cf'], [91, 29, 4, 1, '#7d7464'], [91, 31, 3, 1, '#7d7464'],
+]);
+// Raf: kitaplar, bitki ve cihaz
+const shelf = r([
+  [150, 30, 76, 3, '#5a4230'], [152, 33, 2, 4, '#4a3526'], [222, 33, 2, 4, '#4a3526'],
+  [154, 18, 4, 12, '#7b5aa6'], [158, 20, 4, 10, '#3f7a8a'], [162, 17, 3, 13, '#c96f4a'], [165, 21, 5, 9, '#d8c27a'], [171, 19, 3, 11, '#4a6fb0'],
+  [178, 24, 9, 6, '#6b4e3a'], [177, 22, 11, 2, '#4f8a5b'], [179, 18, 2, 4, '#4f8a5b'], [183, 16, 2, 6, '#5fa06b'], [186, 19, 2, 3, '#4f8a5b'],
+  // cihaz: küçük sıkıştırma kutusu, ekranında 8×8 bloklar
+  [196, 16, 18, 14, '#2f3a4a'], [197, 17, 16, 12, '#394658'], [198, 18, 10, 8, '#0f1622'],
+  [198, 18, 2, 2, '#5ab4ff'], [202, 18, 2, 2, '#5ab4ff'], [200, 20, 2, 2, '#5ab4ff'], [204, 20, 2, 2, '#5ab4ff'], [198, 22, 2, 2, '#5ab4ff'], [202, 22, 2, 2, '#5ab4ff'], [200, 24, 2, 2, '#2a5f8f'], [206, 18, 2, 2, '#2a5f8f'], [206, 22, 2, 2, '#2a5f8f'], [204, 24, 2, 2, '#5ab4ff'],
+  [209, 19, 3, 3, '#f0a84a'], [210, 20, 1, 1, '#2f3a4a'], [209, 24, 3, 1, '#8b97a8'], [209, 26, 3, 1, '#8b97a8'],
+  [216, 22, 6, 8, '#a5a08f'], [217, 23, 4, 3, '#efe6d4'],
+]);
+// Masa
+const desk = r([
+  [18, 82, 204, 4, '#6b4a33'], [18, 86, 204, 2, '#4c3424'],
+  [22, 88, 4, 40, '#4c3424'], [166, 88, 4, 40, '#4c3424'],
+]);
+// Lamba (sol)
+const lamp = r([
+  [26, 79, 14, 3, '#3b3340'], [31, 60, 2, 19, '#55495e'], [32, 58, 12, 2, '#55495e'], [42, 56, 2, 4, '#55495e'],
+  [38, 54, 12, 6, '#f0a84a'], [37, 60, 14, 2, '#c98535'], [40, 62, 8, 1, '#fff1c9'],
+]);
+// Ana monitör: Neon Galaksi'nin küçük piksel yorumu
+const monitor = r([
+  [60, 44, 52, 34, '#2b2633'], [62, 46, 48, 30, '#07070f'],
+  [64, 48, 1, 1, '#c9d4ff'], [74, 52, 1, 1, '#9fb4ff'], [96, 49, 1, 1, '#c9d4ff'], [104, 58, 1, 1, '#9fb4ff'], [68, 66, 1, 1, '#c9d4ff'], [100, 70, 1, 1, '#c9d4ff'],
+  [80, 54, 12, 12, '#1a2a5a'], [82, 52, 8, 1, '#1a2a5a'], [84, 56, 4, 4, '#d8e6ff'],
+  [83, 64, 6, 3, '#5ab4ff'], [79, 66, 14, 2, '#bde4ff'], [77, 67, 3, 2, '#e07ad8'], [92, 67, 3, 2, '#e07ad8'], [85, 69, 2, 2, '#e07ad8'],
+  [84, 70, 4, 1, '#ff6ad5'], [85, 71, 2, 2, '#ffd27a'],
+  [96, 60, 3, 3, '#ff6a6a'], [70, 58, 3, 3, '#ff6a6a'],
+  [64, 48, 10, 2, '#5ab4ff'], [100, 48, 8, 2, '#e07ad8'],
+  [82, 78, 8, 3, '#2b2633'], [76, 81, 20, 1, '#3a3442'],
+]);
+// Kurgu monitörü: dikey kare + zaman çizelgesi
+const editMon = r([
+  [118, 48, 48, 30, '#2b2633'], [120, 50, 44, 26, '#141019'],
+  [122, 52, 10, 17, '#6aa0c8'], [122, 62, 10, 7, '#7a5236'], [124, 56, 6, 7, '#7b5aa6'], [124, 55, 6, 2, '#ffffff'], [125, 58, 1, 1, '#ffffff'], [128, 58, 1, 1, '#ffffff'], [125, 61, 4, 1, '#6b4a33'],
+  [134, 52, 28, 2, '#2b2633'], [134, 55, 20, 1, '#5a5266'], [134, 57, 16, 1, '#5a5266'],
+  [122, 70, 40, 2, '#3a3442'], [122, 72, 8, 2, '#f0a84a'], [131, 72, 12, 2, '#7b5aa6'], [144, 72, 6, 2, '#5ab4ff'], [151, 72, 11, 2, '#4f8a5b'],
+  [122, 74, 14, 1, '#c96f4a'], [138, 74, 18, 1, '#c96f4a'],
+  [140, 78, 6, 3, '#2b2633'], [134, 81, 18, 1, '#3a3442'],
+]);
+// Klavye, kupa
+const deskTop = r([
+  [66, 81, 26, 1, '#3a3442'],
+  [158, 76, 6, 6, '#c96f4a'], [164, 77, 2, 3, '#c96f4a'], [159, 75, 4, 1, '#5a3a2a'],
+]);
+// Eskiz defteri (açık)
+const sketchbook = r([
+  [168, 81, 28, 1, '#d9cdb4'], [168, 82, 13, 3, '#efe6d4'], [182, 82, 14, 3, '#efe6d4'], [181, 81, 1, 4, '#9a8f7a'],
+  [170, 83, 4, 1, '#7b5aa6'], [175, 83, 3, 1, '#7d7464'], [184, 83, 3, 1, '#7b5aa6'], [188, 83, 6, 1, '#7d7464'], [171, 84, 6, 1, '#7d7464'], [185, 84, 8, 1, '#7d7464'],
+]);
+// Evrak tepsisi
+const trayPx = r([
+  [200, 76, 20, 6, '#55495e'], [201, 72, 17, 4, '#efe6d4'], [202, 71, 15, 1, '#d9cdb4'], [203, 73, 6, 1, '#c96f4a'], [210, 73, 6, 1, '#9a8f7a'], [200, 80, 20, 1, '#3b3340'],
+]);
+// Kartvizit
+const card = r([[134, 84, 12, 4, '#ece3cf'], [135, 85, 5, 1, '#17141f'], [135, 86, 8, 1, '#9a8f7a'], [143, 85, 2, 2, '#f0a84a']]);
+// Ziyaretçi / Geliştirici anahtarı
+const toggle = r([
+  [101, 84, 16, 5, '#3b3340'], [102, 85, 14, 3, '#211c2b'],
+]);
+// Dosya çekmecesi (masanın altında, sağda)
+const drawer = r([
+  [178, 90, 40, 38, '#5a4230'], [180, 92, 36, 10, '#6b4e3a'], [180, 104, 36, 10, '#6b4e3a'], [180, 116, 36, 10, '#6b4e3a'],
+  [194, 96, 8, 2, '#c9b38a'], [194, 108, 8, 2, '#c9b38a'], [194, 120, 8, 2, '#c9b38a'],
+  [183, 94, 8, 3, '#ece3cf'], [183, 106, 8, 3, '#ece3cf'], [183, 118, 8, 3, '#ece3cf'],
+]);
+// Kedi (masanın altında uyuyor) ve sandalye
+const extras = r([
+  [40, 118, 16, 6, '#3a3442'], [38, 120, 4, 4, '#3a3442'], [54, 116, 4, 3, '#3a3442'], [54, 115, 1, 1, '#3a3442'], [57, 115, 1, 1, '#3a3442'], [55, 118, 1, 1, '#f0a84a'],
+  [36, 123, 6, 1, '#3a3442'],
+  [120, 96, 26, 3, '#3b3340'], [132, 99, 2, 22, '#3b3340'], [124, 121, 18, 2, '#3b3340'],
+  [118, 86, 3, 12, '#3b3340'],
+]);
+---
+<div class={`scene ${interactive ? 'is-interactive' : ''}`} id={id} data-scene>
+  <svg class="scene-art" viewBox={`0 0 ${W} ${H}`} shape-rendering="crispEdges" role="img"
+    aria-label={T('Gece çalışılan bir atölye: lamba yanıyor, ana monitörde bir uzay oyunu, ikinci monitörde video kurgusu, masada açık eskiz defteri, rafta küçük bir cihaz.', 'A workshop at night: the lamp is on, a space game on the main monitor, video editing on the second, an open sketchbook on the desk and a small device on the shelf.')}>
+    <defs>
+      <radialGradient id={`${id}-glow`} cx="0.18" cy="0.62" r="0.55">
+        <stop offset="0" stop-color="#f0a84a" stop-opacity="0.42" />
+        <stop offset="0.45" stop-color="#f0a84a" stop-opacity="0.12" />
+        <stop offset="1" stop-color="#f0a84a" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id={`${id}-screen`} cx="0.36" cy="0.45" r="0.3">
+        <stop offset="0" stop-color="#5ab4ff" stop-opacity="0.18" />
+        <stop offset="1" stop-color="#5ab4ff" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <g set:html={wall + floor + windowPx + board + shelf} />
+    <rect width={W} height={H} fill={`url(#${id}-screen)`} />
+    <g set:html={desk + drawer + extras + lamp + monitor + editMon + deskTop + sketchbook + trayPx + card + toggle} />
+    <rect class="toggle-knob" x="103" y="85" width="6" height="3" fill="#f0a84a" />
+    <rect class="playhead" x="137" y="70" width="1" height="6" fill="#ffffff" />
+    <polygon points="38,62 50,62 72,82 18,82" fill="#f0a84a" opacity="0.08" />
+    <rect width={W} height={H} fill={`url(#${id}-glow)`} style="mix-blend-mode:screen" />
+  </svg>
+  <ul class="hotspots" aria-label={T('Atölyedeki nesneler', 'Objects in the workshop')}>
+    {objects.map((o) => (
+      <li style={`left:${pct(o.x, W)};top:${pct(o.y, H)};width:${pct(o.w, W)};height:${pct(o.h, H)}`}>
+        <a class="hot" href={interactive ? href(lang, o.page) : href(lang, `atolye/?nesne=${o.key}`)} data-object={o.key}>
+          <span class="tip"><b>{o.name}</b><span>{o.opens}</span></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+{list && <ul class="scene-list" aria-label={T('Masadakiler', 'On the desk')}>
+  {objects.map((o) => (
+    <li><a href={interactive ? href(lang, o.page) : href(lang, `atolye/?nesne=${o.key}`)} data-object={o.key}><b>{o.name}</b><span>{o.opens}</span></a></li>
+  ))}
+</ul>}
+
+<style>
+  .scene { position: relative; aspect-ratio: 240 / 135; width: 100%; border-radius: 10px; overflow: hidden; background: #1f1a29; border: 1px solid var(--line); }
+  .scene-art { width: 100%; height: 100%; image-rendering: pixelated; }
+  .hotspots { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+  .hotspots li { position: absolute; }
+  .hot { position: absolute; inset: 0; display: block; border-radius: 4px; outline-offset: 2px; }
+  .hot::after { content: ''; position: absolute; inset: -2px; border: 2px dashed transparent; border-radius: 4px; transition: border-color 0.15s; }
+  .hot:hover::after, .hot:focus-visible::after, .hot[aria-expanded='true']::after { border-color: var(--lamp); }
+  .tip {
+    position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%);
+    width: max-content; max-width: 15rem; padding: 0.45rem 0.65rem; border-radius: 6px;
+    background: var(--paper); color: var(--ink); font-size: 0.85rem; line-height: 1.3; text-align: left;
+    opacity: 0; pointer-events: none; transition: opacity 0.12s; z-index: 5;
+  }
+  .tip b { display: block; font-family: var(--pixel); font-weight: 400; font-size: 1rem; }
+  .hot:hover .tip, .hot:focus-visible .tip { opacity: 1; }
+  .hotspots li:nth-child(n) .hot[data-object='cekmece'] .tip, .hot[data-object='cekmece'] .tip { bottom: auto; top: -3.2rem; }
+  .hot[data-object='cihaz'] .tip, .hot[data-object='tepsi'] .tip { left: auto; right: 0; transform: none; }
+  .hot[data-object='cihaz'] .tip { bottom: auto; top: calc(100% + 6px); }
+  .playhead { animation: play 6s steps(24) infinite; }
+  @keyframes play { from { transform: translateX(0); } to { transform: translateX(24px); } }
+  .toggle-knob { transition: transform 0.2s steps(3); }
+  :global(html[data-view='dev']) .toggle-knob { transform: translateX(7px); fill: #5ab4ff; }
+
+  .scene-list { list-style: none; padding: 0; margin: 1rem 0 0; display: none; gap: 0.5rem; }
+  .scene-list a { display: grid; gap: 0.1rem; padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; background: var(--ink-2); min-height: 3rem; }
+  .scene-list b { font-family: var(--pixel); font-weight: 400; font-size: 1.05rem; color: var(--lamp); }
+  .scene-list span { color: var(--paper-dim); font-size: 0.95rem; }
+  @media (max-width: 760px), (pointer: coarse) {
+    .tip { display: none; }
+    .scene-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+  }
+</style>

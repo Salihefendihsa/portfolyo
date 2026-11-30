@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui } from '../lib/i18n';
+import { href } from '../lib/data';
+---
+<Base lang="tr" path="" title="404">
+  <section class="narrow nf">
+    <h1 class="pixel">404</h1>
+    <p>{ui.notFound.tr} {ui.notFoundHelp.tr}</p>
+    <p lang="en" class="dim">{ui.notFound.en} {ui.notFoundHelp.en}</p>
+    <p><a class="btn" href={href('tr', 'projeler/')}>{ui.allProjects.tr}</a> <a class="btn ghost" href={href('en', 'projeler/')}>{ui.allProjects.en}</a></p>
+  </section>
+</Base>
+<style>.nf { padding-block: 4rem; } .nf h1 { font-size: var(--step-4); color: var(--lamp); }</style>

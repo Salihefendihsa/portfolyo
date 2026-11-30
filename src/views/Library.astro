@@ -1,0 +1,168 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { ui, t, type Lang } from '../lib/i18n';
+import { projects, categories, techTags, isTryable } from '../lib/data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ordered = [...projects].sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99) || b.year - a.year);
+const tryCount = projects.filter(isTryable).length;
+const strings = { results: ui.resultCount[lang](0).replace('0', '{n}'), copied: t(ui.copied, lang) };
+---
+<Base lang={lang} path="projeler/" title={t(ui.libTitle, lang)} current="projects">
+  <section class="wrap lib">
+    <h1 class="pixel">{t(ui.libTitle, lang)}</h1>
+    <p class="dim">{t(ui.libIntro, lang)}</p>
+
+    <form class="filters" role="search" data-filters onsubmit="return false">
+      <label class="search">
+        <span class="visually-hidden">{t(ui.searchLabel, lang)}</span>
+        <input type="search" name="q" placeholder={t(ui.searchPlaceholder, lang)} autocomplete="off" enterkeyhint="search" />
+      </label>
+
+      <fieldset class="chips">
+        <legend class="visually-hidden">{lang === 'tr' ? 'Kategori' : 'Category'}</legend>
+        <label><input type="radio" name="kategori" value="" checked /><span>{t(ui.filterAll, lang)} <small>{projects.length}</small></span></label>
+        {categories.map((c) => (
+          <label title={c.line[lang]}><input type="radio" name="kategori" value={c.id} /><span>{c.title[lang]} <small>{c.count}</small></span></label>
+        ))}
+      </fieldset>
+
+      <div class="row2">
+        <label class="try"><input type="checkbox" name="dene" value="1" /><span>{t(ui.filterTry, lang)} <small>{tryCount}</small></span></label>
+        <label class="tech">
+          <span>{t(ui.techLabel, lang)}</span>
+          <select name="teknoloji">
+            <option value="">{t(ui.techAny, lang)}</option>
+            {techTags.map((tag) => <option value={tag}>{tag}</option>)}
+          </select>
+        </label>
+        <button type="button" class="btn ghost small" data-copy>{t(ui.copyLink, lang)}</button>
+      </div>
+    </form>
+
+    <div class="cat-line dim" data-cat-line aria-live="polite">
+      {categories.map((c) => <p data-cat={c.id} hidden><b>{c.title[lang]}:</b> {c.line[lang]}</p>)}
+    </div>
+    <p class="count" data-count aria-live="polite" data-template={strings.results}></p>
+
+    <ul class="grid" data-grid>
+      {ordered.map((p) => <ProjectCard lang={lang} p={p} />)}
+    </ul>
+
+    <div class="empty" data-empty hidden>
+      <p>{t(ui.noResults, lang)}</p>
+      <button type="button" class="btn" data-clear>{t(ui.clearFilters, lang)}</button>
+    </div>
+    <p class="toast" data-toast role="status" hidden>{strings.copied}</p>
+  </section>
+</Base>
+
+<script>
+  import { normalize } from '../lib/i18n';
+  const form = document.querySelector<HTMLFormElement>('[data-filters]')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-grid] > li')];
+  const countEl = document.querySelector<HTMLElement>('[data-count]')!;
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  const q = form.elements.namedItem('q') as HTMLInputElement;
+  const tech = form.elements.namedItem('teknoloji') as HTMLSelectElement;
+  const tryBox = form.elements.namedItem('dene') as HTMLInputElement;
+
+  function readUrl() {
+    const sp = new URLSearchParams(location.search);
+    q.value = sp.get('q') ?? '';
+    const k = sp.get('kategori') ?? '';
+    (form.querySelector(`input[name=kategori][value="${CSS.escape(k)}"]`) as HTMLInputElement ?? form.querySelector('input[name=kategori][value=""]'))!.checked = true;
+    tech.value = sp.get('teknoloji') ?? '';
+    tryBox.checked = sp.get('dene') === '1';
+  }
+
+  function state() {
+    return {
+      q: q.value.trim(),
+      kategori: (form.querySelector('input[name=kategori]:checked') as HTMLInputElement)?.value ?? '',
+      teknoloji: tech.value,
+      dene: tryBox.checked ? '1' : '',
+    };
+  }
+
+  function apply(push = true) {
+    const s = state();
+    const words = normalize(s.q).split(' ').filter(Boolean);
+    let n = 0;
+    for (const c of cards) {
+      const hay = c.dataset.search ?? '';
+      const ok = (!s.kategori || c.dataset.category === s.kategori)
+        && (!s.teknoloji || (c.dataset.tags ?? '').split('|').includes(s.teknoloji))
+        && (!s.dene || c.dataset.try === '1')
+        && words.every((w) => hay.includes(w));
+      c.hidden = !ok;
+      if (ok) n++;
+    }
+    countEl.textContent = (countEl.dataset.template ?? '{n}').replace('{n}', String(n));
+    empty.hidden = n > 0;
+    document.querySelectorAll<HTMLElement>('[data-cat]').forEach((p) => (p.hidden = p.dataset.cat !== s.kategori));
+    if (push) {
+      const sp = new URLSearchParams();
+      for (const [k, v] of Object.entries(s)) if (v) sp.set(k, v);
+      const qs = sp.toString();
+      history.replaceState({ y: scrollY }, '', qs ? `?${qs}` : location.pathname);
+      dispatchEvent(new Event('urlchange'));
+    }
+    try { sessionStorage.setItem('kutuphane:sorgu', location.search); } catch {}
+  }
+
+  readUrl();
+  apply(false);
+  form.addEventListener('input', () => apply());
+  form.addEventListener('change', () => apply());
+  document.querySelector('[data-clear]')!.addEventListener('click', () => {
+    form.reset();
+    (form.querySelector('input[name=kategori][value=""]') as HTMLInputElement).checked = true;
+    apply();
+    q.focus();
+  });
+  document.querySelector('[data-copy]')!.addEventListener('click', async () => {
+    const toast = document.querySelector<HTMLElement>('[data-toast]')!;
+    try { await navigator.clipboard.writeText(location.href); toast.hidden = false; setTimeout(() => (toast.hidden = true), 2000); } catch {}
+  });
+
+  // Projeye girip geri dönünce kaydırma konumu geri gelsin
+  const KEY = 'kutuphane:kaydirma:' + location.pathname;
+  try {
+    const saved = sessionStorage.getItem(KEY);
+    if (saved) { const { y, search } = JSON.parse(saved); if (search === location.search) requestAnimationFrame(() => scrollTo(0, y)); }
+  } catch {}
+  addEventListener('pagehide', () => { try { sessionStorage.setItem(KEY, JSON.stringify({ y: scrollY, search: location.search })); } catch {} });
+  document.querySelector('[data-grid]')!.addEventListener('click', () => { try { sessionStorage.setItem(KEY, JSON.stringify({ y: scrollY, search: location.search })); } catch {} });
+</script>
+
+<style>
+  .lib { padding-block: clamp(1.5rem, 4vw, 2.5rem) 3rem; }
+  .lib h1 { font-size: var(--step-3); color: var(--paper); }
+  .filters { display: grid; gap: 0.9rem; margin: 1.25rem 0 0.75rem; }
+  .search input { width: 100%; font: inherit; font-size: 1.1rem; padding: 0.8rem 1rem; border-radius: 8px; border: 2px solid var(--line); background: #100e16; color: var(--paper); }
+  .search input:focus { border-color: var(--lamp); outline: none; }
+  .chips { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chips label, .try { position: relative; cursor: pointer; }
+  .chips input, .try input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chips span, .try span { display: inline-flex; gap: 0.4rem; align-items: center; padding: 0.4rem 0.8rem; min-height: 2.5rem; border-radius: 999px; border: 1px solid var(--line); color: var(--paper-dim); font-size: 0.95rem; }
+  .chips small, .try small { color: var(--paper-dim); font-size: 0.8rem; }
+  .chips input:checked + span { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .chips input:checked + span small { color: var(--ink); }
+  .try input:checked + span { border-color: var(--volt); color: var(--paper); box-shadow: inset 0 0 0 1px var(--volt); }
+  .chips input:focus-visible + span, .try input:focus-visible + span { outline: 3px solid var(--volt); outline-offset: 2px; }
+  .row2 { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; }
+  .tech { display: inline-flex; gap: 0.5rem; align-items: center; color: var(--paper-dim); font-size: 0.95rem; }
+  .tech select { font: inherit; padding: 0.45rem 0.6rem; border-radius: 8px; background: #100e16; color: var(--paper); border: 1px solid var(--line); min-height: 2.5rem; }
+  .row2 .btn { margin-left: auto; }
+  .cat-line p { margin: 0.25rem 0; }
+  .count { font-size: var(--step--1); color: var(--paper-dim); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+  .grid > [hidden] { display: none; }
+  .empty { padding: 2rem; text-align: center; border: 1px dashed var(--line); border-radius: 10px; }
+  .empty p { margin-inline: auto; }
+  .toast { position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%); background: var(--paper); color: var(--ink); padding: 0.6rem 1rem; border-radius: 8px; font-weight: 700; }
+  @media (max-width: 600px) { .row2 .btn { margin-left: 0; } }
+</style>

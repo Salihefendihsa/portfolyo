@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkshopScene from '../components/WorkshopScene.astro';
+import ActionLink from '../components/ActionLink.astro';
+import { ui, t, type Lang } from '../lib/i18n';
+import { href, asset, featured, categories, site, stageLabel, projects } from '../lib/data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const hero = featured[0];
+const devProject = projects.find((p) => p.devView && p.workshop.includes('kurgu')) ?? projects.find((p) => p.devView);
+const routes = [
+  { href: href(lang, 'rota/'), title: ui.routeBest, text: ui.routeBestText },
+  { href: href(lang, 'deney-masasi/'), title: ui.routeTry, text: ui.routeTryText },
+  devProject && { href: href(lang, `projeler/${devProject.slug}/?gorunum=gelistirici#nasil`), title: ui.routeHow, text: ui.routeHowText },
+].filter(Boolean) as any[];
+---
+<Base lang={lang} path="">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 class="pixel name">{site.owner.name}</h1>
+        <p class="intro">{site.owner.intro[lang]}</p>
+        <div class="hero-actions">
+          <a class="btn" href={href(lang, 'atolye/')}>{t(ui.exploreWorkshop, lang)}</a>
+          <a class="btn ghost" href={href(lang, 'projeler/')}>{t(ui.browseProjects, lang)}</a>
+        </div>
+      </div>
+      <a class="hero-pick" href={href(lang, `projeler/${hero.slug}/`)}>
+        <img src={asset(hero.cover.src)} alt="" width={hero.cover.w} height={hero.cover.h} />
+        <span><b>{hero.title[lang]}</b><span>{hero.summary[lang]}</span><em class="go">{hero.primaryAction.label[lang]}</em></span>
+      </a>
+      <div class="hero-scene">
+        <WorkshopScene lang={lang} id="giris" list={false} />
+        <p class="scene-hint dim">{lang === 'tr' ? 'Masadaki nesnelerin her biri gerçek bir işi açar.' : 'Every object on the desk opens a real piece of work.'}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="routes" aria-labelledby="rotalar">
+    <div class="wrap">
+      <h2 id="rotalar" class="pixel">{t(ui.routesTitle, lang)}</h2>
+      <ul class="route-list">
+        {routes.map((r) => (
+          <li><a href={r.href}><b>{r.title[lang]}</b><span>{r.text[lang]}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="featured" aria-labelledby="secili">
+    <div class="wrap">
+      <h2 id="secili" class="pixel">{t(ui.featuredTitle, lang)}</h2>
+      <ol class="feature-list">
+        {featured.map((p) => (
+          <li class={`feature f-${p.slug}`}>
+            <a class="feature-media" href={href(lang, `projeler/${p.slug}/`)} tabindex="-1" aria-hidden="true">
+              <img src={asset(p.cover.src)} alt="" width={p.cover.w} height={p.cover.h} loading="lazy" />
+            </a>
+            <div class="feature-body">
+              <h3><a href={href(lang, `projeler/${p.slug}/`)}>{p.title[lang]}</a></h3>
+              <p>{p.summary[lang]}</p>
+              <p class="feature-stage"><span class="stage" data-stage={p.stage}>{stageLabel(p.stage, lang)}</span> <span class="dim">{p.stageNote[lang]}</span></p>
+              <div class="feature-actions">
+                <ActionLink lang={lang} action={p.primaryAction} />
+                <a class="btn ghost" href={href(lang, `projeler/${p.slug}/`)}>{lang === 'tr' ? 'Projeyi incele' : 'Read the project'}</a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="cats" aria-labelledby="konular">
+    <div class="wrap">
+      <h2 id="konular" class="pixel">{t(ui.categoriesTitle, lang)}</h2>
+      <ul class="cat-list">
+        {categories.map((c) => (
+          <li>
+            <a href={href(lang, `projeler/?kategori=${c.id}`)}>
+              <b>{c.title[lang]}</b>
+              <span class="dim">{c.line[lang]}</span>
+              <span class="count">{ui.projectsCount[lang](c.count)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p><a class="btn ghost" href={href(lang, 'projeler/')}>{t(ui.allProjects, lang)}</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(1.25rem, 4vw, 3rem) 1.5rem; background: radial-gradient(60% 80% at 70% 30%, #f0a84a14, transparent 70%); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr); grid-template-areas: 'text scene' 'text pick'; gap: 1rem clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .hero-text { grid-area: text; } .hero-scene { grid-area: scene; } .hero-pick { grid-area: pick; }
+  .name { font-size: var(--step-4); line-height: 0.95; margin-bottom: 0.4em; color: var(--paper); }
+  .intro { font-size: var(--step-1); line-height: 1.45; margin-bottom: 1.4rem; max-width: 34ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+  .hero-pick { display: grid; grid-template-columns: minmax(12rem, 40%) 1fr; gap: 0.9rem; align-items: center; text-decoration: none; padding: 0.6rem; border: 1px solid var(--line); border-radius: 10px; background: var(--ink-2); align-self: start; }
+  .hero-pick:hover { border-color: var(--lamp); color: var(--paper); }
+  .hero-pick img { border-radius: 6px; aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+  .hero-pick .go { display: inline-block; margin-top: 0.4rem; color: var(--lamp); font-weight: 700; font-size: 0.95rem; }
+  .hero-pick b { display: block; font-size: 1.05rem; margin-bottom: 0.15rem; }
+  .hero-pick span span { color: var(--paper-dim); font-size: 0.9rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .scene-hint { font-size: var(--step--1); margin: 0.5rem 0 0; }
+  .hero-pick em { font-style: normal; }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; grid-template-areas: 'text' 'pick' 'scene'; }
+    .name { font-size: clamp(2.4rem, 12vw, 3.6rem); }
+    .intro { font-size: 1.1rem; margin-bottom: 1rem; }
+    .hero-actions { margin-bottom: 1rem; }
+    .hero-actions .btn { flex: 1 1 auto; }
+    .hero-pick { grid-template-columns: 6rem 1fr; }
+  }
+
+  .routes { padding-block: 1.5rem 2rem; }
+  .routes h2, .featured h2, .cats h2 { font-size: var(--step-2); color: var(--lamp); }
+  .route-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0.75rem; }
+  .route-list a { display: grid; gap: 0.2rem; padding: 1rem 1.1rem; border-left: 3px solid var(--lamp); background: var(--ink-2); text-decoration: none; border-radius: 0 8px 8px 0; height: 100%; }
+  .route-list a:hover { background: var(--ink-3); color: var(--paper); }
+  .route-list b { font-size: 1.1rem; }
+  .route-list span { color: var(--paper-dim); font-size: 0.95rem; }
+
+  .feature-list { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2rem, 5vw, 3.5rem); }
+  .feature { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1rem, 4vw, 3rem); align-items: center; }
+  .feature:nth-child(even) .feature-media { order: 2; }
+  .feature-media { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #100e16; }
+  .feature-media img { width: 100%; }
+  .f-jpeg-nicemleme .feature-media { padding: 0.75rem; background: #ffffff; }
+  .feature-body h3 { font-size: var(--step-2); }
+  .feature-body h3 a { text-decoration: none; }
+  .feature-body p { color: var(--paper); }
+  .feature-stage { font-size: 0.95rem; }
+  .feature-stage .dim { display: block; margin-top: 0.35rem; }
+  .feature-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  @media (max-width: 760px) {
+    .feature { grid-template-columns: 1fr; }
+    .feature:nth-child(even) .feature-media { order: 0; }
+  }
+
+  .cat-list { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0.6rem; }
+  .cat-list a { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; height: 100%; }
+  .cat-list a:hover { border-color: var(--lamp); color: var(--paper); }
+  .cat-list b { grid-column: 1; }
+  .cat-list .dim { grid-column: 1; font-size: 0.92rem; }
+  .cat-list .count { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--pixel); color: var(--lamp); font-size: 1.1rem; }
+</style>

@@ -1,0 +1,98 @@
+---
+import { type Lang } from '../lib/i18n';
+import { href, asset, bySlug } from '../lib/data';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = bySlug('jpeg-nicemleme');
+const T = (tr: string, en: string) => (lang === 'tr' ? tr : en);
+---
+{p && (
+<section class="exp" id="jpeg" aria-labelledby="jpeg-h" data-jpeg data-noise={asset('media/jpeg-nicemleme/noise.png')} data-lang={lang}>
+  <div class="exp-head">
+    <h2 id="jpeg-h" class="pixel">{T('Rastgele tablo JPEG’i iyileştirir mi?', 'Does a random table make JPEG better?')}</h2>
+    <p>{T('Aynı görüntüyü iki farklı 8×8 nicemleme tablosuyla sıkıştır. Soldaki standart JPEG tablosu, sağdaki benim rastgele sayı üretecimle yapılmış tablo. PSNR yükseldikçe sonuç aslına daha yakın.', 'Compress the same image with two 8×8 quantisation tables. The standard JPEG table on the left, a table made by my random generator on the right. Higher PSNR means closer to the original.')}</p>
+  </div>
+  <div class="controls">
+    <fieldset>
+      <legend>{T('1. Görüntü', '1. Image')}</legend>
+      <label><input type="radio" name="img" value="gradient" checked /> {T('Gradyan', 'Gradient')}</label>
+      <label><input type="radio" name="img" value="checker" /> {T('Dama tahtası', 'Checkerboard')}</label>
+      <label><input type="radio" name="img" value="noise" /> {T('Gürültü', 'Noise')}</label>
+    </fieldset>
+    <label class="slider">
+      <span>{T('2. Tabloların sertliği', '2. Table strength')}: <output data-scale-out>1×</output></span>
+      <input type="range" min="0.5" max="4" step="0.5" value="1" data-scale />
+      <small class="dim">{T('1× iken sonuçlar depodaki ölçümlerle aynı. Arttırdıkça daha çok bilgi atılır.', 'At 1× the results match the repo’s measurements. Raise it to throw away more detail.')}</small>
+    </label>
+  </div>
+  <div class="panes">
+    <figure><canvas width="128" height="128" data-c="orig"></canvas><figcaption><b>{T('Orijinal', 'Original')}</b></figcaption></figure>
+    <figure><canvas width="128" height="128" data-c="std"></canvas><figcaption><b>{T('Standart tablo', 'Standard table')}</b><span data-m="std"></span></figcaption></figure>
+    <figure><canvas width="128" height="128" data-c="rsu"></canvas><figcaption><b>{T('Rastgele (RSU) tablo', 'Random (RSU) table')}</b><span data-m="rsu"></span></figcaption></figure>
+  </div>
+  <p class="verdict" data-verdict aria-live="polite"></p>
+  <p class="dim small">{T('Hesap tarayıcında yapılır; hiçbir şey gönderilmez. 128×128 görüntüler ve tablolar rsu-jpeg-compression deposundan.', 'Computed in your browser; nothing is sent. The 128×128 images and the tables come from the rsu-jpeg-compression repo.')}</p>
+  <div class="exp-acts">
+    <button type="button" class="btn ghost" data-reset>{T('Baştan dene', 'Start over')}</button>
+    <a class="btn" href={href(lang, `projeler/${p.slug}/`)}>{T('Bu projenin hikâyesi', "This project's story")}</a>
+  </div>
+</section>
+)}
+
+<script>
+  import { compress, psnr, makeGradient, makeCheckerboard, scaleTable, STANDARD_TABLE, RSU_TABLE } from '../lib/jpeg-core.js';
+  const root = document.querySelector<HTMLElement>('[data-jpeg]');
+  if (root) {
+    const tr = root.dataset.lang === 'tr';
+    const pct = (v: number) => (tr ? `%${Math.round(v * 100)}` : `${Math.round(v * 100)}%`);
+    const fmt = (v: number) => (v === Infinity ? '∞' : v.toFixed(2).replace('.', tr ? ',' : '.'));
+    let noise: Float64Array | null = null;
+    async function loadNoise() {
+      if (noise) return noise;
+      const img = new Image(); img.src = root!.dataset.noise!; await img.decode();
+      const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+      const x = c.getContext('2d')!; x.drawImage(img, 0, 0);
+      const d = x.getImageData(0, 0, 128, 128).data; noise = new Float64Array(128 * 128);
+      for (let i = 0; i < noise.length; i++) noise[i] = d[i * 4];
+      return noise;
+    }
+    function draw(name: string, data: Float64Array) {
+      const c = root!.querySelector<HTMLCanvasElement>(`[data-c="${name}"]`)!;
+      const x = c.getContext('2d')!; const im = x.createImageData(128, 128);
+      for (let i = 0; i < data.length; i++) { const v = Math.max(0, Math.min(255, Math.round(data[i]))); im.data.set([v, v, v, 255], i * 4); }
+      x.putImageData(im, 0, 0);
+    }
+    async function run() {
+      const which = (root!.querySelector('input[name=img]:checked') as HTMLInputElement).value;
+      const scale = Number((root!.querySelector('[data-scale]') as HTMLInputElement).value);
+      root!.querySelector('[data-scale-out]')!.textContent = `${String(scale).replace('.', tr ? ',' : '.')}×`;
+      const src = which === 'gradient' ? makeGradient() : which === 'checker' ? makeCheckerboard() : await loadNoise();
+      const s = compress(src, 128, 128, scaleTable(STANDARD_TABLE, scale));
+      const r = compress(src, 128, 128, scaleTable(RSU_TABLE, scale));
+      draw('orig', src); draw('std', s.reconstructed); draw('rsu', r.reconstructed);
+      const ps = psnr(src, s.reconstructed), pr = psnr(src, r.reconstructed);
+      root!.querySelector('[data-m="std"]')!.textContent = `PSNR ${fmt(ps)} dB · ${tr ? 'sıfır katsayı' : 'zero coefficients'} ${pct(s.sparsity)}`;
+      root!.querySelector('[data-m="rsu"]')!.textContent = `PSNR ${fmt(pr)} dB · ${tr ? 'sıfır katsayı' : 'zero coefficients'} ${pct(r.sparsity)}`;
+      const diff = fmt(Math.abs(ps - pr));
+      root!.querySelector('[data-verdict]')!.textContent = ps >= pr
+        ? (tr ? `Standart tablo ${diff} dB önde. Rastgele tablo, gözün hassas olduğu düşük frekansları korumuyor.` : `The standard table leads by ${diff} dB. The random table does not protect the low frequencies the eye is sensitive to.`)
+        : (tr ? `Bu ayarda rastgele tablo ${diff} dB önde.` : `At this setting the random table leads by ${diff} dB.`);
+    }
+    root.addEventListener('input', run);
+    root.querySelector('[data-reset]')!.addEventListener('click', () => {
+      (root.querySelector('input[value=gradient]') as HTMLInputElement).checked = true;
+      (root.querySelector('[data-scale]') as HTMLInputElement).value = '1';
+      run();
+    });
+    run();
+  }
+</script>
+
+<style>
+  .panes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; margin: 1rem 0 0.5rem; }
+  .panes canvas { width: 100%; aspect-ratio: 1; image-rendering: pixelated; border-radius: 6px; border: 1px solid var(--line); background: #000; }
+  .panes figcaption { display: grid; gap: 0.1rem; }
+  .panes figcaption b { color: var(--paper); }
+  .panes figcaption span { font-family: var(--mono); font-size: 0.78rem; }
+  @media (max-width: 560px) { .panes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .panes figure:first-child { grid-column: span 2; max-width: 50%; } }
+</style>

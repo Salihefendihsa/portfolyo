@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="'Atkinson Hyperlegible', 'Segoe UI', sans-serif">
+  <title>Yerel Belge Çıkarıcı: sınır kontrolü, ayrı çalışan süreç ve açık sonuç durumu</title>
+  <rect width="1200" height="675" fill="#16131c"/>
+  <g opacity="0.08" stroke="#efe6d4">
+    <path d="M0 75H1200M0 150H1200M0 225H1200M0 300H1200M0 375H1200M0 450H1200M0 525H1200M0 600H1200"/>
+  </g>
+  <!-- belge -->
+  <g transform="translate(70 170)">
+    <path d="M0 0h170l50 50v250H0z" fill="#efe6d4"/>
+    <path d="M170 0v50h50" fill="#d9cdb4"/>
+    <g fill="#9a8f7a"><rect x="24" y="80" width="150" height="10"/><rect x="24" y="104" width="170" height="10"/><rect x="24" y="128" width="120" height="10"/><rect x="24" y="168" width="160" height="10"/><rect x="24" y="192" width="140" height="10"/></g>
+    <text x="110" y="340" fill="#efe6d4" font-size="24" text-anchor="middle">PDF · PNG · JPEG · WebP</text>
+  </g>
+  <!-- sınırlar -->
+  <g transform="translate(340 150)">
+    <rect width="230" height="340" rx="14" fill="#221d2b" stroke="#f2b25c" stroke-width="3"/>
+    <text x="115" y="48" fill="#f2b25c" font-size="26" font-weight="700" text-anchor="middle">Sınırlar</text>
+    <g fill="#efe6d4" font-size="22">
+      <text x="28" y="100">≤ 10 MB</text><text x="28" y="140">≤ 20 sayfa</text><text x="28" y="180">≤ 50.000 karakter</text><text x="28" y="220">≤ 8 sn</text><text x="28" y="260">≤ 2 eşzamanlı</text>
+    </g>
+    <text x="115" y="312" fill="#9a8f7a" font-size="18" text-anchor="middle">süreç başlamadan</text>
+  </g>
+  <!-- işçi süreç -->
+  <g transform="translate(640 150)">
+    <rect width="230" height="340" rx="14" fill="#1b2433" stroke="#4aa8ff" stroke-width="3" stroke-dasharray="10 8"/>
+    <text x="115" y="48" fill="#4aa8ff" font-size="26" font-weight="700" text-anchor="middle">Ayrı süreç</text>
+    <g fill="#efe6d4" font-size="22"><text x="28" y="110">PdfPig</text><text x="28" y="150">metin katmanı</text><text x="28" y="210">Tesseract</text><text x="28" y="250">(kuruluysa)</text></g>
+    <text x="115" y="312" fill="#9a8f7a" font-size="18" text-anchor="middle">çıkışı görülünce yuva boşalır</text>
+  </g>
+  <!-- sonuçlar -->
+  <g transform="translate(940 120)" font-size="20">
+    <text x="0" y="0" fill="#f2b25c" font-size="26" font-weight="700">Açık sonuç</text>
+    <g fill="#efe6d4">
+      <text x="0" y="44">Extracted</text><text x="0" y="78">NoTextLayer</text><text x="0" y="112">Encrypted</text><text x="0" y="146">Corrupt</text><text x="0" y="180">Unsupported</text><text x="0" y="214">TooLarge</text><text x="0" y="248">TooManyPages</text><text x="0" y="282">TimedOut</text><text x="0" y="316">Busy</text><text x="0" y="350">OcrUnavailable</text><text x="0" y="384">OcrFailed</text><text x="0" y="418">Failed</text>
+    </g>
+  </g>
+  <g stroke="#efe6d4" stroke-width="3" fill="none" opacity="0.7">
+    <path d="M300 320h30m-10-10l10 10-10 10"/><path d="M580 320h50m-10-10l10 10-10 10"/><path d="M880 320h40m-10-10l10 10-10 10"/>
+  </g>
+  <text x="70" y="620" fill="#9a8f7a" font-size="20">Belge içeriği loglanmaz; hiçbir durum “belge doğrulandı” anlamına gelmez.</text>
+</svg>
