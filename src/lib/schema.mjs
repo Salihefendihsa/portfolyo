@@ -5,9 +5,9 @@ const relPath = z.string().regex(/^media\/[a-z0-9\-/]+\.(webp|svg|png|jpg|mp4|we
 const href = z.string().refine((v) => /^https:\/\//.test(v) || /^[a-z0-9\-/#]*$/.test(v), 'bağlantı https:// ya da site içi yol olmalı');
 
 const Image = z.object({ src: relPath, w: z.number().int().positive(), h: z.number().int().positive(), alt: L }).strict();
-const MediaItem = Image.extend({ caption: L, mobileSrc: relPath.optional() });
+const MediaItem = Image.extend({ caption: L, mobileSrc: relPath.optional(), mine: z.boolean().optional() });
 
-export const WORKSHOP_OBJECTS = ['monitor', 'kurgu', 'eskiz', 'cihaz', 'tepsi', 'konsol'];
+export const WORKSHOP_OBJECTS = ['monitor', 'kurgu', 'eskiz', 'cihaz', 'tepsi', 'konsol', 'urun', 'arcade', 'deney'];
 export const STAGES = ['yayinda', 'calisiyor', 'gelistiriliyor', 'prototip', 'ders'];
 
 export const Project = z.object({
@@ -20,6 +20,15 @@ export const Project = z.object({
   year: z.number().int(),
   private: z.boolean().optional(),
   client: z.boolean().optional(),
+  team: z.object({
+    lead: z.boolean().optional(),
+    members: z.array(z.object({ login: z.string(), name: z.string().optional(), did: L.optional() }).strict()).min(1),
+    together: L,
+    myRole: L,
+    myVisible: L,
+    tryIt: L,
+    roleUnclear: z.boolean().optional(),
+  }).strict().optional(),
   repos: z.array(z.object({ name: z.string(), id: z.number().int() }).strict()),
   title: L,
   summary: L,

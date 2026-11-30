@@ -43,6 +43,20 @@ const NL = '\n';
 const row = (list) => (list.length ? `<tr>${NL}${list.map(cell).join(NL)}${NL}</tr>` : '');
 replaceBlock('SECKI', `<table>${NL}${[row(closed), row(open)].filter(Boolean).join(NL)}${NL}</table>`);
 
+// Ortak çalışmalar: en güçlü ekip projeleri, gerçek görsel + katkıyı anlatan tek cümle
+const mineN = (p) => (p.media ?? []).filter((m) => m.mine).length;
+const team = projects.filter((p) => p.team && p.cover).sort((a, b) => Number(!!b.team.lead) - Number(!!a.team.lead) || mineN(b) - mineN(a)).slice(0, 3);
+const firstSentence = (t) => (t.match(/^.*?[.!?](\s|$)/)?.[0] ?? t).trim();
+const teamCell = (p) => {
+  const url = `${SITE}projeler/${p.slug}/#katki`;
+  const mine = (p.media ?? []).find((m) => m.mine);
+  const img = `public/${(mine ?? p.cover).src}`;
+  const alt = (mine ?? p.cover).alt.tr;
+  const who = p.team.members.map((m) => '@' + m.login).join(', ');
+  return `<td width="33%" valign="top"><a href="${url}"><img src="${img}" alt="${alt.replace(/"/g, '&quot;')}" width="100%"></a><br><a href="${url}"><b>${p.title.tr}</b></a><br>${firstSentence(p.team.myRole.tr)}<br><sub>Ekip: @Salihefendihsa, ${who}</sub></td>`;
+};
+replaceBlock('ORTAK', team.length ? `<table>${NL}<tr>${NL}${team.map(teamCell).join(NL)}${NL}</tr>${NL}</table>${NL}${NL}[Bütün ortak projeler](${SITE}projeler/?ortak=1)` : `[Ortak projeler](${SITE}projeler/?ortak=1)`);
+
 const cats = site.categories
   .map((c) => ({ c, list: projects.filter((p) => p.category === c.id) }))
   .filter((x) => x.list.length);

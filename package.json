@@ -12,7 +12,8 @@
     "scan": "node scripts/scan-repos.mjs",
     "readme": "node scripts/generate-readme.mjs",
     "previews": "node scripts/previews.mjs",
-    "test": "node scripts/visitor-tests.mjs"
+    "test": "node scripts/visitor-tests.mjs",
+    "record": "node scripts/record-tour.mjs"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible-next": "5.3.0",

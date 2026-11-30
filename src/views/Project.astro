@@ -29,6 +29,27 @@ const related = p.related.map((r: any) => ({ ...r, project: bySlug(r.slug) })).f
       <ul class="tags">{p.tags.map((tag: string) => <li>{tag}</li>)}</ul>
     </header>
 
+    {p.team && (
+      <section class="wrap team" id="katki" aria-labelledby="katki-h">
+        <h2 id="katki-h" class="pixel">{lang === 'tr' ? 'Ekip projesi' : 'Team project'}</h2>
+        <dl class="team-qa">
+          <dt>{lang === 'tr' ? 'Birlikte ne geliştirdik, kim kullanıyor?' : 'What did we build together, and who uses it?'}</dt><dd>{p.team.together[lang]}</dd>
+          <dt>{lang === 'tr' ? 'Salih hangi bölümün sorumluluğunu aldı?' : 'Which part was Salih responsible for?'}</dt><dd>{p.team.myRole[lang]}</dd>
+          <dt>{lang === 'tr' ? 'Bu katkı ürünün neresinde görülüyor?' : 'Where in the product can you see it?'}</dt><dd>{p.team.myVisible[lang]}</dd>
+          <dt>{lang === 'tr' ? 'Burada nasıl inceleyebilir ya da deneyebilirsin?' : 'How can you inspect or try it here?'}</dt><dd>{p.team.tryIt[lang]}</dd>
+        </dl>
+        {(p.media ?? []).filter((m: any) => m.mine).slice(0, 2).map((m: any) => (
+          <figure class="mine"><img src={asset(m.src)} alt={m.alt[lang]} width={m.w} height={m.h} loading="lazy" /><figcaption>{m.caption[lang]}</figcaption></figure>
+        ))}
+        <h3>{lang === 'tr' ? 'Ekip' : 'Team'}</h3>
+        <ul class="credits">
+          <li><b>Salih Altınışık</b> <span class="dim">@Salihefendihsa</span></li>
+          {p.team.members.map((m: any) => <li><b>{m.name ?? m.login}</b> <span class="dim">@{m.login}</span>{m.did && <> — {m.did[lang]}</>}</li>)}
+        </ul>
+        {p.team.roleUnclear && <p class="dim">{lang === 'tr' ? 'Görev dağılımı kayıtlardan net çıkmadığı için bu proje ekip çalışması olarak gösteriliyor.' : 'The split of roles is not clear from the records, so this is shown as team work.'}</p>}
+      </section>
+    )}
+
     {!p.embed && p.cover && (
       <section class="wrap cover-sec">
         <figure class={`cover ${p.cover.src.endsWith('.svg') ? 'is-diagram' : ''} ${p.slug === 'jpeg-nicemleme' ? 'is-chart' : ''}`}>
@@ -248,6 +269,12 @@ const related = p.related.map((r: any) => ({ ...r, project: bySlug(r.slug) })).f
   .timeline p { font-size: 0.97rem; }
   @media (max-width: 760px) { .timeline ol { grid-template-columns: 1fr; } }
 
+  .team-qa { display: grid; grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr); gap: 0.2rem 2rem; margin: 0; }
+  .team-qa dt { font-weight: 700; color: var(--lamp); padding-top: 0.8rem; border-top: 1px solid var(--line); }
+  .team-qa dd { margin: 0; padding-top: 0.8rem; border-top: 1px solid var(--line); max-width: 68ch; }
+  @media (max-width: 760px) { .team-qa { grid-template-columns: 1fr; } .team-qa dd { border-top: 0; padding-top: 0.2rem; } }
+  .team .mine img { border-radius: 8px; border: 1px solid var(--line); margin-top: 1rem; max-height: 70vh; width: auto; max-width: 100%; }
+  .team .credits { padding-left: 1.1rem; }
   .note { border-left: 3px solid var(--volt); padding: 0.2rem 0 0.2rem 1.2rem; margin-bottom: 1.8rem; max-width: 80ch; }
   .note dt { font-weight: 700; color: var(--paper-dim); font-size: var(--step--1); margin-top: 0.6rem; }
   .note dd { margin: 0.1rem 0 0; }

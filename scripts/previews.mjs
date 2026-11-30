@@ -3,7 +3,7 @@
 //   PREVIEW_URL=https://... npm run previews  → canlı siteden alır
 // Sayfa hazır olmadan (fontlar, görseller, ağ) çekim yapılmaz; boyut ve kırpma her seferinde aynıdır.
 import { spawn, execSync } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -27,9 +27,9 @@ if (!base) {
 
 const shots = [
   { file: 'masaustu.png', path: '', viewport: { width: 1440, height: 900 }, scale: 1 },
-  { file: 'mobil.png', path: '', viewport: { width: 390, height: 844 }, scale: 2 },
+  { file: 'mobil.png', path: '', viewport: { width: 390, height: 844 }, scale: 2, touch: true },
   { file: 'atolye.png', path: 'atolye/', viewport: { width: 1440, height: 900 }, scale: 1 },
-  { file: 'atolye-panel.png', path: 'atolye/?nesne=kurgu', viewport: { width: 1440, height: 900 }, scale: 1 },
+  { file: 'atolye-panel.png', path: '?nesne=urun', viewport: { width: 1440, height: 900 }, scale: 1 },
   { file: 'deney.png', path: 'deney-masasi/', viewport: { width: 1280, height: 900 }, scale: 1, element: '#jpeg' },
   { file: 'proje-gelistirici.png', path: 'projeler/renk-dalgasi/?gorunum=gelistirici#nasil', viewport: { width: 1440, height: 900 }, scale: 1, element: '#nasil' },
   { file: 'kutuphane.png', path: 'projeler/', viewport: { width: 1440, height: 900 }, scale: 1 },
@@ -47,8 +47,22 @@ async function ready(page) {
 
 const browser = await chromium.launch();
 try {
+  // Oda posteri: JS kapalıyken ve ilk yüklemede görünen, oyunun kendi çizimi (karaktersiz rehber anı)
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await page.goto(base + '?nesne=');
+    await page.waitForFunction(() => window.__atolye);
+    await page.waitForTimeout(800);
+    const data = await page.evaluate(() => window.__atolye.snapshot());
+    const png = join(root, 'docs', 'previews', '_oda.png');
+    writeFileSync(png, Buffer.from(data.split(',')[1], 'base64'));
+    execSync(`ffmpeg -v error -y -i "${png}" -c:v libwebp -quality 85 "${join(root, 'public/media/atolye/oda.webp')}"`);
+    console.log('✓ public/media/atolye/oda.webp');
+    await ctx.close();
+  }
   for (const s of shots) {
-    const ctx = await browser.newContext({ viewport: s.viewport, deviceScaleFactor: s.scale, reducedMotion: 'reduce', colorScheme: 'dark' });
+    const ctx = await browser.newContext({ viewport: s.viewport, deviceScaleFactor: s.scale, reducedMotion: 'reduce', colorScheme: 'dark', ...(s.touch ? { isMobile: true, hasTouch: true } : {}) });
     const page = await ctx.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));

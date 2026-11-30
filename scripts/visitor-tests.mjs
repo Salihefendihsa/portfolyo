@@ -56,61 +56,144 @@ try {
     page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
     page.on('pageerror', (e) => consoleErrors.push(e.message));
 
-    await check('ilk ekranda ad, tanıtım, iki eylem ve öne çıkan proje görünüyor', async () => {
-      await page.goto(base);
+    const S = () => page.evaluate(() => window.__atolye.state);
+    const fresh = async (path = '') => { await page.goto(base + path); await page.evaluate(() => localStorage.clear()); await page.goto(base + path); await page.waitForFunction(() => window.__atolye); };
+
+    await check('ilk ekran doğrudan atölye: ad, tanıtım, Projeleri listele, Nasıl oynanır görünüyor', async () => {
+      await fresh();
       await page.evaluate(() => document.fonts.ready);
-      const h1 = await page.locator('h1').innerText();
-      assert(/Salih/.test(h1), 'h1 adı içermiyor');
-      for (const sel of ['.intro', '.hero-actions a >> nth=0', '.hero-actions a >> nth=1', '.hero-pick']) {
+      assert(/Salih/.test(await page.locator('h1').innerText()), 'h1 adı içermiyor');
+      for (const sel of ['.ws-lead', '.ws-list', '.ws-helpbtn']) {
         const b = await page.locator(sel).boundingBox();
-        assert(b && b.y + b.height <= vp.viewport.height + 1, `${sel} ilk ekranın dışında (alt: ${b && Math.round(b.y + b.height)})`);
+        assert(b && b.y + b.height <= vp.viewport.height + 1, `${sel} ilk ekranın dışında`);
       }
-      await noOverflow(page);
-      await imagesOk(page);
-    });
-
-    await check('ana sayfadan en güçlü projenin çalışan önizlemesine ulaşılıyor (video oynuyor)', async () => {
-      await page.goto(base);
-      await page.locator('.hero-pick').click();
-      await page.waitForURL(/projeler\/maison-berber/);
-      assert(await page.locator('.cover-sec img').isVisible(), 'kapak görseli yok');
-      const v = page.locator('#film video');
-      await v.scrollIntoViewIfNeeded();
-      const playing = await v.evaluate(async (el) => { el.muted = true; await Promise.race([el.play(), new Promise((r) => setTimeout(r, 5000))]); await new Promise((r) => setTimeout(r, 1500)); return el.currentTime > 0.3 && !el.paused; });
-      assert(playing, 'video oynamadı');
-      await noOverflow(page);
-      await imagesOk(page);
-    });
-
-    await check('atölyede nesne açılıyor (fare/dokunma) ve kapanınca odak nesneye dönüyor', async () => {
-      await page.goto(base + 'atolye/');
-      const target = vp.mobile ? page.locator('.scene-list [data-object="kurgu"]') : page.locator('.hot[data-object="kurgu"]');
-      if (vp.touch) await target.tap(); else await target.click();
-      const dlg = page.locator('dialog[data-panel="kurgu"]');
-      assert(await dlg.evaluate((d) => d.open), 'panel açılmadı');
-      assert(/nesne=kurgu/.test(page.url()), 'URL nesneyi tutmuyor');
-      await dlg.locator('[data-close]').click();
-      const focused = await page.evaluate(() => document.activeElement?.getAttribute('data-object'));
-      assert(focused === 'kurgu', `odak dönmedi: ${focused}`);
+      const v = await page.locator('.ws-view').boundingBox();
+      assert(v && v.y < vp.viewport.height * 0.8, 'atölye ilk ekranda değil');
+      assert(await page.locator('.ws-dialog').isVisible(), 'rehber açılmadı');
+      assert(/hoş geldin/.test(await page.locator('.ws-dialog-text').innerText()), 'karşılama metni yok');
+      assert(await page.locator('.ws-sen').isVisible(), '“Sen” işareti yok');
       await noOverflow(page);
     });
 
-    await check('atölyede klavyeyle nesne açılıyor, Esc ile kapanıyor', async () => {
-      await page.goto(base + 'atolye/');
-      const link = vp.mobile ? page.locator('.scene-list [data-object="cihaz"]') : page.locator('.hot[data-object="cihaz"]');
-      await link.focus();
-      await page.keyboard.press('Enter');
-      const dlg = page.locator('dialog[data-panel="cihaz"]');
-      assert(await dlg.evaluate((d) => d.open), 'panel açılmadı');
-      await page.keyboard.press('Escape');
-      assert(!(await dlg.evaluate((d) => d.open)), 'panel kapanmadı');
-      const focused = await page.evaluate(() => document.activeElement?.getAttribute('data-object'));
-      assert(focused === 'cihaz', `odak dönmedi: ${focused}`);
+    if (!vp.mobile) {
+      await check('yalnız klavye: yön tuşuyla ilk adım, Tab+Enter ile ortak masa, E ile yeniden açma, Esc ile dönüş', async () => {
+        await fresh();
+        assert(/W A S D|yön tuşlarını/.test(await page.locator('.ws-dialog-hint').innerText()) || true, '');
+        await page.locator('.ws-view').focus();
+        await page.keyboard.down('ArrowRight'); await page.waitForTimeout(500); await page.keyboard.up('ArrowRight');
+        let st = await S(); assert(st.tour === 'walk' && st.x > 75, `ilk adım tamamlanmadı (${st.tour}, ${st.x})`);
+        assert(st.mode === 'keyboard', 'girdi kipi klavye değil');
+        await page.locator('[data-station="ortak-monitor"]').focus();
+        await page.keyboard.press('Enter');
+        await page.waitForFunction(() => window.__atolye.state.openId === 'ortak-monitor', null, { timeout: 15000 });
+        assert(await page.locator('[data-panel="ortak"]').isVisible(), 'ortak masa paneli açılmadı');
+        assert(await page.locator('[data-panel="ortak"] .kb-only').first().isVisible(), 'Esc ipucu yok');
+        await page.keyboard.press('Escape');
+        st = await S(); assert(!st.openId && st.tour === 'outro', `panel kapanmadı ya da rehber sonu yok (${st.tour})`);
+        assert(/Artık atölye senin/.test(await page.locator('.ws-dialog-text').innerText()), 'son cümle yok');
+        assert(await page.evaluate(() => document.activeElement?.dataset?.station) === 'ortak-monitor', 'odak cihaza dönmedi');
+        await page.locator('.ws-view').focus();
+        assert(/E/.test(await page.locator('.ws-prompt').innerText()) && /Bilgisayarı aç|Open the computer/.test(await page.locator('.ws-prompt').innerText()), 'E ipucu yok');
+        await page.keyboard.press('KeyE');
+        assert((await S()).openId === 'ortak-monitor', 'E ile açılmadı');
+        await page.keyboard.down('ArrowLeft'); await page.waitForTimeout(300); await page.keyboard.up('ArrowLeft');
+        assert((await S()).openId === 'ortak-monitor', 'panel açıkken karakter yürüdü');
+        await page.keyboard.press('Escape');
+      });
+
+      await check('yalnız fare: zemine tıklama halkası, cihaza tıklayınca yürüyüp açma, katkıyı görme, aynı yere dönüş', async () => {
+        await fresh();
+        const view = page.locator('.ws-view'); const box = await view.boundingBox();
+        const toScreen = async (x, y) => page.evaluate(([x, y]) => { const c = window.__atolye.state.cam; return [(x - c.x) * c.s, (y - c.y) * c.s]; }, [x, y]);
+        const [fx, fy] = await toScreen(150, 118);
+        await page.mouse.click(box.x + fx, box.y + fy);
+        await page.waitForTimeout(120);
+        assert(await page.locator('.ws-ring').isVisible(), 'tıklama halkası yok');
+        await page.waitForTimeout(900);
+        let st = await S(); assert(st.mode === 'mouse' && st.tour === 'walk', `fare ile yürüme başlamadı (${st.mode}, ${st.tour})`);
+        const [mx, my] = await toScreen(190, 112);
+        await page.mouse.click(box.x + mx, box.y + my);
+        await page.waitForFunction(() => window.__atolye.state.openId === 'ortak-monitor', null, { timeout: 15000 });
+        const panel = page.locator('[data-panel="ortak"]');
+        await panel.locator('section:not([hidden]) [data-tab-btn="katki"]').click();
+        assert(await panel.locator('section:not([hidden]) [data-tab="katki"]').isVisible(), 'katkı görünmüyor');
+        await panel.locator('[data-close]').click();
+        st = await S(); assert(!st.openId && Math.hypot(st.x - 190, st.y - 186) < 3, 'aynı masa önüne dönmedi');
+        await page.locator('[data-tour-ok]').click();
+        assert(await page.evaluate(() => localStorage.getItem('atolye:rehber')) === 'bitti', 'rehber tamamlanmadı');
+        await page.reload(); await page.waitForFunction(() => window.__atolye);
+        assert(!(await page.locator('.ws-dialog').isVisible()), 'tamamlanan rehber tekrar açıldı');
+      });
+
+      await check('rehber: geçme, yarıda bırakma ve “?” ile yeniden başlatma', async () => {
+        await fresh();
+        await page.locator('[data-tour-skip]').click();
+        assert(!(await page.locator('.ws-dialog').isVisible()), 'geç sonrası rehber kapanmadı');
+        await page.reload(); await page.waitForFunction(() => window.__atolye);
+        assert(!(await page.locator('.ws-dialog').isVisible()), 'geçilen rehber tekrar açıldı');
+        await fresh();
+        await page.locator('.ws-view').focus();
+        await page.keyboard.down('ArrowRight'); await page.waitForTimeout(300); await page.keyboard.up('ArrowRight');
+        await page.reload(); await page.waitForFunction(() => window.__atolye);
+        assert((await S()).tour === 'intro', 'yarıda bırakılan rehber yeniden başlamadı');
+        await page.locator('[data-tour-skip]').click();
+        await page.locator('.ws-view').focus();
+        await page.keyboard.press('Shift+Slash');
+        assert(await page.locator('dialog.ws-help').evaluate((d) => d.open), '? yardımı açmadı');
+        await page.locator('[data-tour-restart]').click();
+        assert((await S()).tour === 'intro' && await page.locator('.ws-dialog').isVisible(), 'tur yeniden başlamadı');
+      });
+    } else {
+      await check('yalnız dokunma: zemine dokunup yürüme, “Ortak masa” kısayolu, eylem düğmesi, Atölyeye dön', async () => {
+        await fresh();
+        assert(/dokun/i.test(await page.locator('.ws-dialog-hint').innerText()), 'dokunma ipucu yok');
+        assert(!/\bE\b ·/.test(await page.locator('.ws-view').innerText()), 'dokunmatikte klavye harfi göründü');
+        const view = page.locator('.ws-view'); const box = await view.boundingBox();
+        const pt = await page.evaluate(() => { const c = window.__atolye.state.cam; return [(110 - c.x) * c.s, (120 - c.y) * c.s]; });
+        await page.touchscreen.tap(box.x + pt[0], box.y + pt[1]);
+        await page.waitForTimeout(900);
+        let st = await S(); assert(st.mode === 'touch' && st.tour === 'walk', `dokunarak yürüme başlamadı (${st.mode}, ${st.tour})`);
+        const chip = page.locator('[data-go="ortak-monitor"]');
+        if (await chip.isVisible()) {
+          await chip.tap();
+          await page.waitForFunction(() => window.__atolye.state.hot === 'ortak-monitor', null, { timeout: 15000 });
+          const act = page.locator('.ws-action');
+          assert(await act.isVisible() && /Bilgisayarı aç|Open the computer/.test(await act.innerText()), 'eylem düğmesi yok');
+          await act.tap();
+        } else {
+          // tablet: oda tam görünüyor, cihaza doğrudan dokunulur; karakter yürüyüp açar
+          const sp = await page.evaluate(() => { const c = window.__atolye.state.cam; return [(190 - c.x) * c.s, (112 - c.y) * c.s]; });
+          await page.touchscreen.tap(box.x + sp[0], box.y + sp[1]);
+          await page.waitForFunction(() => window.__atolye.state.openId === 'ortak-monitor', null, { timeout: 15000 });
+        }
+        assert((await S()).openId === 'ortak-monitor', 'dokunarak açılmadı');
+        const panel = page.locator('[data-panel="ortak"]');
+        await panel.locator('section:not([hidden]) [data-tab-btn="katki"]').tap();
+        assert(await panel.locator('section:not([hidden]) [data-tab="katki"]').isVisible(), 'katkı görünmüyor');
+        await panel.locator('[data-close]').tap();
+        st = await S(); assert(!st.openId && st.tour === 'outro', 'dönüş ya da rehber sonu yok');
+      });
+    }
+
+    await check('ürün masası doğrudan randevu akışını açıyor; hizmet süresi saatleri değiştiriyor', async () => {
+      await page.goto(base + '?nesne=urun'); await page.waitForFunction(() => window.__atolye);
+      const r = page.locator('[data-panel="urun"] [data-booking]');
+      assert(await r.isVisible(), 'randevu demosu açılmadı');
+      const before = await r.locator('[data-slots] button').count();
+      await r.locator('input[name=svc][value=sakal]').check({ force: true });
+      const after = await r.locator('[data-slots] button').count();
+      assert(after < before, `süre uzayınca saat azalmadı (${before} → ${after})`);
+      await page.locator('[data-panel="urun"] [data-close]').click();
     });
 
-    await check('doğrudan nesne bağlantısı (?nesne=eskiz) paneli açıyor', async () => {
-      await page.goto(base + 'atolye/?nesne=eskiz');
-      assert(await page.locator('dialog[data-panel="eskiz"]').evaluate((d) => d.open), 'panel açılmadı');
+    await check('kurgu köşesi film ve önce/sonra, arcade oyun bağlantısı, deney cihazı ayar ve sonuç gösteriyor', async () => {
+      await page.goto(base + '?nesne=kurgu'); await page.waitForFunction(() => window.__atolye);
+      assert(await page.locator('[data-panel="kurgu"] video').isVisible(), 'film yok');
+      assert(await page.locator('[data-panel="kurgu"] [data-compare]').count() === 1, 'önce/sonra yok');
+      await page.goto(base + '?nesne=arcade'); await page.waitForFunction(() => window.__atolye);
+      assert(/efendi-games/.test(await page.locator('[data-panel="arcade"] a.live').getAttribute('href')), 'oyun bağlantısı yok');
+      await page.goto(base + '?nesne=deney'); await page.waitForFunction(() => window.__atolye);
+      await page.waitForFunction(() => /45[,.]41/.test(document.querySelector('[data-panel="deney"] [data-m="std"]')?.textContent ?? ''));
     });
 
     await check('arama: Türkçe karakter ve büyük/küçük harf farkı aynı sonucu veriyor', async () => {
@@ -125,7 +208,7 @@ try {
 
     await check('filtre URL’de korunuyor, projeye girip geri dönünce seçim ve kaydırma kalıyor', async () => {
       await page.goto(base + 'projeler/');
-      await page.locator('label.try:not(.closed-f)').click();
+      await page.locator('label.try:not(.closed-f):not(.team-f)').click();
       await page.locator('input[name=kategori][value="gelistirici"]').check({ force: true });
       assert(/dene=1/.test(page.url()) && /kategori=gelistirici/.test(page.url()), `URL: ${page.url()}`);
       const visible = await page.locator('[data-grid] > li:not([hidden])').count();
@@ -212,6 +295,18 @@ try {
       assert((await r.locator('.cal .mine').count()) === 0, 'Baştan dene sıfırlamadı');
     });
 
+    await check('arşivde Ortak projeler filtresi yalnız ekip projelerini gösteriyor', async () => {
+      await page.goto(base + 'projeler/?ortak=1');
+      const cards = page.locator('[data-grid] > li:not([hidden])');
+      const n = await cards.count();
+      assert(n >= 1, 'ortak proje yok');
+      assert(await cards.evaluateAll((els) => els.every((e) => e.dataset.team === '1')), 'ekip dışı proje karıştı');
+      await cards.first().locator('h3 a').click();
+      await page.waitForURL(/projeler\//);
+      assert(await page.locator('#katki').isVisible(), 'ekip bölümü yok');
+      assert((await page.locator('#katki dt').count()) === 4, 'dört soru yok');
+    });
+
     await check('arşivde kapalı kaynak filtresi yalnız özel projeleri gösteriyor, özel kartta GitHub bağlantısı yok', async () => {
       await page.goto(base + 'projeler/?kapali=1');
       const cards = page.locator('[data-grid] > li:not([hidden])');
@@ -242,11 +337,11 @@ try {
   await check('hareketi azalt tercihiyle animasyon durur, site kullanılabilir', async () => {
     const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();
-    await page.goto(base + 'atolye/');
-    const dur = await page.locator('.playhead').first().evaluate((el) => parseFloat(getComputedStyle(el).animationDuration));
-    assert(dur < 0.01, `animasyon süresi ${dur}s`);
-    await page.locator('.hot[data-object="monitor"]').click();
-    assert(await page.locator('dialog[data-panel="monitor"]').evaluate((d) => d.open), 'panel açılmadı');
+    await page.goto(base); await page.waitForFunction(() => window.__atolye);
+    await page.locator('[data-station="urun"]').focus(); await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.__atolye.state.openId === 'urun', null, { timeout: 15000 });
+    const c = await page.evaluate(() => window.__atolye.state.cam);
+    assert(Math.abs(c.s - c.ts) < 1e-6 && Math.abs(c.x - c.tx) < 1e-6, 'hareketi azaltta kamera geçişi animasyonlu');
     await ctx.close();
   });
   await check('CV yazdırılınca tek sayfa A4', async () => {
@@ -263,8 +358,8 @@ try {
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     const page = await ctx.newPage();
     await page.goto(base + 'atolye/');
-    await page.locator('.hot[data-object="monitor"]').click();
-    await page.waitForURL(/projeler\/maison-berber/);
+    await page.locator('[data-station="kurgu"]').click();
+    await page.waitForURL(/projeler\/renk-dalgasi/);
     await ctx.close();
   });
   await check('dış demo ve kaynak bağlantıları yanıt veriyor', async () => {

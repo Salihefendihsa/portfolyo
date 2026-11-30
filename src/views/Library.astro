@@ -9,6 +9,7 @@ const { lang } = Astro.props;
 const ordered = [...projects].sort((a, b) => (a.featured ?? 99) - (b.featured ?? 99) || b.year - a.year);
 const tryCount = projects.filter(isTryable).length;
 const closedCount = projects.filter((p) => p.private).length;
+const teamCount = projects.filter((p) => p.team).length;
 const strings = { results: ui.resultCount[lang](0).replace('0', '{n}'), copied: t(ui.copied, lang) };
 ---
 <Base lang={lang} path="projeler/" title={t(ui.libTitle, lang)} current="projects">
@@ -32,6 +33,7 @@ const strings = { results: ui.resultCount[lang](0).replace('0', '{n}'), copied: 
 
       <div class="row2">
         <label class="try"><input type="checkbox" name="dene" value="1" /><span>{t(ui.filterTry, lang)} <small>{tryCount}</small></span></label>
+        {teamCount > 0 && <label class="try team-f"><input type="checkbox" name="ortak" value="1" /><span>{lang === 'tr' ? 'Ortak projeler' : 'Joint projects'} <small>{teamCount}</small></span></label>}
         {closedCount > 0 && <label class="try closed-f"><input type="checkbox" name="kapali" value="1" /><span>{lang === 'tr' ? 'Kapalı kaynak çalışmalar' : 'Closed-source work'} <small>{closedCount}</small></span></label>}
         <label class="tech">
           <span>{t(ui.techLabel, lang)}</span>
@@ -71,6 +73,7 @@ const strings = { results: ui.resultCount[lang](0).replace('0', '{n}'), copied: 
   const tech = form.elements.namedItem('teknoloji') as HTMLSelectElement;
   const tryBox = form.elements.namedItem('dene') as HTMLInputElement;
   const closedBox = form.elements.namedItem('kapali') as HTMLInputElement | null;
+  const teamBox = form.elements.namedItem('ortak') as HTMLInputElement | null;
 
   function readUrl() {
     const sp = new URLSearchParams(location.search);
@@ -80,6 +83,7 @@ const strings = { results: ui.resultCount[lang](0).replace('0', '{n}'), copied: 
     tech.value = sp.get('teknoloji') ?? '';
     tryBox.checked = sp.get('dene') === '1';
     if (closedBox) closedBox.checked = sp.get('kapali') === '1';
+    if (teamBox) teamBox.checked = sp.get('ortak') === '1';
   }
 
   function state() {
@@ -89,6 +93,7 @@ const strings = { results: ui.resultCount[lang](0).replace('0', '{n}'), copied: 
       teknoloji: tech.value,
       dene: tryBox.checked ? '1' : '',
       kapali: closedBox?.checked ? '1' : '',
+      ortak: teamBox?.checked ? '1' : '',
     };
   }
 
@@ -102,6 +107,7 @@ const strings = { results: ui.resultCount[lang](0).replace('0', '{n}'), copied: 
         && (!s.teknoloji || (c.dataset.tags ?? '').split('|').includes(s.teknoloji))
         && (!s.dene || c.dataset.try === '1')
         && (!s.kapali || c.dataset.private === '1')
+        && (!s.ortak || c.dataset.team === '1')
         && words.every((w) => hay.includes(w));
       c.hidden = !ok;
       if (ok) n++;

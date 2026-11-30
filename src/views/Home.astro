@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import WorkshopScene from '../components/WorkshopScene.astro';
+import Atelier from '../components/Atelier.astro';
 import ActionLink from '../components/ActionLink.astro';
 import { ui, t, type Lang } from '../lib/i18n';
 import { href, asset, featured, categories, site, stageLabel, projects, categoryOf } from '../lib/data';
@@ -18,26 +18,7 @@ const routes = [
 ].filter(Boolean) as any[];
 ---
 <Base lang={lang} path="">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <h1 class="pixel name">{site.owner.name}</h1>
-        <p class="intro">{site.owner.intro[lang]}</p>
-        <div class="hero-actions">
-          <a class="btn" href={href(lang, 'atolye/')}>{t(ui.exploreWorkshop, lang)}</a>
-          <a class="btn ghost" href={href(lang, 'projeler/')}>{t(ui.browseProjects, lang)}</a>
-        </div>
-      </div>
-      <a class="hero-pick" href={href(lang, `projeler/${hero.slug}/`)}>
-        <img src={asset((hero.thumb ?? hero.cover).src)} alt="" width={(hero.thumb ?? hero.cover).w} height={(hero.thumb ?? hero.cover).h} />
-        <span><b>{hero.title[lang]}</b><span>{hero.summary[lang]}</span><em class="go">{hero.primaryAction.label[lang]}</em></span>
-      </a>
-      <div class="hero-scene">
-        <WorkshopScene lang={lang} id="giris" list={false} />
-        <p class="scene-hint dim">{lang === 'tr' ? 'Masadaki nesnelerin her biri gerçek bir işi açar.' : 'Every object on the desk opens a real piece of work.'}</p>
-      </div>
-    </div>
-  </section>
+  <Atelier lang={lang} />
 
   <section class="featured" aria-labelledby="secili">
     <div class="wrap">

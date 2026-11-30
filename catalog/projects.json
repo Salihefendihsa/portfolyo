@@ -2187,7 +2187,6 @@
     ],
     "stage": "calisiyor",
     "year": 2026,
-    "private": true,
     "repos": [],
     "title": {
       "tr": "MEDWAY",
@@ -2257,6 +2256,62 @@
           "tr": "Harcama bazında beklenen destek ve son başvuru günü. Yerel çalışan sistem, kurgusal örnek hesap.",
           "en": "Expected support and deadline per expense. Locally running system, fictional sample account."
         }
+      },
+      {
+        "src": "media/medway/ekip-panel.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "MEDWAY işletme paneli genel bakışı: “Günaydın, Deniz”, 2026’da geri kazanılacak destek 10,5 milyon TL, aylık eğri, kalemlere göre halka grafik ve yaklaşan süreler listesi.",
+          "en": "MEDWAY business panel overview: “Good morning, Deniz”, 10.5 million TL of support to recover in 2026, a monthly curve, a donut by category and a list of upcoming deadlines."
+        },
+        "caption": {
+          "tr": "İşletme paneli, örnek veriyle (kurgusal klinik). Benim PR’ımdaki haliyle yerelde açıldı; kurum adları örnek adlarla değiştirildi.",
+          "en": "The business panel with sample data (fictional clinic). Opened locally as it was in my PR; organisation names replaced with sample names."
+        },
+        "mine": true
+      },
+      {
+        "src": "media/medway/ekip-kontroller.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Kontroller ekranı: Meta, Birleşik Krallık, İngilizce seçili; reklam metni kutusu ve sağda “5 yüksek” bulgu, her birinde kaynak, kanıt ve düzeltme önerisi.",
+          "en": "Checks screen: Meta, United Kingdom and English selected; the ad-copy box and, on the right, “5 high” findings, each with a source, evidence and a suggested fix."
+        },
+        "caption": {
+          "tr": "Reklam metni kontrolü. Bu sürümde sonuç örnek veridir; gerçek kontrol arka uca bağlanınca yapılıyor.",
+          "en": "Ad-copy check. In this version the result is sample data; the real check runs once the backend is connected."
+        },
+        "mine": true
+      },
+      {
+        "src": "media/medway/ekip-mobil.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Mobil simülasyon sayfası: ortada telefon çerçevesinde tanıtım sitesi, solda uygulama ve cihaz seçimi.",
+          "en": "Mobile simulation page: the marketing site inside a phone frame in the middle, app and device pickers on the left."
+        },
+        "caption": {
+          "tr": "Telefon görünümünü tarayıcıda gösteren simülasyon.",
+          "en": "A simulation showing the phone view in the browser."
+        },
+        "mine": true
+      },
+      {
+        "src": "media/medway/ekip-tanitim.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Tanıtım sitesinin açılışı: örnek bir Instagram reklamında sorunlu ifadeler işaretli, “2 engelleyici, 4 yüksek” etiketi ve “Kliniğinizin reklamı, yayından önce denetlenir.” başlığı.",
+          "en": "Marketing-site hero: problem phrases marked in a sample Instagram ad, a “2 blocking, 4 high” label and the headline “Your clinic’s ad is checked before it runs.”"
+        },
+        "caption": {
+          "tr": "Tanıtım sitesinin açılış bölümü. Fotoğraf Unsplash lisanslı.",
+          "en": "Marketing-site hero. Photo under the Unsplash licence."
+        },
+        "mine": true
       }
     ],
     "story": {
@@ -2269,12 +2324,12 @@
         "en": "The business enters its expenses and patient tickets; the incentive engine computes each item's rate, yearly cap and deadline (payment + 6 months) in code, and the simulator shows which cap a planned budget will hit. On the compliance side a site, ad text or video is scanned; each finding lands in a report with a rule code, source, evidence and a fix, and code verifies that the quoted evidence really appears on the page."
       },
       "contribution": {
-        "tr": "Ürünün tamamı: FastAPI arka uç, 65 kurallık sürümlü kural kitaplığı, teşvik motoru, iş kuyruğu, işletme/yönetici panelleri ve sunum videosu.",
-        "en": "The whole product: FastAPI backend, the versioned 65-rule library, the incentive engine, the job queue, the business and admin panels, and the presentation video."
+        "tr": "Ön yüzün tamamı: kaydırmayla canlanan tanıtım sitesi, işletme paneli (genel bakış, kontroller, teşvik, takvim), yönetici paneli, giriş ekranı ve telefonu tarayıcıda gösteren mobil simülasyon. Ayrıca arka uçta üretim Docker imajı, günlük temizlik işi, IP bazlı giriş sınırlama, yapay zekâ kullanım kaydı ve kanıt-rıza arşivi gibi commit’ler hesabımdan gönderildi.",
+        "en": "The whole front end: a scroll-animated marketing site, the business panel (overview, checks, incentives, calendar), the admin panel, the login screen and a mobile simulation that shows the phone in the browser. Backend commits such as the production Docker image, a daily cleanup job, per-IP login throttling, AI usage logging and an evidence-and-consent archive were also pushed from my account."
       },
       "evidence": {
-        "tr": "Kaynak kodu özel. 35 commit’in hepsi benim; geçmiş tek günde modül modül aktarıldığı için geliştirme takvimini göstermiyor.",
-        "en": "Source is private. All 35 commits are mine; history was imported module by module on one day, so it does not show the development timeline."
+        "tr": "MEDWAY, Mehmet Çolaker ile birlikte geliştirildi. Ön yüzü ekleyen pull request ve sonraki commit’ler ekip deposunda; benim depom aynı kodun bir kopyası.",
+        "en": "MEDWAY was built together with Mehmet Çolaker. The pull request that added the front end and later commits are in the team repository; my own repository is a copy of the same code."
       },
       "now": {
         "tr": "Yerelde uçtan uca çalışıyor (Docker'lı ya da yalnız Python ile, SQLite); canlıya alınmadı, herkese açık adresi yok. Yapay zekâ kontrolleri için Claude API anahtarı gerekiyor.",
@@ -2316,6 +2371,35 @@
         "klinik"
       ],
       "en": []
+    },
+    "team": {
+      "lead": true,
+      "members": [
+        {
+          "login": "mehmetcolaker",
+          "name": "Mehmet Çolaker",
+          "did": {
+            "tr": "Depoyu açtı; arka ucun ilk kurulumunu, doğrulama hattı testlerini, ön yüzün giriş ve reklam kontrolünün API’ye bağlanmasını, yüklenen dosyaların korunmasını, CI düzeltmelerini ve ana sayfa yükleme düzeltmelerini yaptı.",
+            "en": "Opened the repository; did the initial backend setup, verification-pipeline tests, wiring the front end’s login and ad checks to the API, protecting uploaded files, CI fixes and home-page loading fixes."
+          }
+        }
+      ],
+      "together": {
+        "tr": "Mehmet arka ucu ve kural doğrulamasını kurdu, ben ön yüzü tasarlayıp yazdım; sonra ikimiz ön yüzü API’ye bağlayıp sistemi yerelde tek tıkla açılır hale getirdik.",
+        "en": "Mehmet set up the backend and rule checks, I designed and wrote the front end; then we both wired the front end to the API and made the system start locally in one click."
+      },
+      "myRole": {
+        "tr": "Ön yüzün tamamı: kaydırmayla canlanan tanıtım sitesi, işletme paneli (genel bakış, kontroller, teşvik, takvim), yönetici paneli, giriş ekranı ve telefonu tarayıcıda gösteren mobil simülasyon. Ayrıca arka uçta üretim Docker imajı, günlük temizlik işi, IP bazlı giriş sınırlama, yapay zekâ kullanım kaydı ve kanıt-rıza arşivi gibi commit’ler hesabımdan gönderildi.",
+        "en": "The whole front end: a scroll-animated marketing site, the business panel (overview, checks, incentives, calendar), the admin panel, the login screen and a mobile simulation that shows the phone in the browser. Backend commits such as the production Docker image, a daily cleanup job, per-IP login throttling, AI usage logging and an evidence-and-consent archive were also pushed from my account."
+      },
+      "myVisible": {
+        "tr": "Bu sayfadaki bütün ekranlar: panel, kontroller, mobil simülasyon ve tanıtım sitesi.",
+        "en": "Every screen on this page: the panel, checks, mobile simulation and the marketing site."
+      },
+      "tryIt": {
+        "tr": "Ortak masadaki bilgisayarda ve bu sayfada: ön yüzün yerelde örnek veriyle çalıştırılmasından alınan panel, kontroller, mobil simülasyon ve tanıtım sitesi ekranları, ayrıca kısa tanıtım videosu.",
+        "en": "On the shared-table computer and on this page: panel, checks, mobile simulation and marketing-site screens taken from the front end running locally with sample data, plus a short presentation video."
+      }
     }
   },
   {
@@ -2646,6 +2730,34 @@
         "işletme"
       ],
       "en": []
+    },
+    "team": {
+      "members": [
+        {
+          "login": "talhamercan",
+          "name": "Talha Mercan",
+          "did": {
+            "tr": "İlk sürümü kurdu: sunucu, web ve Flutter mobil uygulamanın iskeleti (tek commit); ayrıca kendi deposuna kuyumculara satış için bir satış ajanı modülü ekledi.",
+            "en": "Built the first version: the scaffold of the backend, web and Flutter mobile app (one commit); he also added a sales-agent module for selling to jewellers in his repository."
+          }
+        }
+      ],
+      "together": {
+        "tr": "Talha Mercan projenin ilk iskeletini kurdu; fiyat motoru, sağlayıcılar, ekranlar ve testlerle ürünü ben geliştirdim.",
+        "en": "Talha Mercan set up the first scaffold; I built the product: the price engine, providers, screens and tests."
+      },
+      "myRole": {
+        "tr": "Backend, fiyat motoru, çoklu kaynak/yedeğe geçiş mantığı, web arayüzleri (müşteri, vitrin, yönetim), Flutter uygulaması, testler ve kurulum betikleri; depodaki 178 commit'in 177'si.",
+        "en": "Backend, price engine, multi-source failover logic, web UIs (customer, in-store screen, admin), Flutter app, tests and deployment scripts; 177 of the repo's 178 commits."
+      },
+      "myVisible": {
+        "tr": "Katalogdaki vitrin ekranı ve yönetim görselleri.",
+        "en": "The shop-screen and admin images in the catalog entry."
+      },
+      "tryIt": {
+        "tr": "Katalogdaki kayda bakın.",
+        "en": "See the catalog entry."
+      }
     }
   },
   {
@@ -2815,6 +2927,41 @@
         "işletme"
       ],
       "en": []
+    },
+    "team": {
+      "members": [
+        {
+          "login": "talhamercan",
+          "name": "Talha Mercan",
+          "did": {
+            "tr": "Barkod ve stok sisteminin ilk sürümünü başlattı; satış, kasa, modül sistemi, yönetim paneli, mobil uygulama ve güvenlik sprintleri dahil depodaki işin büyük kısmı.",
+            "en": "Started the first version of the barcode and stock system; most of the repository’s work including sales, tills, the module system, the admin panel, the mobile app and security sprints."
+          }
+        },
+        {
+          "login": "Huseyin-creator",
+          "did": {
+            "tr": "Ortak geliştirici: süper admin ve platform paneli, sektör paketleri, mobil tema ve okunurluk düzeltmeleri, migration düzenlemeleri.",
+            "en": "Co-developer: the super-admin and platform panel, sector packages, mobile theme and readability fixes, migration cleanups."
+          }
+        }
+      ],
+      "together": {
+        "tr": "Talha Mercan ve Huseyin-creator ile her sektöre uygun bir barkodlu satış-stok sistemi geliştirdik; ben bu tabanı kırtasiyelere uyarlayıp Kalemlik’e dönüştürdüm ve daha sonra kendi deposunda sürdürdüm.",
+        "en": "With Talha Mercan and Huseyin-creator we built a barcode sales and stock system for any sector; I adapted that base for stationery shops, turned it into Kalemlik and later continued it in its own repository."
+      },
+      "myRole": {
+        "tr": "Kırtasiye için sade menülü modül profili, kasa ve mobil satış toplamının kalem bazlı KDV ile sunucudaki satış fonksiyonuna eşitlenmesi, okul listesi paket fiyatının tahsil edilmesi, iade ve iptalde veresiye kuralı, Excel içe aktarmanın toplu uç noktaya taşınması, Kalemlik renk sistemi ve logosu, tanıtım sayfası ve talep formu, web ve mobilde dahili barkod üretimi, sayım fark raporu ve demo mağaza verisi.",
+        "en": "A simplified module profile for stationery, matching till and mobile sale totals to the server sale function with per-line VAT, charging the school-list bundle price, the credit rule on returns and cancellations, moving Excel import to a bulk endpoint, the Kalemlik colour system and logo, the landing page and lead form, internal barcode generation on web and mobile, the stock-count variance report and demo store data."
+      },
+      "myVisible": {
+        "tr": "Katalogdaki Kalemlik ekranlarında okul listesi, hızlı kasa ve telefonla sayım bölümleri.",
+        "en": "The school list, quick checkout and phone stock-count sections in the Kalemlik catalog screens."
+      },
+      "tryIt": {
+        "tr": "Katalogdaki Kalemlik kaydındaki tanıtım sitesi.",
+        "en": "The product site linked from the Kalemlik catalog entry."
+      }
     }
   },
   {
@@ -4562,6 +4709,1016 @@
         "oyuncak",
         "sepet",
         "vitrin"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "davetiye-editoru",
+    "status": "published",
+    "featured": null,
+    "category": "urunler",
+    "tags": [
+      "React",
+      "Vite",
+      "docx",
+      "QR kod",
+      "localStorage"
+    ],
+    "stage": "prototip",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Davetiye Editörü",
+      "en": "Invitation Editor"
+    },
+    "summary": {
+      "tr": "Matbaaların düğün, sünnet ve nişan davetiyelerini şablonla hazırlayıp davetli listesiyle baskıya hazır Word dosyasına çevirdiği web aracı.",
+      "en": "A web tool that lets print shops prepare wedding, circumcision and engagement invitations from templates and turn them, with a guest list, into a print-ready Word file."
+    },
+    "stageNote": {
+      "tr": "Yerelde çalıştırdım: şablon seçme, metin düzenleme, davetli listesi, otomatik kayıt ve Word dışa aktarma çalışıyor. Tek günde yapılmış bir çalışma; Cloudflare Pages ayarı var ama herkese açık adresi doğrulanamadı.",
+      "en": "I ran it locally: picking templates, editing text, the guest list, autosave and Word export work. It was built in a single day; a Cloudflare Pages config exists but no public address could be verified."
+    },
+    "cover": {
+      "src": "media/davetiye-editoru/ekip-01-nisan-davetiyesi.webp",
+      "w": 1440,
+      "h": 900,
+      "alt": {
+        "tr": "Davetiye editörü: solda nişan davetiyesi türü ve kurgusal isimlerle dolu metin alanları, sağda A4 sayfada on adet nişan davetiyesi kartı; üstte “Otomatik kaydedildi” göstergesi.",
+        "en": "Invitation editor: left, the engagement type and text fields filled with fictional names; right, ten engagement cards on an A4 sheet; an “Autosaved” indicator at the top."
+      }
+    },
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/davetiye-editoru/#katki",
+      "label": {
+        "tr": "Ekip projesini incele",
+        "en": "Read the team project"
+      }
+    },
+    "links": [],
+    "media": [
+      {
+        "src": "media/davetiye-editoru/ekip-02-nisan-sozleri.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "“Hazır Davetiye Sözleri” penceresi, “Nişan Sözleri” sekmesi açık: “Söz Kesimi”, “İlk Adım”, “Mutlu Başlangıç” gibi kategorili söz kartları.",
+          "en": "The “Ready-made quotes” dialog with the “Engagement quotes” tab open: categorised cards such as “Promise”, “First step”, “Happy beginning”."
+        },
+        "caption": {
+          "tr": "Söz kütüphanesinin nişan sekmesi.",
+          "en": "The engagement tab of the quotes library."
+        },
+        "mine": true
+      }
+    ],
+    "story": {
+      "who": {
+        "tr": "Matbaaların düğün, sünnet ve nişan davetiyelerini şablonla hazırlayıp davetli listesiyle baskıya hazır Word dosyasına çevirdiği web aracı.",
+        "en": "A web tool that lets print shops prepare wedding, circumcision and engagement invitations from templates and turn them, with a guest list, into a print-ready Word file."
+      },
+      "flow": {
+        "tr": "Şablon seçilir ya da metin yapıştırılıp alanlar otomatik doldurulur → söz kütüphanesinden metin eklenir → davetli listesi girilir → A4 sayfadaki kartlar canlı görülür → tasarım tarayıcıda kendiliğinden kaydedilir → baskıya hazır Word dosyası indirilir.",
+        "en": "Pick a template or paste text to auto-fill the fields → add a quote from the library → enter the guest list → see the cards on the A4 sheet live → the design saves itself in the browser → download a print-ready Word file."
+      },
+      "contribution": {
+        "tr": "Metinden otomatik algılanan ama arayüzde karşılığı olmayan nişan türünü uçtan uca bağladım (şablon, tema düğmesi, söz sekmesi, dosya adı), söz kütüphanesine nişan sözleri dahil 240 satır yeni metin ekledim, tasarımın tarayıcıda 1,5 saniye gecikmeyle otomatik kaydedilmesini ve kota uyarısını yazdım, Cloudflare Pages ayarını yaptım.",
+        "en": "I wired up the engagement type end to end, which the text parser detected but the UI did not support (template, theme button, quotes tab, file name), added about 240 lines of new quotes including engagement ones, wrote debounced 1.5-second autosave in the browser with a quota warning, and set up Cloudflare Pages."
+      },
+      "evidence": {
+        "tr": "Ekip deposundaki commit, pull request ve görev kayıtlarından doğrulandı; kaynak kodu ekibe ait ve özel.",
+        "en": "Verified from commits, pull requests and task records in the team repository; the source belongs to the team and is private."
+      },
+      "now": {
+        "tr": "Yerelde çalıştırdım: şablon seçme, metin düzenleme, davetli listesi, otomatik kayıt ve Word dışa aktarma çalışıyor. Tek günde yapılmış bir çalışma; Cloudflare Pages ayarı var ama herkese açık adresi doğrulanamadı.",
+        "en": "I ran it locally: picking templates, editing text, the guest list, autosave and Word export work. It was built in a single day; a Cloudflare Pages config exists but no public address could be verified."
+      }
+    },
+    "team": {
+      "members": [
+        {
+          "login": "talhamercan",
+          "name": "Talha Mercan",
+          "did": {
+            "tr": "Uygulamanın tamamını içeren ilk sürümü yazdı: editör, şablonlar, metinden otomatik doldurma, QR kod ve Word çıktısı.",
+            "en": "Wrote the first version containing the whole app: the editor, templates, auto-fill from pasted text, QR codes and Word export."
+          }
+        }
+      ],
+      "together": {
+        "tr": "Talha Mercan’ın yazdığı davetiye editörünü, matbaaların kullanacağı şekilde tamamladık.",
+        "en": "We completed Talha Mercan’s invitation editor so print shops could use it."
+      },
+      "myRole": {
+        "tr": "Metinden otomatik algılanan ama arayüzde karşılığı olmayan nişan türünü uçtan uca bağladım (şablon, tema düğmesi, söz sekmesi, dosya adı), söz kütüphanesine nişan sözleri dahil 240 satır yeni metin ekledim, tasarımın tarayıcıda 1,5 saniye gecikmeyle otomatik kaydedilmesini ve kota uyarısını yazdım, Cloudflare Pages ayarını yaptım.",
+        "en": "I wired up the engagement type end to end, which the text parser detected but the UI did not support (template, theme button, quotes tab, file name), added about 240 lines of new quotes including engagement ones, wrote debounced 1.5-second autosave in the browser with a quota warning, and set up Cloudflare Pages."
+      },
+      "myVisible": {
+        "tr": "“Sade & Zarif Nişan” şablonu, söz kütüphanesindeki “Nişan Sözleri” sekmesi ve üst çubuktaki “Otomatik kaydedildi” göstergesi.",
+        "en": "The “Simple & elegant engagement” template, the “Engagement quotes” tab in the quotes library and the “Autosaved” indicator in the top bar."
+      },
+      "tryIt": {
+        "tr": "Herkese açık demo yok; ekran görüntüleri yerel kurulumda kurgusal isim ve adreslerle alındı.",
+        "en": "No public demo; the screenshots were taken on a local install with fictional names and addresses."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "davetiye",
+        "düğün",
+        "nişan",
+        "baskı",
+        "tasarım"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "devi",
+    "status": "published",
+    "featured": null,
+    "category": "yapay-zeka",
+    "tags": [
+      "React Native",
+      "Expo",
+      "React",
+      "TypeScript",
+      "Firebase",
+      "i18n"
+    ],
+    "stage": "gelistiriliyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Devi",
+      "en": "Devi"
+    },
+    "summary": {
+      "tr": "Öğrencinin konusunu yazıp ya da ders materyalini yükleyip yol haritası, quiz, kart ve günlük çalışma planını tek akışta aldığı yapay zekâ destekli öğrenme uygulaması.",
+      "en": "An AI-assisted study app where a student types a topic or uploads course material and gets a roadmap, quizzes, flashcards and a daily study plan in one flow."
+    },
+    "stageNote": {
+      "tr": "Mobil uygulama, web uygulaması, yönetim paneli ve sunucu fonksiyonları aynı depoda, testleriyle birlikte. Web uygulamasını yerel emülatörde demo hesabıyla çalıştırdım: giriş, ana sayfa, yol haritası, kartlar, yanlış defteri ve sınav takvimi açılıyor. Mağazada yayında olduğu ya da herkese açık bir adresi olduğu doğrulanamadı.",
+      "en": "The mobile app, web app, admin panel and server functions live in one repository with tests. I ran the web app locally against emulators with a demo account: sign-in, home, roadmap, flashcards, mistake book and exam calendar all open. A store release or a public address could not be verified."
+    },
+    "cover": {
+      "src": "media/devi/ekip-01-ana-sayfa.webp",
+      "w": 1440,
+      "h": 900,
+      "alt": {
+        "tr": "Devi web uygulaması ana sayfası: “İyi günler, Demo”, günlük seri, XP, yol haritası sayıları ve “Türev” ile “İngilizce dil bilgisi” yol haritası kartları.",
+        "en": "Devi web app home page: “Good afternoon, Demo”, streak, XP and roadmap counters, and roadmap cards for “Derivatives” and “English grammar”."
+      }
+    },
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/devi/#katki",
+      "label": {
+        "tr": "Ekip projesini incele",
+        "en": "Read the team project"
+      }
+    },
+    "links": [],
+    "media": [
+      {
+        "src": "media/devi/ekip-02-yanlis-defteri.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Yanlış defteri: türev sorularında öğrencinin cevabı ile doğru cevap yan yana, “Tekrar ettim, doğru bildim” ve “Öğrendim” düğmeleri.",
+          "en": "Mistake book: the student’s answer next to the correct answer for derivative questions, with “Reviewed, got it right” and “Learned” buttons."
+        },
+        "caption": {
+          "tr": "Yanlış yapılan sorular aralıklı tekrarla geri geliyor.",
+          "en": "Missed questions come back with spaced repetition."
+        },
+        "mine": true
+      },
+      {
+        "src": "media/devi/ekip-03-sinav-takvimi.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Sınav takvimi: iki sınav kartı, kalan gün sayısı, çalışma fazı ve “Haftalık planı takvime ekle (.ics)” düğmesi.",
+          "en": "Exam calendar: two exam cards with days remaining, the study phase and an “Add weekly plan to calendar (.ics)” button."
+        },
+        "caption": {
+          "tr": "Sınava kalan güne göre çalışma fazı ve takvime aktarılabilir plan.",
+          "en": "Study phase by days remaining, with a plan you can export to a calendar."
+        },
+        "mine": true
+      },
+      {
+        "src": "media/devi/ekip-04-yol-haritasi.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Türev yol haritası: 5 aşamanın 2’si tamamlandı, her aşamada süre ve “Konu özetini aç” notu, sağ üstte “Quiz başlat”.",
+          "en": "Derivatives roadmap: 2 of 5 stages done, each stage with a duration and an “Open topic summary” note, “Start quiz” at the top right."
+        },
+        "caption": {
+          "tr": "Yol haritası ekranı; bu ekranın büyük kısmı ekip arkadaşımın işi.",
+          "en": "The roadmap screen; most of this screen is my teammate’s work."
+        }
+      },
+      {
+        "src": "media/devi/ekip-ana-ekran.webp",
+        "w": 720,
+        "h": 1600,
+        "alt": {
+          "tr": "Devi ana ekranı, açık tema: “Günaydın Demo Öğrenci”, materyal yükle düğmesi, 30 dakikalık günlük hedef seçimi ve “Günlük görevler” kartında “1 quiz çöz +20 XP”.",
+          "en": "Devi home screen, light theme: “Good morning Demo Öğrenci”, an upload-material button, a 30-minute daily goal picker and the “Daily quests” card with “Take 1 quiz +20 XP”."
+        },
+        "caption": {
+          "tr": "Yeni tasarım sistemiyle ana ekran ve günlük görevler. Emülatörde demo hesapla alınmış ekran görüntüsü.",
+          "en": "The home screen in the new design system with daily quests. Emulator screenshot with a demo account."
+        },
+        "mine": true
+      },
+      {
+        "src": "media/devi/ekip-ingilizce-koyu.webp",
+        "w": 720,
+        "h": 1600,
+        "alt": {
+          "tr": "Aynı ana ekran koyu tema ve İngilizce: “Good morning”, “Upload material”, “Today’s plan”, “Daily quests”.",
+          "en": "The same home screen in dark theme and English: “Good morning”, “Upload material”, “Today’s plan”, “Daily quests”."
+        },
+        "caption": {
+          "tr": "Uygulamanın İngilizce ve koyu tema hali.",
+          "en": "The app in English with the dark theme."
+        },
+        "mine": true
+      }
+    ],
+    "story": {
+      "who": {
+        "tr": "Öğrencinin konusunu yazıp ya da ders materyalini yükleyip yol haritası, quiz, kart ve günlük çalışma planını tek akışta aldığı yapay zekâ destekli öğrenme uygulaması.",
+        "en": "An AI-assisted study app where a student types a topic or uploads course material and gets a roadmap, quizzes, flashcards and a daily study plan in one flow."
+      },
+      "flow": {
+        "tr": "Öğrenci konu yazar ya da materyal yükler → sunucu fonksiyonu yapay zekâyla aşamalı yol haritası, quiz ve kart üretir → quiz cevapları sunucudaki anahtarla puanlanır, XP ve görev ilerlemesi sunucuda yazılır → yanlışlar yanlış defterine düşer ve aralıklı tekrarla geri gelir → sınav takvimine göre günlük plan ve hatırlatma bildirimi oluşur.",
+        "en": "The student types a topic or uploads material → a server function uses AI to build a staged roadmap, quizzes and cards → quiz answers are scored against a server-side key and XP and quest progress are written on the server → wrong answers go to a mistake book and come back with spaced repetition → a daily plan and reminders follow from the exam calendar."
+      },
+      "contribution": {
+        "tr": "Quiz cevap anahtarını ve XP hesabını sunucuya taşıdım, yönetici yetkisini özel izinle sınırladım, yapay zekâ çağrılarına zaman aşımı, yeniden deneme ve kota iadesi ekledim. Mobil ekranları yeni tasarım sistemine geçirdim, web uygulamasının ana sayfa, yanlış defteri, sınav takvimi, istatistik ve tanıtım sayfalarını yazdım, yönetim panelini React ile yeniden kurdum, üç uygulamayı Türkçe-İngilizce yaptım, anlık bildirimleri ve günlük görevleri ekledim, emülatör ve sahte yapay zekâyla uçtan uca testleri ve demo verisi kurucusunu yazdım.",
+        "en": "I moved the quiz answer key and XP calculation to the server, restricted admin rights to a custom claim, and added timeouts, retries and quota refunds to AI calls. I moved the mobile screens to a new design system, wrote the web app’s home, mistake book, exam calendar, stats and marketing pages, rebuilt the admin panel in React, made the three apps Turkish-English, added push notifications and daily quests, and wrote end-to-end tests with emulators and a fake AI plus the demo-data seeder."
+      },
+      "evidence": {
+        "tr": "Ekip deposundaki commit, pull request ve görev kayıtlarından doğrulandı; kaynak kodu ekibe ait ve özel.",
+        "en": "Verified from commits, pull requests and task records in the team repository; the source belongs to the team and is private."
+      },
+      "now": {
+        "tr": "Mobil uygulama, web uygulaması, yönetim paneli ve sunucu fonksiyonları aynı depoda, testleriyle birlikte. Web uygulamasını yerel emülatörde demo hesabıyla çalıştırdım: giriş, ana sayfa, yol haritası, kartlar, yanlış defteri ve sınav takvimi açılıyor. Mağazada yayında olduğu ya da herkese açık bir adresi olduğu doğrulanamadı.",
+        "en": "The mobile app, web app, admin panel and server functions live in one repository with tests. I ran the web app locally against emulators with a demo account: sign-in, home, roadmap, flashcards, mistake book and exam calendar all open. A store release or a public address could not be verified."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Puanı istemci değil sunucu verir",
+          "en": "The server, not the client, awards points"
+        },
+        "problem": {
+          "tr": "Quiz cevap anahtarı ve XP hesabı uygulamanın içindeydi; değiştirilmiş bir istemci liderlik tablosunu bozabilirdi.",
+          "en": "The quiz answer key and XP calculation lived in the app; a modified client could have broken the leaderboard."
+        },
+        "choice": {
+          "tr": "Cevap anahtarını yalnızca sunucuda tuttum, puanlamayı ve XP yazımını sunucu fonksiyonuna taşıdım; liderlik tablosu herkese açık ayrı bir özetten okunuyor.",
+          "en": "I kept the answer key only on the server, moved scoring and XP writes into a server function, and made the leaderboard read from a separate public projection."
+        },
+        "effect": {
+          "tr": "İstemci artık kendine puan yazamıyor; liderlikte yalnızca görünen ad, seviye ve XP paylaşılıyor.",
+          "en": "The client can no longer award itself points; the leaderboard only shares display name, level and XP."
+        },
+        "evidence": {
+          "label": "Ekip deposundaki kayıt"
+        }
+      }
+    ],
+    "team": {
+      "members": [
+        {
+          "login": "talhamercan",
+          "name": "Talha Mercan",
+          "did": {
+            "tr": "Depoyu ve uygulamanın ilk sürümünü kurdu; ürün sahibi. Ekim-Kasım 2026’da yeni görsel düzen, hafıza tahmini, hızlı tekrar, Anki/CSV içe-dışa aktarma, sınav paketi, öğrenci e-posta doğrulaması, mağaza derlemeleri ve kurucu iş planı üzerinde çalıştı.",
+            "en": "Created the repository and the first version of the app; product owner. In Oct-Nov 2026 he worked on the visual layout, memory forecasts, quick review, Anki/CSV import-export, the exam pack, student e-mail verification, store builds and the founder business plan."
+          }
+        }
+      ],
+      "together": {
+        "tr": "Talha Mercan’ın başlattığı öğrenme uygulamasını birlikte lansmana hazırladık. O ürün kararlarını ve öğrenme özelliklerini sürdürdü; ben güvenlik, tasarım, web ve dil tarafını üstlendim. Hedef kullanıcı sınava hazırlanan lise ve üniversite öğrencileri.",
+        "en": "Together we prepared the study app Talha Mercan started for launch. He kept driving product decisions and learning features; I took on security, design, web and languages. The target users are high-school and university students preparing for exams."
+      },
+      "myRole": {
+        "tr": "Quiz cevap anahtarını ve XP hesabını sunucuya taşıdım, yönetici yetkisini özel izinle sınırladım, yapay zekâ çağrılarına zaman aşımı, yeniden deneme ve kota iadesi ekledim. Mobil ekranları yeni tasarım sistemine geçirdim, web uygulamasının ana sayfa, yanlış defteri, sınav takvimi, istatistik ve tanıtım sayfalarını yazdım, yönetim panelini React ile yeniden kurdum, üç uygulamayı Türkçe-İngilizce yaptım, anlık bildirimleri ve günlük görevleri ekledim, emülatör ve sahte yapay zekâyla uçtan uca testleri ve demo verisi kurucusunu yazdım.",
+        "en": "I moved the quiz answer key and XP calculation to the server, restricted admin rights to a custom claim, and added timeouts, retries and quota refunds to AI calls. I moved the mobile screens to a new design system, wrote the web app’s home, mistake book, exam calendar, stats and marketing pages, rebuilt the admin panel in React, made the three apps Turkish-English, added push notifications and daily quests, and wrote end-to-end tests with emulators and a fake AI plus the demo-data seeder."
+      },
+      "myVisible": {
+        "tr": "Web uygulamasının ana sayfası, yanlış defteri ve sınav takvimi ekranları; mobilde yeni tasarımlı ana ekran, günlük görevler kartı ve İngilizce arayüz.",
+        "en": "The web app’s home, mistake book and exam calendar screens; on mobile, the redesigned home screen, the daily quests card and the English interface."
+      },
+      "tryIt": {
+        "tr": "Herkese açık demo yok. Ekran görüntüleri depodaki demo verisi kurucusuyla, yerel emülatörde kurgusal bir öğrenci hesabıyla alındı.",
+        "en": "No public demo. The screenshots were taken on local emulators with a fictional student account created by the repository’s demo-data seeder."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "öğrenme",
+        "eğitim",
+        "quiz",
+        "çalışma planı",
+        "sınav",
+        "mobil"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "dreamind",
+    "status": "published",
+    "featured": null,
+    "category": "yapay-zeka",
+    "tags": [
+      "Flutter",
+      "FastAPI",
+      "PostgreSQL",
+      "Gemini",
+      "Google Play"
+    ],
+    "stage": "yayinda",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "DreaMind",
+      "en": "DreaMind"
+    },
+    "summary": {
+      "tr": "Kullanıcının rüyasını yazıp yapay zekâdan yorum aldığı, kredi ve reklamla çalışan mobil uygulama; beş kişilik bir ekibin Google Play’de yayımladığı ürün.",
+      "en": "A mobile app where users write down a dream and get an AI interpretation, running on credits and ads; a product a five-person team published on Google Play."
+    },
+    "stageNote": {
+      "tr": "Google Play’de yayında (50+ indirme). Onun bu üründeki tek doğrulanabilir izi mağaza görsellerinin değiştirilmesi göreviydi; kod katkısı yok.",
+      "en": "Live on Google Play (50+ downloads). His only verifiable trace in this product is the task of replacing the store images; no code contribution."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/dreamind/#katki",
+      "label": {
+        "tr": "Ekip projesini incele",
+        "en": "Read the team project"
+      }
+    },
+    "links": [],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "Kullanıcının rüyasını yazıp yapay zekâdan yorum aldığı, kredi ve reklamla çalışan mobil uygulama; beş kişilik bir ekibin Google Play’de yayımladığı ürün.",
+        "en": "A mobile app where users write down a dream and get an AI interpretation, running on credits and ads; a product a five-person team published on Google Play."
+      },
+      "flow": {
+        "tr": "Kullanıcı Google ya da e-postayla giriş yapar → rüyasını yazar → arka uç kredi düşüp Gemini ile yorum üretir → yorum geçmişe kaydedilir → kredi bitince reklam izleyerek ya da satın alarak kredi alınır.",
+        "en": "The user signs in with Google or e-mail → writes a dream → the backend deducts a credit and generates an interpretation with Gemini → it is saved to history → when credits run out more can be earned by watching an ad or bought."
+      },
+      "contribution": {
+        "tr": "Kayıtlara göre Google Play mağaza görsellerinin yenilenmesi görevini üstlendim ve kapattım; hangi görselleri hazırladığım depoda kayıtlı değil.",
+        "en": "According to the records I took on and closed the task of refreshing the Google Play store images; which images I made is not recorded in the repository."
+      },
+      "evidence": {
+        "tr": "Ekip deposundaki commit, pull request ve görev kayıtlarından doğrulandı; kaynak kodu ekibe ait ve özel.",
+        "en": "Verified from commits, pull requests and task records in the team repository; the source belongs to the team and is private."
+      },
+      "now": {
+        "tr": "Google Play’de yayında (50+ indirme). Onun bu üründeki tek doğrulanabilir izi mağaza görsellerinin değiştirilmesi göreviydi; kod katkısı yok.",
+        "en": "Live on Google Play (50+ downloads). His only verifiable trace in this product is the task of replacing the store images; no code contribution."
+      }
+    },
+    "team": {
+      "members": [
+        {
+          "login": "mbesirkesen",
+          "name": "mbesirkesen",
+          "did": {
+            "tr": "Arka uçta en çok commit’i olan kişi (FastAPI servisinin büyük kısmı).",
+            "en": "The person with the most backend commits (most of the FastAPI service)."
+          }
+        },
+        {
+          "login": "Furkan-Can-Bayrak",
+          "name": "Furkan Can Bayrak",
+          "did": {
+            "tr": "Arka uç, otomatik yayın (main’e birleşince canlıya alma), reklam izleme hız sınırı; görevleri açıp ekibe dağıttı.",
+            "en": "Backend, automatic deployment on merge to main, a rate limit on the watch-ad endpoint; opened tasks and assigned them to the team."
+          }
+        },
+        {
+          "login": "mecidztrko",
+          "name": "Abdulmecit Öztürk",
+          "did": {
+            "tr": "Flutter arayüzü (giriş-kayıt ekranları, oturumun hatırlanması, dil seçimi) ve kayıtta e-posta doğrulama düzeltmesi.",
+            "en": "The Flutter UI (login/sign-up screens, remembering the session, language picker) and an e-mail verification fix at sign-up."
+          }
+        },
+        {
+          "login": "Yigit-Kerem-Canbay",
+          "name": "Yiğit Kerem Canbay",
+          "did": {
+            "tr": "Açılış ekranı, Google ile giriş düzeltmeleri, performans iyileştirmesi, rüya kredi sistemi ve Play Store sürüm güncellemeleri.",
+            "en": "Splash screen, Google sign-in fixes, performance work, the dream-credit system and Play Store version bumps."
+          }
+        },
+        {
+          "login": "SametAltuner",
+          "name": "Samet Altuner",
+          "did": {
+            "tr": "Arka uçta.",
+            "en": "2 backend commits."
+          }
+        }
+      ],
+      "together": {
+        "tr": "Ekip görevleri proje panosunda dağıttı; bana mağaza görsellerinin yenilenmesi görevi düştü.",
+        "en": "The team split tasks on a project board; the store-image refresh task was assigned to me."
+      },
+      "myRole": {
+        "tr": "Kayıtlara göre Google Play mağaza görsellerinin yenilenmesi görevini üstlendim ve kapattım; hangi görselleri hazırladığım depoda kayıtlı değil.",
+        "en": "According to the records I took on and closed the task of refreshing the Google Play store images; which images I made is not recorded in the repository."
+      },
+      "myVisible": {
+        "tr": "Doğrulanabilir bir görsel yok.",
+        "en": "No verifiable image."
+      },
+      "tryIt": {
+        "tr": "Google Play’den indirilebilir.",
+        "en": "It can be installed from Google Play."
+      },
+      "roleUnclear": true
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "rüya",
+        "yapay zeka",
+        "mobil",
+        "google play"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "elova",
+    "status": "published",
+    "featured": null,
+    "category": "urunler",
+    "tags": [
+      "Flutter",
+      "Dart",
+      "Supabase",
+      "PostgreSQL RLS",
+      "Edge Functions",
+      "l10n"
+    ],
+    "stage": "gelistiriliyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Elova",
+      "en": "Elova"
+    },
+    "summary": {
+      "tr": "Çiftlerin birbirine tek dokunuşla duygu sinyali gönderdiği, ilişki testleri ve haftalık içgörülerle birbirini daha iyi anlamasını sağlayan mobil uygulama.",
+      "en": "A mobile app where couples send each other one-tap mood signals and get to know each other better through relationship tests and weekly insights."
+    },
+    "stageNote": {
+      "tr": "Flutter + Supabase uygulaması mağaza yayınına hazırlanıyor; mağazada yayında değil. Web derlemesini yerelde, sunucu bağlantısı olmadan kurgusal verilerle çalıştırdım: ana ekran, karakter testi ve partner rehberi açılıyor. Trend grafikleri sunucu verisi istediği için bu çalıştırmada boş kaldı.",
+      "en": "A Flutter + Supabase app being prepared for the stores; not released yet. I ran the web build locally without a backend using fictional data: the home screen, the character test and the partner guide work. The trend charts need server data, so they stayed empty in this run."
+    },
+    "cover": {
+      "src": "media/elova/ekip-01-ana-ekran.webp",
+      "w": 780,
+      "h": 1688,
+      "alt": {
+        "tr": "Elova ana ekranı: “Merhaba, Deniz”, partner davet kodu, “Bugünkü check-in’in” kartında Sakin, Kırgın, Kızgın seçenekleri ve “Şu anki durum: Sakin” kartı.",
+        "en": "Elova home screen: “Hi, Deniz”, a partner invite code, the “Today’s check-in” card with Calm, Hurt, Angry options and a “Current state: Calm” card."
+      }
+    },
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/elova/#katki",
+      "label": {
+        "tr": "Ekip projesini incele",
+        "en": "Read the team project"
+      }
+    },
+    "links": [],
+    "media": [
+      {
+        "src": "media/elova/ekip-02-karakter-haritasi.webp",
+        "w": 780,
+        "h": 1688,
+        "alt": {
+          "tr": "Karakter testi sonucu: “Derin Hisseden” başlığı, halka grafik ve altı karakter tipinin yüzdeleri.",
+          "en": "Character test result: the “Deep Feeler” title, a donut chart and percentages for six character types."
+        },
+        "caption": {
+          "tr": "12 soruluk karakter testinin sonucu ve tip dağılımı.",
+          "en": "The result of the 12-question character test with the type breakdown."
+        },
+        "mine": true
+      },
+      {
+        "src": "media/elova/ekip-03-partner-onerileri.webp",
+        "w": 780,
+        "h": 1688,
+        "alt": {
+          "tr": "“Birlikte → Rehber” sekmesi: “Partnerin İçin Öneriler” kartı ve “Bu hafta” özeti (gönderilen sinyal, en sık mod, tamamlanan görev).",
+          "en": "“Together → Guide” tab: the “Tips for your partner” card and the “This week” summary (signals sent, most frequent mood, tasks done)."
+        },
+        "caption": {
+          "tr": "Partner önerileri ve haftalık özet.",
+          "en": "Partner recommendations and the weekly summary."
+        },
+        "mine": true
+      }
+    ],
+    "story": {
+      "who": {
+        "tr": "Çiftlerin birbirine tek dokunuşla duygu sinyali gönderdiği, ilişki testleri ve haftalık içgörülerle birbirini daha iyi anlamasını sağlayan mobil uygulama.",
+        "en": "A mobile app where couples send each other one-tap mood signals and get to know each other better through relationship tests and weekly insights."
+      },
+      "flow": {
+        "tr": "Partnerlerden biri duygusunu ve isteğini seçer → bağlantı yoksa sinyal kuyruğa girer, bağlanınca Supabase’e yazılır → partnere anlık bildirim gider ve tek dokunuşla yanıt verir → olumsuz sinyal bir barışma süreci açar → geçmişten trend, haftalık özet ve partner önerileri çıkar.",
+        "en": "One partner picks a mood and a wish → offline, the signal is queued and written to Supabase once connected → the partner gets a push and replies with one tap → a negative signal opens a repair episode → trends, a weekly summary and partner tips come from the history."
+      },
+      "contribution": {
+        "tr": "Oturumun güvenli depolamada tutulması, satın alma doğrulamasının sertleştirilmesi, davet ve katılmanın sunucu fonksiyonuna kilitlenmesi, hesap silmede partner verisinin korunması, çevrimdışı duygu kuyruğu. Özellik olarak duygu trendleri (günlük/haftalık grafik, partner karşılaştırması), ilişki içgörüleri ve partner önerileri, Enneagram esinli karakter testi, ortak mini hedef ve günlük check-in kartı. Kasım’da yeni görsel sistem, Elova adına geçiş, abonelik bildirimleri ve yayın hazırlığı.",
+        "en": "Keeping the session in secure storage, hardening purchase verification, locking invite/join behind a server function, protecting partner data on account deletion, and the offline mood queue. Features: mood trends (daily/weekly chart, partner comparison), relationship insights and partner recommendations, an Enneagram-inspired character test, a shared mini goal and the daily check-in card. In November, the new visual system, the rename to Elova, subscription notifications and launch prep."
+      },
+      "evidence": {
+        "tr": "Ekip deposundaki commit, pull request ve görev kayıtlarından doğrulandı; kaynak kodu ekibe ait ve özel.",
+        "en": "Verified from commits, pull requests and task records in the team repository; the source belongs to the team and is private."
+      },
+      "now": {
+        "tr": "Flutter + Supabase uygulaması mağaza yayınına hazırlanıyor; mağazada yayında değil. Web derlemesini yerelde, sunucu bağlantısı olmadan kurgusal verilerle çalıştırdım: ana ekran, karakter testi ve partner rehberi açılıyor. Trend grafikleri sunucu verisi istediği için bu çalıştırmada boş kaldı.",
+        "en": "A Flutter + Supabase app being prepared for the stores; not released yet. I ran the web build locally without a backend using fictional data: the home screen, the character test and the partner guide work. The trend charts need server data, so they stayed empty in this run."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Davet ve katılma yalnızca sunucuda",
+          "en": "Invite and join only on the server"
+        },
+        "problem": {
+          "tr": "Çift oluşturma ve davet koduyla katılma istemciden doğrudan tabloya yazılıyordu; kurallar yanlış bir koda ya da başkasının çiftine katılmaya açık kalabiliyordu.",
+          "en": "Creating a couple and joining with an invite code wrote straight to the table from the client; the rules could leave room for joining with a wrong code or someone else’s couple."
+        },
+        "choice": {
+          "tr": "Katılmayı tek bir sunucu fonksiyonuna taşıdım, tablo kurallarını yalnızca okumaya izin verecek şekilde daralttım ve hesap silmeden önce hazırlık kontrolü ekledim.",
+          "en": "I moved joining into a single server function, narrowed the table rules to reads only, and added a readiness check before account deletion."
+        },
+        "effect": {
+          "tr": "Çift üyeliği artık yalnızca doğrulanmış bir yoldan değişiyor; çifti kuran kişi hesabını silince partnerin verisi gitmiyor.",
+          "en": "Couple membership now only changes through one verified path, and deleting the creator’s account no longer wipes the partner’s data."
+        },
+        "evidence": {
+          "label": "Ekip deposundaki kayıt"
+        }
+      }
+    ],
+    "team": {
+      "members": [
+        {
+          "login": "talhamercan",
+          "name": "Talha Mercan",
+          "did": {
+            "tr": "Uygulamayı başlattı, depo ve uygulama kimlikleri onda. Karanlık tema, dört sekmeli gezinme, App Store hazırlığı, partner davet akışı, barışma süreci, çift düzeyinde premium, veritabanı kuralı düzeltmeleri ve kurucu iş planı üzerinde çalıştı.",
+            "en": "Started the app and owns the repository and app identifiers. Worked on dark mode, four-tab navigation, App Store readiness, the partner invite flow, repair episodes, couple-level premium, database policy fixes and the founder business plan."
+          }
+        }
+      ],
+      "together": {
+        "tr": "Talha Mercan’la birlikte, partnerlerin kavga etmeden ne hissettiğini anlatabilmesi için bir çift uygulaması geliştirdik. O davet, barışma süreci ve premium akışını kurarken ben güvenlik, içgörü özellikleri ve yeni tasarım tarafını aldım; son birleştirmede iki çalışma hattını tek sürümde topladım.",
+        "en": "With Talha Mercan I built a couples app that lets partners say how they feel without a fight. He built the invite, repair-episode and premium flows; I took security, the insight features and the new design, and in the final merge I brought both lines of work into one release."
+      },
+      "myRole": {
+        "tr": "Oturumun güvenli depolamada tutulması, satın alma doğrulamasının sertleştirilmesi, davet ve katılmanın sunucu fonksiyonuna kilitlenmesi, hesap silmede partner verisinin korunması, çevrimdışı duygu kuyruğu. Özellik olarak duygu trendleri (günlük/haftalık grafik, partner karşılaştırması), ilişki içgörüleri ve partner önerileri, Enneagram esinli karakter testi, ortak mini hedef ve günlük check-in kartı. Kasım’da yeni görsel sistem, Elova adına geçiş, abonelik bildirimleri ve yayın hazırlığı.",
+        "en": "Keeping the session in secure storage, hardening purchase verification, locking invite/join behind a server function, protecting partner data on account deletion, and the offline mood queue. Features: mood trends (daily/weekly chart, partner comparison), relationship insights and partner recommendations, an Enneagram-inspired character test, a shared mini goal and the daily check-in card. In November, the new visual system, the rename to Elova, subscription notifications and launch prep."
+      },
+      "myVisible": {
+        "tr": "Karakter testinin sonuç ekranı, “Birlikte → Rehber” sekmesindeki partner önerileri ve haftalık özet kartı, yeni tasarımlı ana ekran.",
+        "en": "The character test result screen, the partner recommendations and weekly summary cards on “Together → Guide”, and the redesigned home screen."
+      },
+      "tryIt": {
+        "tr": "Herkese açık demo yok; ekran görüntüleri yerel web derlemesinden, kurgusal isimler ve sahte duygu geçmişiyle alındı.",
+        "en": "No public demo; the screenshots come from a local web build with fictional names and a synthetic mood history."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "çift",
+        "ilişki",
+        "duygu",
+        "mobil",
+        "flutter"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "etiket-olusturucu",
+    "status": "published",
+    "featured": null,
+    "category": "urunler",
+    "tags": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "docx",
+      "Vitest",
+      "Cloudflare Workers"
+    ],
+    "stage": "calisiyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Okul Etiketi Oluşturucu",
+      "en": "School Label Maker"
+    },
+    "summary": {
+      "tr": "Kırtasiye ve velilerin öğrenci isim etiketlerini hazır etiket kâğıdı ölçülerine milimetrik oturtup yazdırabildiği ya da Word dosyası olarak alabildiği web uygulaması.",
+      "en": "A web app that lets stationery shops and parents lay student name labels onto standard label sheets to the millimetre and print them or export a Word file."
+    },
+    "stageNote": {
+      "tr": "Yerelde derleyip çalıştırdım: öğrenci ekleme, tema seçimi, A4 önizleme, format değiştirme, kalibrasyon ve Word dışa aktarımı çalışıyor. Cloudflare dağıtım ayarı var ama herkese açık adresi doğrulanamadı. Giriş sistemi yalnız iskelet.",
+      "en": "I built and ran it locally: adding students, picking a theme, the A4 preview, switching formats, calibration and Word export all work. A Cloudflare deployment config exists but no public address could be verified. Sign-in is only a skeleton."
+    },
+    "cover": {
+      "src": "media/etiket-olusturucu/ekip-01-tasarim-ve-a4-onizleme.webp",
+      "w": 1440,
+      "h": 900,
+      "alt": {
+        "tr": "Solda “Tasarım & Düzenleyici” paneli ve özgün kırtasiye temalı önizleme hücresi; sağda kurgusal 6 öğrencinin etiketleriyle A4 canlı baskı önizlemesi.",
+        "en": "Left: the “Design & editor” panel with a preview cell in an original stationery theme; right: the live A4 print preview with labels for 6 fictional students."
+      }
+    },
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/etiket-olusturucu/#katki",
+      "label": {
+        "tr": "Ekip projesini incele",
+        "en": "Read the team project"
+      }
+    },
+    "links": [],
+    "media": [
+      {
+        "src": "media/etiket-olusturucu/ekip-02-tanex-format-geometrisi.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Şablon sekmesi: 40’lı 52,5×29,7 mm format seçili, kartlarda ölçü, sayfa başına etiket ve dizilim; sağda 4×10 ızgarada etiketler.",
+          "en": "Template tab: the 40-up 52.5×29.7 mm format selected, cards showing size, labels per page and grid; on the right, labels in a 4×10 grid."
+        },
+        "caption": {
+          "tr": "Format değişince yerleşim milimetre ölçüsüyle yeniden hesaplanıyor.",
+          "en": "Switching format recalculates the layout from millimetre sizes."
+        },
+        "mine": true
+      },
+      {
+        "src": "media/etiket-olusturucu/ekip-03-yazici-kalibrasyonu.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "“Yazıcı Kalibrasyonu · TW-2040” paneli: yatay ve dikey kaydırma kaydırıcıları, milimetre değerleri, “Kaydet” ve “Kalibrasyonu Sıfırla” düğmeleri; üstte JSON yedekleme.",
+          "en": "“Printer calibration · TW-2040” panel: horizontal and vertical offset sliders in millimetres, “Save” and “Reset calibration” buttons; JSON backup above."
+        },
+        "caption": {
+          "tr": "Yazıcı farkını formata özel milimetrik kaydırmayla düzeltme.",
+          "en": "Correcting printer drift with a per-format millimetre offset."
+        },
+        "mine": true
+      }
+    ],
+    "story": {
+      "who": {
+        "tr": "Kırtasiye ve velilerin öğrenci isim etiketlerini hazır etiket kâğıdı ölçülerine milimetrik oturtup yazdırabildiği ya da Word dosyası olarak alabildiği web uygulaması.",
+        "en": "A web app that lets stationery shops and parents lay student name labels onto standard label sheets to the millimetre and print them or export a Word file."
+      },
+      "flow": {
+        "tr": "Etiket kâğıdı formatı seçilir → öğrenciler tek tek ya da Excel/CSV ile eklenir → tema ve alan konumları mini editörde ayarlanır → A4 önizlemede gerçek yerleşim görülür → yazıcıya göre X/Y kaydırma kaydedilir → yazdırılır ya da Word (.docx) indirilir.",
+        "en": "Pick a label-sheet format → add students one by one or via Excel/CSV → set the theme and field positions in the mini editor → check the real layout in the A4 preview → save an X/Y offset for your printer → print or download Word (.docx)."
+      },
+      "contribution": {
+        "tr": "Resmî etiket kâğıdı ölçülerine dayanan fiziksel sayfa geometrisi motoru, 146 format kodu için Word geometrisi, Word’ün dosyayı bozuk sayıp açmamasına ve sayfa taşmasına yol açan hataların kök neden düzeltmeleri, küçük formatlarda içeriği sığdırma, yazıcı kalibrasyonu, 10’dan fazla özgün tema, sürükle-büyüt mini editör, JSON yedekleme, Vitest testleri, CI ve Cloudflare dağıtımı.",
+        "en": "A physical sheet-geometry engine based on official label-sheet sizes, Word geometry for 146 format codes, root-cause fixes for Word reporting files as corrupt and for page overflow, fitting content to small formats, printer calibration, 10+ original themes, a drag-and-resize mini editor, JSON backup, Vitest tests, CI and the Cloudflare deployment."
+      },
+      "evidence": {
+        "tr": "Ekip deposundaki commit, pull request ve görev kayıtlarından doğrulandı; kaynak kodu ekibe ait ve özel.",
+        "en": "Verified from commits, pull requests and task records in the team repository; the source belongs to the team and is private."
+      },
+      "now": {
+        "tr": "Yerelde derleyip çalıştırdım: öğrenci ekleme, tema seçimi, A4 önizleme, format değiştirme, kalibrasyon ve Word dışa aktarımı çalışıyor. Cloudflare dağıtım ayarı var ama herkese açık adresi doğrulanamadı. Giriş sistemi yalnız iskelet.",
+        "en": "I built and ran it locally: adding students, picking a theme, the A4 preview, switching formats, calibration and Word export all work. A Cloudflare deployment config exists but no public address could be verified. Sign-in is only a skeleton."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Ölçüler piksel değil milimetre",
+          "en": "Millimetres, not pixels"
+        },
+        "problem": {
+          "tr": "Önizleme ile Word çıktısı farklı ölçüler kullanıyordu; satır yüksekliği yuvarlamaları birikip altı formatta sayfa taşırıyordu.",
+          "en": "The preview and the Word output used different measurements; rounded row heights accumulated and overflowed the page in six formats."
+        },
+        "choice": {
+          "tr": "Her formatı resmî kâğıt ölçülerinden milimetre cinsinden tanımlayan tek bir geometri motoru yazdım; önizleme, yazdırma ve Word aynı geometriden üretiliyor.",
+          "en": "I wrote one geometry engine that defines every format in millimetres from the official sheet sizes; preview, print and Word are all generated from it."
+        },
+        "effect": {
+          "tr": "Sayfa taşması ve “dosya bozuk” uyarısı kapandı; yazıcı farkı ayrı bir kalibrasyonla çözülüyor, resmî ölçüler değişmiyor.",
+          "en": "Page overflow and the “file is corrupt” warning are gone; printer differences are handled by a separate calibration without touching the official sizes."
+        },
+        "evidence": {
+          "label": "Ekip deposundaki kayıt"
+        }
+      }
+    ],
+    "team": {
+      "members": [
+        {
+          "login": "talhamercan",
+          "name": "Talha Mercan",
+          "did": {
+            "tr": "Uygulamayı başlattı: ilk Next.js iskeleti, etiket editörü bileşenleri ve README; sonradan 160’lı küçük format şablonunu ekledi ve fiziksel ölçüme göre kalibre etti, Word çıktısını tablo ızgarasıyla üretilecek hale getirdi.",
+            "en": "Started the app: the first Next.js scaffold, label-editor components and README; later added the 160-up small format template, calibrated it against a physical measurement and made the Word output use a table grid."
+          }
+        }
+      ],
+      "together": {
+        "tr": "Talha Mercan’ın başlattığı etiket aracını birlikte geliştirdik; kırtasiyelerin okul açılışında yüzlerce isim etiketini tek seferde basabilmesi için.",
+        "en": "Together we developed the label tool Talha Mercan started, so stationery shops can print hundreds of name labels at once when school starts."
+      },
+      "myRole": {
+        "tr": "Resmî etiket kâğıdı ölçülerine dayanan fiziksel sayfa geometrisi motoru, 146 format kodu için Word geometrisi, Word’ün dosyayı bozuk sayıp açmamasına ve sayfa taşmasına yol açan hataların kök neden düzeltmeleri, küçük formatlarda içeriği sığdırma, yazıcı kalibrasyonu, 10’dan fazla özgün tema, sürükle-büyüt mini editör, JSON yedekleme, Vitest testleri, CI ve Cloudflare dağıtımı.",
+        "en": "A physical sheet-geometry engine based on official label-sheet sizes, Word geometry for 146 format codes, root-cause fixes for Word reporting files as corrupt and for page overflow, fitting content to small formats, printer calibration, 10+ original themes, a drag-and-resize mini editor, JSON backup, Vitest tests, CI and the Cloudflare deployment."
+      },
+      "myVisible": {
+        "tr": "A4 canlı önizleme, format kartlarındaki ölçü ve dizilim bilgisi, “Yazıcı Kalibrasyonu” paneli ve indirilen Word dosyası.",
+        "en": "The live A4 preview, the size and grid on each format card, the “Printer calibration” panel and the downloaded Word file."
+      },
+      "tryIt": {
+        "tr": "Herkese açık demo yok; ekran görüntüleri yerel kurulumda kurgusal öğrenci adlarıyla alındı.",
+        "en": "No public demo; the screenshots were taken on a local install with fictional student names."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "etiket",
+        "okul",
+        "baskı",
+        "word",
+        "öğrenci",
+        "kırtasiye"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "kombin-maker",
+    "status": "published",
+    "featured": null,
+    "category": "yapay-zeka",
+    "tags": [
+      "Flutter",
+      "NestJS",
+      "FastAPI",
+      "CLIP",
+      "PostgreSQL",
+      "Gemini"
+    ],
+    "stage": "prototip",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Kombin Maker",
+      "en": "Kombin Maker"
+    },
+    "summary": {
+      "tr": "Kullanıcının kıyafet fotoğraflarını yapay zekâyla kategori ve renge ayıran, hava durumuna göre kombin öneren mobil uygulama; üç kişilik ekip projesi.",
+      "en": "A mobile app that sorts the user’s clothing photos by category and colour with AI and suggests outfits for the weather; a three-person team project."
+    },
+    "stageNote": {
+      "tr": "Flutter uygulaması, NestJS arka ucu ve Python yapay zekâ servisi ayrı depolarda; yayında değil. Ekip Aralık 2025 sonunda kıyafet tanımayı Gemini’ye geçirdi.",
+      "en": "The Flutter app, NestJS backend and Python AI service live in separate repositories; not released. At the end of Dec 2025 the team switched clothing recognition to Gemini."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/kombin-maker/#katki",
+      "label": {
+        "tr": "Ekip projesini incele",
+        "en": "Read the team project"
+      }
+    },
+    "links": [],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "Kullanıcının kıyafet fotoğraflarını yapay zekâyla kategori ve renge ayıran, hava durumuna göre kombin öneren mobil uygulama; üç kişilik ekip projesi.",
+        "en": "A mobile app that sorts the user’s clothing photos by category and colour with AI and suggests outfits for the weather; a three-person team project."
+      },
+      "flow": {
+        "tr": "Kullanıcı mobil uygulamadan kıyafet fotoğrafı yükler → NestJS arka ucu görseli yapay zekâ servisinin /categorize ucuna yollar → servis kategori ve rengi döndürür → kıyafet veritabanına yazılır → kombin isteğinde hava durumu ve gardırop servise gönderilip öneri alınır.",
+        "en": "The user uploads a clothing photo from the app → the NestJS backend sends it to the AI service’s /categorize endpoint → the service returns category and colour → the item is saved → for an outfit request the weather and wardrobe are sent to the service for a suggestion."
+      },
+      "contribution": {
+        "tr": "Kıyafet fotoğrafını CLIP ile kategori ve renge eşleyen görüntü motoru, “bilinmiyor” dönmeyen etiket eşleme, stil ve renk uyumu kuralları, hava durumu ve trend bağlamı, eksik parça için kombin tamamlama ve boş gardıropta örnek parçalarla açılış.",
+        "en": "A vision engine that maps a clothing photo to a category and colour with CLIP, label mapping that never returns “unknown”, style and colour-harmony rules, weather and trend context, outfit completion for missing pieces, and seeding an empty wardrobe with sample items."
+      },
+      "evidence": {
+        "tr": "Ekip deposundaki commit, pull request ve görev kayıtlarından doğrulandı; kaynak kodu ekibe ait ve özel.",
+        "en": "Verified from commits, pull requests and task records in the team repository; the source belongs to the team and is private."
+      },
+      "now": {
+        "tr": "Flutter uygulaması, NestJS arka ucu ve Python yapay zekâ servisi ayrı depolarda; yayında değil. Ekip Aralık 2025 sonunda kıyafet tanımayı Gemini’ye geçirdi.",
+        "en": "The Flutter app, NestJS backend and Python AI service live in separate repositories; not released. At the end of Dec 2025 the team switched clothing recognition to Gemini."
+      }
+    },
+    "team": {
+      "members": [
+        {
+          "login": "Furkan-Can-Bayrak",
+          "name": "Furkan Can Bayrak",
+          "did": {
+            "tr": "NestJS arka ucunu yazdı (kimlik doğrulama, kıyafet yükleme, kombin önerisi, hava durumu, sonra Gemini entegrasyonu) ve yapay zekâ motorunu arka uca açan /categorize ve /outfit/recommend uçlarını ekledi.",
+            "en": "Wrote the NestJS backend (auth, clothing upload, outfit suggestions, weather, later the Gemini integration) and added the /categorize and /outfit/recommend endpoints that exposed the AI engine to the backend."
+          }
+        },
+        {
+          "login": "mecidztrko",
+          "name": "Abdulmecit Öztürk",
+          "did": {
+            "tr": "Flutter mobil uygulamasının ekranlarını (giriş, kayıt, ana menü, kıyafetler) yazdı; arka uçta küçük düzeltmeler yaptı.",
+            "en": "Wrote the Flutter mobile app’s screens (login, sign-up, main menu, wardrobe items); small backend fixes."
+          }
+        }
+      ],
+      "together": {
+        "tr": "Ben yapay zekâ motorunu, Furkan arka ucu, Abdulmecit mobil uygulamayı yazdı; Furkan motoru arka uca bağlayan servis uçlarını benim depoma ekledi.",
+        "en": "I wrote the AI engine, Furkan the backend and Abdulmecit the mobile app; Furkan added the service endpoints that connect the engine to the backend to my repository."
+      },
+      "myRole": {
+        "tr": "Kıyafet fotoğrafını CLIP ile kategori ve renge eşleyen görüntü motoru, “bilinmiyor” dönmeyen etiket eşleme, stil ve renk uyumu kuralları, hava durumu ve trend bağlamı, eksik parça için kombin tamamlama ve boş gardıropta örnek parçalarla açılış.",
+        "en": "A vision engine that maps a clothing photo to a category and colour with CLIP, label mapping that never returns “unknown”, style and colour-harmony rules, weather and trend context, outfit completion for missing pieces, and seeding an empty wardrobe with sample items."
+      },
+      "myVisible": {
+        "tr": "Görsel yok; benim kısmım kıyafet yüklendiğinde arka planda çalışan tanıma ve öneri motoru.",
+        "en": "No images; my part is the recognition and suggestion engine that runs in the background when clothing is uploaded."
+      },
+      "tryIt": {
+        "tr": "Herkese açık demo yok; model ağırlıkları depoda olmadığı için motor bu ortamda çalıştırılmadı.",
+        "en": "No public demo; the model weights are not in the repository, so the engine was not run here."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "kombin",
+        "kıyafet",
+        "yapay zeka",
+        "görüntü tanıma",
+        "moda"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "urun-studyosu",
+    "status": "published",
+    "featured": null,
+    "category": "tasarim-video",
+    "tags": [
+      "Flutter",
+      "ML Kit",
+      "Supabase",
+      "QA"
+    ],
+    "stage": "gelistiriliyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Ürün Fotoğraf Stüdyosu",
+      "en": "Product Photo Studio"
+    },
+    "summary": {
+      "tr": "Küçük satıcıların ürününü 360° fotoğraflayıp arka planını cihazda kaldırdığı ve Instagram gönderisine çevirdiği Flutter uygulaması.",
+      "en": "A Flutter app that lets small sellers shoot a product in 360°, remove the background on-device and turn it into an Instagram post."
+    },
+    "stageNote": {
+      "tr": "Uygulama ekip arkadaşımın; benim payım bir doğrulama turu ve bir hata düzeltmesi. Bu çalışmada yeniden çalıştırmadım; telefonda yapılan kontrolün depodaki ekran görüntüsü var.",
+      "en": "The app is my teammate’s; my share is one verification pass and one bug fix. I did not re-run it in this review; there is a committed screenshot from the on-device check."
+    },
+    "cover": {
+      "src": "media/urun-studyosu/ekip-01-kalicilik-kaniti.webp",
+      "w": 1080,
+      "h": 620,
+      "alt": {
+        "tr": "Ürün Stüdyosu proje listesi: “Ücretsiz plan: 1/3 proje kullanıldı” bandı ve “Test Urun, 1 açı hazır” kartı.",
+        "en": "Product Studio project list: a “Free plan: 1/3 projects used” banner and a “Test Urun, 1 angle ready” card."
+      }
+    },
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/urun-studyosu/#katki",
+      "label": {
+        "tr": "Ekip projesini incele",
+        "en": "Read the team project"
+      }
+    },
+    "links": [],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "Küçük satıcıların ürününü 360° fotoğraflayıp arka planını cihazda kaldırdığı ve Instagram gönderisine çevirdiği Flutter uygulaması.",
+        "en": "A Flutter app that lets small sellers shoot a product in 360°, remove the background on-device and turn it into an Instagram post."
+      },
+      "flow": {
+        "tr": "Ürün yönlendirmeli çekimle 8-16 açıdan fotoğraflanır → arka plan cihazda kaldırılıp zemin seçilir → sonuç 360° döndürülerek incelenir ya da GIF olur → başlık ve etiketlerle Instagram gönderisi tasarlanır.",
+        "en": "The product is shot from 8-16 angles with guided capture → the background is removed on-device and a backdrop chosen → the result is inspected in 360° or exported as a GIF → an Instagram post is designed with a title and tags."
+      },
+      "contribution": {
+        "tr": "Sentetik test görselleri üreten bir betikle çekim, arka plan kaldırma, 360° görüntüleme ve dışa aktarma akışını telefonda denedim; arka plan kaldırma servisinin temizlik adımı hata verirse çağıranı bozmasını engelledim.",
+        "en": "With a script that generates synthetic test images I exercised capture, background removal, the 360° viewer and export on a phone, and stopped a failing cleanup step in the background-removal service from breaking its caller."
+      },
+      "evidence": {
+        "tr": "Ekip deposundaki commit, pull request ve görev kayıtlarından doğrulandı; kaynak kodu ekibe ait ve özel.",
+        "en": "Verified from commits, pull requests and task records in the team repository; the source belongs to the team and is private."
+      },
+      "now": {
+        "tr": "Uygulama ekip arkadaşımın; benim payım bir doğrulama turu ve bir hata düzeltmesi. Bu çalışmada yeniden çalıştırmadım; telefonda yapılan kontrolün depodaki ekran görüntüsü var.",
+        "en": "The app is my teammate’s; my share is one verification pass and one bug fix. I did not re-run it in this review; there is a committed screenshot from the on-device check."
+      }
+    },
+    "team": {
+      "members": [
+        {
+          "login": "talhamercan",
+          "name": "Talha Mercan",
+          "did": {
+            "tr": "Uygulamanın tamamını yazdı: yönlendirmeli 360° çekim, cihazda arka plan kaldırma, 360° görüntüleyici, GIF ve gönderi tasarımcısı, premium, açık tema ve İngilizce.",
+            "en": "Wrote the whole app: guided 360° capture, on-device background removal, the 360° viewer, GIF and post designer, premium, the light theme and English."
+          }
+        }
+      ],
+      "together": {
+        "tr": "Talha Mercan’ın ürün fotoğrafı uygulamasında ilk sürümün doğrulamasını yaptım.",
+        "en": "I verified the first version of Talha Mercan’s product-photo app."
+      },
+      "myRole": {
+        "tr": "Sentetik test görselleri üreten bir betikle çekim, arka plan kaldırma, 360° görüntüleme ve dışa aktarma akışını telefonda denedim; arka plan kaldırma servisinin temizlik adımı hata verirse çağıranı bozmasını engelledim.",
+        "en": "With a script that generates synthetic test images I exercised capture, background removal, the 360° viewer and export on a phone, and stopped a failing cleanup step in the background-removal service from breaking its caller."
+      },
+      "myVisible": {
+        "tr": "Uygulamayı kapatıp açtıktan sonra projenin listede kaldığını gösteren doğrulama ekran görüntüsü.",
+        "en": "The verification screenshot showing the project is still listed after restarting the app."
+      },
+      "tryIt": {
+        "tr": "Herkese açık demo yok.",
+        "en": "No public demo."
+      }
+    },
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "ürün fotoğrafı",
+        "arka plan",
+        "360",
+        "mobil"
       ],
       "en": []
     }

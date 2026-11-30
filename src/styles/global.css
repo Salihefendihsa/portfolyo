@@ -114,3 +114,4 @@ pre.code { background: #100e16; border: 1px solid var(--line); border-radius: 8p
 
 /* Piksel yazı yalnız ad, marka ve sayfa başlıklarında; bölüm başlıkları okunaklı gövde yazısıyla */
 h2.pixel, h3.pixel { font-family: var(--body); font-weight: 700; letter-spacing: 0; }
+[hidden] { display: none !important; }
