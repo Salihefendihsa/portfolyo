@@ -3796,5 +3796,774 @@
       ],
       "en": []
     }
+  },
+  {
+    "slug": "ilaclama-operasyon",
+    "status": "published",
+    "featured": null,
+    "category": "urunler",
+    "client": true,
+    "tags": [
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Next.js",
+      "Flutter"
+    ],
+    "stage": "gelistiriliyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "İlaçlama firması için operasyon sistemi",
+      "en": "Operations system for a pest-control company"
+    },
+    "summary": {
+      "tr": "Bölgesel bir ilaçlama firmasının müşteri, iş, personel, sözleşme, teklif ve saha raporu süreçlerini kâğıttan ve telefondan çıkarıp tek panelde toplayan sistem.",
+      "en": "A system that moves a regional pest-control company's customers, jobs, staff, contracts, quotes and field reports off paper and phone calls into one panel."
+    },
+    "stageNote": {
+      "tr": "Firmanın tanıtım sitesi ve teklif formu yayında; yönetim paneli, API ve mobil uygulama geliştiriliyor, yerelde demo verisiyle çalışıyor.",
+      "en": "The company's marketing site and quote form are live; the admin panel, API and mobile app are in development and run locally on demo data."
+    },
+    "cover": {
+      "src": "media/ilaclama-operasyon/01-komuta-merkezi.webp",
+      "w": 1440,
+      "h": 372,
+      "alt": {
+        "tr": "Yönetim panelinin Komuta Merkezi ekranı: günün işleri bekliyor, planlandı, devam ediyor ve tamamlandı durumlarına göre tek şeritte.",
+        "en": "The admin panel’s command centre: today’s jobs in one strip by waiting, planned, in progress and done."
+      }
+    },
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/ilaclama-operasyon/",
+      "label": {
+        "tr": "Projeyi incele",
+        "en": "Read about it"
+      }
+    },
+    "links": [],
+    "media": [
+      {
+        "src": "media/ilaclama-operasyon/02-is-panosu.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "İşlerin Bekliyor, Planlandı, Devam Ediyor ve Tamamlandı sütunlarında gösterildiği pano",
+          "en": "Job board with Waiting, Planned, In progress and Done columns"
+        },
+        "caption": {
+          "tr": "İş panosu: işler duruma göre sütunlarda, atanan personel kartın üzerinde.",
+          "en": "Job board: jobs grouped by status, with the assigned technician on each card."
+        }
+      },
+      {
+        "src": "media/ilaclama-operasyon/03-bekleyen-onaylar.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Teklif, avans, saha raporu ve sözleşme onaylarını tek kuyrukta toplayan ekran",
+          "en": "Single queue for quote, advance, field-report and contract approvals"
+        },
+        "caption": {
+          "tr": "Bekleyen onaylar: saha raporu, teklif, avans ve sözleşme kararları tek kuyrukta.",
+          "en": "Pending approvals: field reports, quotes, advances and contracts in one queue."
+        }
+      },
+      {
+        "src": "media/ilaclama-operasyon/04-sozlesmeler.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Sözleşme listesi, aylık tekrarlayan gelir ve 30 gün içinde bitecek sözleşme uyarısı",
+          "en": "Contract list with recurring revenue and a 30-day expiry warning"
+        },
+        "caption": {
+          "tr": "Sözleşmeler: bitişe yaklaşanlar ayrı bir uyarı kutusunda.",
+          "en": "Contracts: those nearing expiry sit in a separate warning box."
+        }
+      },
+      {
+        "src": "media/ilaclama-operasyon/05-teklif-talepleri.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Web sitesinden gelen teklif talepleri, dönüşüm oranı ve durum filtreleri",
+          "en": "Quote requests from the website with conversion rate and status filters"
+        },
+        "caption": {
+          "tr": "Teklif talepleri: web formundan gelenler ve dönüşüm oranı.",
+          "en": "Quote requests: leads from the web form and the conversion rate."
+        }
+      },
+      {
+        "src": "media/ilaclama-operasyon/06-personel-mobil.webp",
+        "w": 780,
+        "h": 1460,
+        "alt": {
+          "tr": "Personelin telefon ekranında bugünkü iş, yol tarifi ve Rapor ve Tamamla düğmesi",
+          "en": "Technician's phone view with today's job, directions and a Report and Complete button"
+        },
+        "caption": {
+          "tr": "Personel görünümü (telefon genişliği): bugünkü iş ve önümüzdeki 7 gün.",
+          "en": "Technician view at phone width: today's job and the next seven days."
+        }
+      }
+    ],
+    "sample": {
+      "title": {
+        "tr": "Gerçek çalıştırma çıktısı",
+        "en": "Real run output"
+      },
+      "command": "npx vitest run tests/jobs.test.ts tests/jobReportFlow.test.ts tests/paketD_quoteConversion.test.ts tests/paketC_jobKanbanScope.test.ts tests/customerUsersRoleGate.test.ts",
+      "output": "Test Files  5 passed (5)\n     Tests  34 passed (34)",
+      "note": {
+        "tr": "Bu portfolyo hazırlanırken özel depoda yerelde çalıştırıldı (30 Kasım 2026).",
+        "en": "Run locally in the private repo while preparing this portfolio (30 November 2026)."
+      }
+    },
+    "story": {
+      "who": {
+        "tr": "Bölgesel bir ilaçlama firmasının müşteri, iş, personel, sözleşme, teklif ve saha raporu süreçlerini kâğıttan ve telefondan çıkarıp tek panelde toplayan sistem.",
+        "en": "A system that moves a regional pest-control company's customers, jobs, staff, contracts, quotes and field reports off paper and phone calls into one panel."
+      },
+      "flow": {
+        "tr": "Web sitesinden gelen teklif talebi panelde kuyruğa düşer, müşteriye ve işe dönüştürülür. İş bir personele atanır; personel telefonda bugünkü işini görür, sahada raporu doldurup işi kapatır. Rapor yönetici onayından geçer, resmî Ek-1 formu ve PDF üretilir. Bitişe yaklaşan sözleşmeler uyarı verir.",
+        "en": "A quote request from the website lands in the panel queue and is converted into a customer and a job. The job is assigned to a technician, who sees today's work on the phone, fills in the field report and closes the job. The report goes through manager approval and produces the regulatory form and a PDF. Contracts nearing expiry raise a warning."
+      },
+      "contribution": {
+        "tr": "API, veri modeli ve göçler, beş rollü yetki yapısı ve ayrıntılı izinler, yönetim paneli ekranları, mobil uygulama, testler ve kurulum belgelerinin büyük bölümü. Commit'lerin yaklaşık yedide biri bir ortak geliştiriciye ait.",
+        "en": "Most of the API, data model and migrations, the five-role permission structure with granular grants, the admin panel screens, the mobile app, tests and deployment docs. About one seventh of the commits come from a co-developer."
+      },
+      "evidence": {
+        "tr": "Müşteri için yapıldı; müşterinin adı paylaşılmıyor. Kaynak kodu özel. Commit yazarlığı: 780 of 918. Aşağıdaki çıktı yerel çalıştırmadan.",
+        "en": "Built for a client whose name is withheld. Source is private. Commit authorship: 780 of 918. The output below is from a local run."
+      },
+      "now": {
+        "tr": "Firmanın tanıtım sitesi ve teklif formu yayında; yönetim paneli, API ve mobil uygulama geliştiriliyor, yerelde demo verisiyle çalışıyor.",
+        "en": "The company's marketing site and quote form are live; the admin panel, API and mobile app are in development and run locally on demo data."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Firma verisini veritabanı düzeyinde ayırmak",
+          "en": "Separating company data at the database level"
+        },
+        "problem": {
+          "tr": "Sistem birden fazla firmaya açılacaktı. Firma ayrımı yalnız koddaki filtrelere bırakılırsa unutulan tek bir koşul başka firmanın müşterilerini gösterebilirdi.",
+          "en": "The system was to serve more than one company. If separation relied only on filters in code, a single forgotten condition could expose another company's customers."
+        },
+        "choice": {
+          "tr": "Her tabloya firma kimliği eklendi ve PostgreSQL satır düzeyi güvenliği açıldı. API açılırken bağlandığı veritabanı rolünü kontrol ediyor; rol süper kullanıcıysa ya da bu güvenliği atlayabiliyorsa başlamıyor.",
+          "en": "Every table carries a company id and PostgreSQL row-level security is enabled. On startup the API checks its database role and refuses to start if that role is a superuser or can bypass the policy."
+        },
+        "effect": {
+          "tr": "Kodda bir filtre unutulsa bile veritabanı başka firmanın satırlarını döndürmüyor. Yanlış yapılandırılmış bir kurulum sessizce açılmak yerine açık bir hata veriyor.",
+          "en": "Even if a filter is missed in code, the database does not return another company's rows, and a misconfigured deployment fails loudly instead of starting silently."
+        },
+        "evidence": {
+          "label": "Özel depodaki kayıt: backend/src/lib/dbRoleCheck.ts"
+        }
+      }
+    ],
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "ilaçlama",
+        "haşere",
+        "saha ekibi",
+        "iş takibi",
+        "sözleşme",
+        "teklif",
+        "işletme"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "psikolog-randevu-talep",
+    "status": "published",
+    "featured": null,
+    "category": "urunler",
+    "client": true,
+    "tags": [
+      "React Router",
+      "TypeScript",
+      "Cloudflare Workers",
+      "Supabase",
+      "PostgreSQL",
+      "i18n"
+    ],
+    "stage": "calisiyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Psikolog için iki dilli site ve randevu talep paneli",
+      "en": "Bilingual website and appointment-request panel for a psychologist"
+    },
+    "summary": {
+      "tr": "Serbest çalışan bir psikoloğun, danışanların yayımlanmış boş saatlerden birini seçip talep bırakabildiği ve talepleri panelden onayladığı iki dilli (TR/EN) sitesi.",
+      "en": "A bilingual (TR/EN) site for an independent psychologist where clients pick one of the published free times and leave a request that is approved from a panel."
+    },
+    "stageNote": {
+      "tr": "Site, panel ve testler yerelde çalışıyor; henüz yayına alınmadı. Veritabanı bağlı değilken açıkça etiketlenmiş örnek verilerle açılıyor.",
+      "en": "The site, panel and tests run locally; not yet published. Without a database it opens with clearly labelled sample data."
+    },
+    "cover": {
+      "src": "media/psikolog-randevu-talep/01-talep-listesi.webp",
+      "w": 1440,
+      "h": 440,
+      "alt": {
+        "tr": "Panelde onay bekleyen, yaklaşan ve geçmiş randevu talepleri listesi",
+        "en": "Panel list of pending, upcoming and past appointment requests"
+      }
+    },
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/psikolog-randevu-talep/",
+      "label": {
+        "tr": "Projeyi incele",
+        "en": "Read about it"
+      }
+    },
+    "links": [],
+    "media": [
+      {
+        "src": "media/psikolog-randevu-talep/02-talep-detayi.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Onay bekleyen bir talebin ayrıntısı, Onayla ve Reddet düğmeleri",
+          "en": "Detail of a pending request with Approve and Decline buttons"
+        },
+        "caption": {
+          "tr": "Talep ayrıntısı: saat onaylanana kadar tutuluyor, süre dolunca serbest kalıyor.",
+          "en": "Request detail: the time is held until approved and released when the hold expires."
+        }
+      },
+      {
+        "src": "media/psikolog-randevu-talep/03-onaylandi.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Onaylandıktan sonra durumu Onaylandı olarak gösteren talep ekranı",
+          "en": "Request screen showing the Approved status after confirmation"
+        },
+        "caption": {
+          "tr": "Onay sonrası: durum güncelleniyor, yalnız iptal seçeneği kalıyor.",
+          "en": "After approval: the status updates and only cancellation remains."
+        }
+      },
+      {
+        "src": "media/psikolog-randevu-talep/04-calisma-saatleri.webp",
+        "w": 1440,
+        "h": 1560,
+        "alt": {
+          "tr": "Görüşme süresi, ara, randevu penceresi ve haftalık çalışma aralıklarının ayarlandığı Ajanda ekranı",
+          "en": "Agenda screen for session length, buffer, booking window and weekly working hours"
+        },
+        "caption": {
+          "tr": "Ajanda: ziyaretçiye sunulan boş saatler bu aralıklardan üretiliyor.",
+          "en": "Agenda: the free times offered to visitors are generated from these windows."
+        }
+      },
+      {
+        "src": "media/psikolog-randevu-talep/05-ziyaretci-formu.webp",
+        "w": 740,
+        "h": 900,
+        "alt": {
+          "tr": "Ziyaretçinin gün ve saat seçtiği randevu talep formu; kişi adı yer tutucuyla değiştirildi",
+          "en": "Visitor appointment form with day and time choices; the person's name is replaced with a placeholder"
+        },
+        "caption": {
+          "tr": "Ziyaretçi formu: yalnız yayımlanmış boş saatler seçilebiliyor; ad yer tutucu.",
+          "en": "Visitor form: only published free times can be chosen; the name is a placeholder."
+        }
+      }
+    ],
+    "sample": {
+      "title": {
+        "tr": "Gerçek çalıştırma çıktısı",
+        "en": "Real run output"
+      },
+      "command": "npm test",
+      "output": "ℹ tests 74\nℹ pass 73\nℹ fail 0\nℹ skipped 1",
+      "note": {
+        "tr": "Bu portfolyo hazırlanırken özel depoda yerelde çalıştırıldı (30 Kasım 2026).",
+        "en": "Run locally in the private repo while preparing this portfolio (30 November 2026)."
+      }
+    },
+    "story": {
+      "who": {
+        "tr": "Serbest çalışan bir psikoloğun, danışanların yayımlanmış boş saatlerden birini seçip talep bırakabildiği ve talepleri panelden onayladığı iki dilli (TR/EN) sitesi.",
+        "en": "A bilingual (TR/EN) site for an independent psychologist where clients pick one of the published free times and leave a request that is approved from a panel."
+      },
+      "flow": {
+        "tr": "Psikolog panelde haftalık çalışma saatlerini, görüşme süresini ve kapalı günleri girer. Ziyaretçi bu aralıklardan üretilen boş saatlerden birini seçip talep bırakır; saat, onay süresi boyunca başkasına verilmez. Psikolog talebi onaylar ya da reddeder; süresi dolan talep saati yeniden boşa çıkarır.",
+        "en": "The psychologist sets weekly hours, session length and closed days in the panel. The visitor picks a free time generated from those windows and leaves a request; the time is held for nobody else during the approval window. The psychologist approves or declines it; an expired request releases the time."
+      },
+      "contribution": {
+        "tr": "Tasarım, iki dilli içerik yapısı, blog editörü, randevu akışı, panel, veritabanı göçleri ve testlerin tamamı.",
+        "en": "All of the design, bilingual content structure, blog editor, booking flow, panel, database migrations and tests."
+      },
+      "evidence": {
+        "tr": "Müşteri için yapıldı; müşterinin adı paylaşılmıyor. Kaynak kodu özel. Commit yazarlığı: 47 of 47. Aşağıdaki çıktı yerel çalıştırmadan.",
+        "en": "Built for a client whose name is withheld. Source is private. Commit authorship: 47 of 47. The output below is from a local run."
+      },
+      "now": {
+        "tr": "Site, panel ve testler yerelde çalışıyor; henüz yayına alınmadı. Veritabanı bağlı değilken açıkça etiketlenmiş örnek verilerle açılıyor.",
+        "en": "The site, panel and tests run locally; not yet published. Without a database it opens with clearly labelled sample data."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Sağlık verisini sistemin dışında tutmak",
+          "en": "Keeping health data out of the system"
+        },
+        "problem": {
+          "tr": "Psikolojik danışmanlık talebi kendi başına hassas bir bilgi. Formda ya da bildirimlerde görüşme konusu toplanırsa site gereğinden fazla sağlık verisi taşır.",
+          "en": "A request for counselling is sensitive in itself. Collecting the reason in the form or notifications would make the site hold more health data than it needs."
+        },
+        "choice": {
+          "tr": "Form yalnız ad, e-posta, isteğe bağlı telefon, görüşme biçimi ve saati soruyor; hem ziyaretçiye hem paneldeki iç not alanında sağlık bilgisi yazılmaması açıkça söyleniyor. Yeni talep e-postası kişinin adını, e-postasını ya da telefonunu içermiyor, yalnız panele bağlantı veriyor.",
+          "en": "The form asks only for name, e-mail, optional phone, session mode and time; both the visitor and the panel's internal-note field are told not to record health information. The new-request e-mail contains no name, e-mail or phone, only a link to the panel."
+        },
+        "effect": {
+          "tr": "Bir sızıntıda ya da yanlış adrese giden bir e-postada açığa çıkabilecek bilgi en aza iniyor; saklama kuralı eski talepleri de siliyor.",
+          "en": "What could leak through a breach or a misdirected e-mail is kept to a minimum, and a retention rule removes old requests."
+        },
+        "evidence": {
+          "label": "Özel depodaki kayıt: app/features/appointments/notify.server.ts"
+        }
+      }
+    ],
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "psikolog",
+        "randevu",
+        "danışan",
+        "terapi",
+        "iki dilli",
+        "işletme"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "qr-siparis-pos",
+    "status": "published",
+    "featured": null,
+    "category": "urunler",
+    "client": true,
+    "tags": [
+      "Next.js",
+      "Supabase Realtime",
+      "PostgreSQL RLS",
+      "Tailwind CSS",
+      "Vitest",
+      "QR"
+    ],
+    "stage": "gelistiriliyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Tatlıcı için QR sipariş ve rol bazlı POS",
+      "en": "QR table ordering and role-based POS for a dessert shop"
+    },
+    "summary": {
+      "tr": "Bir tatlıcının masalarındaki müşterilerin garson beklemeden QR ile sipariş verebilmesi, personelin de bu siparişleri tek bir canlı panodan rollerine göre yönetebilmesi için yapılmış sistem.",
+      "en": "A system for a dessert shop so guests can order from their table by scanning a QR code without waiting for a waiter, and staff can handle those orders from one live board according to their role."
+    },
+    "stageNote": {
+      "tr": "Müşteri ve personel akışı yerel Supabase üzerinde uçtan uca çalıştı (sipariş verildi, panoya canlı düştü, durum değişikliği müşteri ekranına anında yansıdı). Uygulama henüz yayında değil; ilk sürüm (React/Vite adisyon) yerini bu Next.js sürümüne bırakıyor.",
+      "en": "The guest and staff flows ran end to end on a local Supabase stack (order placed, it appeared live on the board, the status change reached the guest screen instantly). The app is not deployed yet; the first version (a React/Vite bill app) is being replaced by this Next.js version."
+    },
+    "cover": {
+      "src": "media/qr-siparis-pos/03-siparis-panosu.webp",
+      "w": 1200,
+      "h": 750,
+      "alt": {
+        "tr": "Personel sipariş panosu: Bekliyor sütununda Masa 3 ve Masa 1 siparişleri, ürün satırları, toplamlar, 'Hazırlamaya Başla' ve 'İptal Et' düğmeleri.",
+        "en": "Staff order board: Table 3 and Table 1 orders in the Waiting column with item lines, totals, 'Start preparing' and 'Cancel' buttons."
+      }
+    },
+    "primaryAction": {
+      "type": "watch",
+      "href": "projeler/qr-siparis-pos/#film",
+      "label": {
+        "tr": "Akışı izle",
+        "en": "Watch the flow"
+      }
+    },
+    "links": [],
+    "video": {
+      "src": "media/qr-siparis-pos/akis.mp4",
+      "webm": "media/qr-siparis-pos/akis.webm",
+      "poster": "media/qr-siparis-pos/akis-poster.webp",
+      "duration": "0:16",
+      "w": 1560,
+      "h": 766,
+      "caption": {
+        "tr": "Solda müşterinin telefonu, sağda personelin sipariş panosu: sepete ekleme, siparişi gönderme, siparişin panoya canlı düşmesi ve durum değişikliğinin müşteriye anında yansıması. Yerel kurulum, örnek veri.",
+        "en": "Guest phone on the left, staff order board on the right: adding to cart, sending the order, the order arriving live on the board and the status change reaching the guest instantly. Local setup, sample data."
+      }
+    },
+    "media": [
+      {
+        "src": "media/qr-siparis-pos/01-mobil-menu.webp",
+        "w": 780,
+        "h": 1688,
+        "alt": {
+          "tr": "Telefonda masa menüsü: işletme adı yerine 'Örnek Tatlıcı', masa adı, garson ve hesap çağırma düğmeleri, kategori sekmeleri ve öne çıkan ürünler.",
+          "en": "Table menu on a phone: 'Örnek Tatlıcı' placeholder name, table name, call-waiter and request-bill buttons, category tabs and featured items."
+        },
+        "caption": {
+          "tr": "QR okutulunca açılan masa menüsü; giriş gerekmiyor.",
+          "en": "The table menu that opens after scanning the QR code; no login needed."
+        }
+      },
+      {
+        "src": "media/qr-siparis-pos/02-mobil-sepet.webp",
+        "w": 780,
+        "h": 1688,
+        "alt": {
+          "tr": "Telefonda menü listesi; bir ürünün adet seçicisi açık, altta '4 ürün · ₺425,00' ve 'Siparişi Gönder' çubuğu.",
+          "en": "Menu list on a phone; one item shows a quantity stepper, bottom bar reads '4 items · ₺425.00' with a 'Send order' button."
+        },
+        "caption": {
+          "tr": "Sepet ekranın altında sabit duruyor; adet artırıp azaltmak ürün kartında.",
+          "en": "The cart stays pinned at the bottom; quantities are changed right on the item card."
+        }
+      },
+      {
+        "src": "media/qr-siparis-pos/04-mobil-siparis-durumu.webp",
+        "w": 780,
+        "h": 1688,
+        "alt": {
+          "tr": "Telefonda 'Siparişlerim' bölümü: verilen siparişin durumu 'Hazırlanıyor' ve sipariş içeriği.",
+          "en": "'My orders' section on a phone: the order status reads 'Preparing' with the order contents."
+        },
+        "caption": {
+          "tr": "Personel durumu değiştirince müşteri ekranı kendiliğinden güncelleniyor.",
+          "en": "When staff change the status, the guest screen updates by itself."
+        }
+      },
+      {
+        "src": "media/qr-siparis-pos/05-masa-qr.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Masalar ve QR kodları sayfası: her masa için QR kodu, durum, 'Menüyü Gör' ve 'Bu masayı yazdır' bağlantıları.",
+          "en": "Tables and QR codes page: a QR code per table with status, 'View menu' and 'Print this table' links."
+        },
+        "caption": {
+          "tr": "Yönetici yeni masa ekleyip QR kodlarını toplu yazdırabiliyor.",
+          "en": "The manager can add tables and print all QR codes at once."
+        }
+      },
+      {
+        "src": "media/qr-siparis-pos/06-panel.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Yönetici paneli: açık masa, bugünkü sipariş, ciro ve bekleyen sipariş kartları, son 7 günün sipariş/ciro grafiği ve en çok satan ürünler.",
+          "en": "Manager dashboard: open tables, today's orders, revenue and pending order cards, a 7-day order/revenue chart and best sellers."
+        },
+        "caption": {
+          "tr": "Panel yalnızca yönetici rolüne açık; rakamlar örnek siparişlerden.",
+          "en": "The dashboard is open to the manager role only; figures come from sample orders."
+        }
+      }
+    ],
+    "sample": {
+      "title": {
+        "tr": "Gerçek çalıştırma çıktısı",
+        "en": "Real run output"
+      },
+      "command": "npx vitest run",
+      "output": "Test Files  2 passed (2)\n     Tests  16 passed (16)\n  Duration  611ms",
+      "note": {
+        "tr": "Bu portfolyo hazırlanırken özel depoda yerelde çalıştırıldı (30 Kasım 2026).",
+        "en": "Run locally in the private repo while preparing this portfolio (30 November 2026)."
+      }
+    },
+    "story": {
+      "who": {
+        "tr": "Bir tatlıcının masalarındaki müşterilerin garson beklemeden QR ile sipariş verebilmesi, personelin de bu siparişleri tek bir canlı panodan rollerine göre yönetebilmesi için yapılmış sistem.",
+        "en": "A system for a dessert shop so guests can order from their table by scanning a QR code without waiting for a waiter, and staff can handle those orders from one live board according to their role."
+      },
+      "flow": {
+        "tr": "Müşteri masadaki QR'ı okutur; adres yalnızca o masaya ait, tahmin edilemeyen bir anahtar içerir. Menü kategori sekmeleriyle açılır, ürünler sepete eklenir ve 'Siparişi Gönder' ile gönderilir. Sunucu fiyatları veritabanından yeniden okuyup siparişi masanın açık oturumuna bağlar. Sipariş, personelin sipariş panosunda sayfa yenilenmeden 'Bekliyor' sütununa düşer; garson 'Hazırlamaya Başla' dediğinde müşterinin 'Siparişlerim' bölümündeki durum da anında 'Hazırlanıyor' olur. Kasiyer hesabı kapatır, fiş yazdırır ve gerekirse hesabı eşit böler.",
+        "en": "The guest scans the QR code on the table; the link carries an unguessable key tied to that table only. The menu opens with category tabs, items go into the cart and are sent with 'Send order'. The server re-reads prices from the database and attaches the order to the table's open session. The order lands in the 'Waiting' column of the staff board without a page refresh; when the waiter presses 'Start preparing', the status in the guest's 'My orders' section changes to 'Preparing' at once. The cashier closes the bill, prints a receipt and can split it evenly."
+      },
+      "contribution": {
+        "tr": "Her iki sürümün tamamı: ilk React/Vite adisyon uygulaması ve ardından Next.js + Supabase ile yeniden yazılan QR sipariş sistemi (şema ve RLS, sunucu aksiyonları, canlı sipariş panosu, garson/kasiyer/yönetici rolleri, QR üretme ve yazdırma, panel grafikleri, testler ve CI).",
+        "en": "All of both versions: the first React/Vite bill app and the QR ordering system rewritten with Next.js + Supabase (schema and RLS, server actions, live order board, waiter/cashier/manager roles, QR generation and printing, dashboard charts, tests and CI)."
+      },
+      "evidence": {
+        "tr": "Müşteri için yapıldı; müşterinin adı paylaşılmıyor. Kaynak kodu özel. Commit yazarlığı: 66 of 66. Aşağıdaki çıktı yerel çalıştırmadan.",
+        "en": "Built for a client whose name is withheld. Source is private. Commit authorship: 66 of 66. The output below is from a local run."
+      },
+      "now": {
+        "tr": "Müşteri ve personel akışı yerel Supabase üzerinde uçtan uca çalıştı (sipariş verildi, panoya canlı düştü, durum değişikliği müşteri ekranına anında yansıdı). Uygulama henüz yayında değil; ilk sürüm (React/Vite adisyon) yerini bu Next.js sürümüne bırakıyor.",
+        "en": "The guest and staff flows ran end to end on a local Supabase stack (order placed, it appeared live on the board, the status change reached the guest screen instantly). The app is not deployed yet; the first version (a React/Vite bill app) is being replaced by this Next.js version."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Fiyat istemciden değil, sunucudan",
+          "en": "Prices come from the server, not the client"
+        },
+        "problem": {
+          "tr": "Sipariş, giriş yapmamış bir müşterinin telefonundan geliyor; tarayıcıdan gönderilen fiyat ya da ürün adı değiştirilerek ucuza sipariş verilebilirdi.",
+          "en": "Orders come from an anonymous guest's phone; a price or product name sent from the browser could be tampered with to order at a lower price."
+        },
+        "choice": {
+          "tr": "İstemci yalnızca ürün kimliği ve adet gönderiyor. Sipariş sunucu aksiyonunda ürünler veritabanından taze okunuyor, satışta olmayan ürün reddediliyor, satış ve maliyet fiyatı sipariş satırına o anki değerle yazılıyor. Müşterinin okuyabildiği menü görünümü maliyet fiyatını hiç içermiyor.",
+          "en": "The client sends only product id and quantity. In the server action products are re-read from the database, unavailable items are rejected, and sale and cost prices are snapshotted into the order line. The menu view guests can read never includes cost price."
+        },
+        "effect": {
+          "tr": "Sepette görünen tutarla panoya düşen tutar aynı kaynaktan geliyor; sonradan yapılan fiyat değişikliği eski siparişlerin tutarını ve ciro raporunu bozmuyor.",
+          "en": "The cart total and the board total come from the same source; a later price change does not alter past orders or the revenue report."
+        },
+        "evidence": {
+          "label": "Özel depodaki kayıt: app/masa/[qr_token]/actions.ts, supabase/migrations/0003_public_views.sql"
+        }
+      }
+    ],
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "qr menü",
+        "sipariş",
+        "kafe",
+        "tatlıcı",
+        "adisyon",
+        "pos",
+        "restoran"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "sinematik-magaza",
+    "status": "published",
+    "featured": null,
+    "category": "urunler",
+    "client": true,
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Drizzle ORM",
+      "PostgreSQL",
+      "Server Actions",
+      "Tailwind CSS"
+    ],
+    "stage": "gelistiriliyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Ahşap oyuncak markası için sinematik e-ticaret vitrini",
+      "en": "Cinematic storefront for a wooden-toy brand"
+    },
+    "summary": {
+      "tr": "Ahşap oyuncak üreten küçük bir markanın, ürününü etkileyici bir tanıtım sayfasıyla anlatıp aynı sitede güvenilir fiyat ve stok bilgisiyle sepete ekletebilmesi için yapılmış mağaza.",
+      "en": "A storefront for a small wooden-toy brand that tells the product's story on a striking marketing page and lets visitors add it to a cart on the same site with trustworthy price and stock data."
+    },
+    "stageNote": {
+      "tr": "Tanıtım sayfası yayında; veritabanından okunan katalog ve sunucu taraflı misafir sepeti çalışıyor. Ödeme, sipariş oluşturma, üyelik ve yönetim paneli henüz yok; 'Ödemeye Geç' bunu açıkça belirtiyor.",
+      "en": "The marketing page is live; the database-backed catalog and server-side guest cart work. Payment, order creation, accounts and an admin panel are not built yet, and the 'Checkout' button says so openly."
+    },
+    "cover": {
+      "src": "media/sinematik-magaza/01-ana-sayfa.webp",
+      "w": 1280,
+      "h": 800,
+      "alt": {
+        "tr": "Mağazanın ana sayfası: üst menü, 'Ahşap oyuncaklar, özenle seçilmiş.' başlığı, 'Ürünü Keşfet' düğmesi ve ahşap blok kulesi çizimi.",
+        "en": "Store home page: top navigation, the headline 'Wooden toys, carefully chosen.', an 'Explore product' button and an illustration of a wooden block tower."
+      }
+    },
+    "primaryAction": {
+      "type": "watch",
+      "href": "projeler/sinematik-magaza/#film",
+      "label": {
+        "tr": "Akışı izle",
+        "en": "Watch the flow"
+      }
+    },
+    "links": [],
+    "video": {
+      "src": "media/sinematik-magaza/akis.mp4",
+      "webm": "media/sinematik-magaza/akis.webm",
+      "poster": "media/sinematik-magaza/akis-poster.webp",
+      "duration": "0:16",
+      "w": 1280,
+      "h": 800,
+      "caption": {
+        "tr": "Ana sayfadan ürüne, adet seçip sepete eklemeye, ikinci ürünü eklemeye, stokta olmayan ürüne ve sepet sayfasına uzanan akış. Yerel kurulum, örnek ürünler; marka görselleri yerine çizim kullanıldı.",
+        "en": "The flow from the home page to a product, choosing a quantity and adding to cart, adding a second product, an out-of-stock product and the cart page. Local setup, sample products; illustrations replace brand imagery."
+      }
+    },
+    "media": [
+      {
+        "src": "media/sinematik-magaza/02-urun.webp",
+        "w": 1280,
+        "h": 800,
+        "alt": {
+          "tr": "Ürün sayfası: solda görsel galerisi, sağda ürün adı, açıklama, 420,00 TL fiyat, 'Stokta' etiketi, adet seçici ve 'Sepete Ekle' düğmesi.",
+          "en": "Product page: image gallery on the left; product name, description, price 420.00 TL, an 'In stock' badge, quantity selector and 'Add to cart' button on the right."
+        },
+        "caption": {
+          "tr": "Ad, fiyat ve stok her istekte veritabanından okunuyor.",
+          "en": "Name, price and stock are read from the database on every request."
+        }
+      },
+      {
+        "src": "media/sinematik-magaza/03-sepet-cekmecesi.webp",
+        "w": 1280,
+        "h": 800,
+        "alt": {
+          "tr": "Sağdan açılan sepet çekmecesi: iki ürün, adetleri, satır tutarları ve 1.707,00 TL ara toplam.",
+          "en": "Cart drawer sliding in from the right: two products with quantities, line totals and a 1,707.00 TL subtotal."
+        },
+        "caption": {
+          "tr": "Sepete ekleme sunucu aksiyonuyla yapılıyor; çekmece sunucudaki sepeti gösteriyor.",
+          "en": "Adding to cart runs a server action; the drawer shows the server-side cart."
+        }
+      },
+      {
+        "src": "media/sinematik-magaza/04-stokta-yok.webp",
+        "w": 1280,
+        "h": 800,
+        "alt": {
+          "tr": "Stokta olmayan bir ürünün sayfası: 'Stokta yok' etiketi ve devre dışı 'Sepete Ekle' düğmesi.",
+          "en": "Page of an out-of-stock product: an 'Out of stock' badge and a disabled 'Add to cart' button."
+        },
+        "caption": {
+          "tr": "Stok bittiğinde satın alma düğmesi kapanıyor.",
+          "en": "When stock runs out the buy button is disabled."
+        }
+      },
+      {
+        "src": "media/sinematik-magaza/05-sepet.webp",
+        "w": 1280,
+        "h": 800,
+        "alt": {
+          "tr": "Sepetim sayfası: iki ürün satırı, adet seçiciler, sipariş özeti, 1.707,00 TL ara toplam ve pasif 'Ödemeye Geç' düğmesi.",
+          "en": "My cart page: two product lines with quantity selectors, an order summary with a 1,707.00 TL subtotal and an inactive 'Checkout' button."
+        },
+        "caption": {
+          "tr": "Ödeme henüz bağlı değil ve ekranda bu açıkça yazıyor.",
+          "en": "Payment is not connected yet, and the page says so plainly."
+        }
+      },
+      {
+        "src": "media/sinematik-magaza/06-mobil-urun.webp",
+        "w": 780,
+        "h": 1688,
+        "alt": {
+          "tr": "Telefonda ürün sayfası: galeri, küçük resimler, ürün adı, açıklama ve fiyat.",
+          "en": "Product page on a phone: gallery, thumbnails, product name, description and price."
+        },
+        "caption": {
+          "tr": "Mobil görünüm.",
+          "en": "Mobile view."
+        }
+      },
+      {
+        "src": "media/sinematik-magaza/07-mobil-sepet.webp",
+        "w": 780,
+        "h": 1688,
+        "alt": {
+          "tr": "Telefonda sepet çekmecesi: bir ürün, adet seçici, ara toplam, 'Sepete Git' ve 'Alışverişe Devam Et' düğmeleri.",
+          "en": "Cart drawer on a phone: one product, quantity selector, subtotal, 'Go to cart' and 'Continue shopping' buttons."
+        },
+        "caption": {
+          "tr": "Mobilde sepet tam ekran çekmece olarak açılıyor.",
+          "en": "On mobile the cart opens as a full-screen drawer."
+        }
+      }
+    ],
+    "sample": {
+      "title": {
+        "tr": "Gerçek çalıştırma çıktısı",
+        "en": "Real run output"
+      },
+      "command": "npm run typecheck && npm run build  (yerel Postgres, örnek ürünler) + sepet tablosu sorgusu",
+      "output": "tsc --noEmit: hata yok\n✓ Generating static pages (12/12)\n\n sepet | adet | toplam_kurus\n-------+------+--------------\n     2 |    6 |       212700",
+      "note": {
+        "tr": "Bu portfolyo hazırlanırken özel depoda yerelde çalıştırıldı (30 Kasım 2026).",
+        "en": "Run locally in the private repo while preparing this portfolio (30 November 2026)."
+      }
+    },
+    "story": {
+      "who": {
+        "tr": "Ahşap oyuncak üreten küçük bir markanın, ürününü etkileyici bir tanıtım sayfasıyla anlatıp aynı sitede güvenilir fiyat ve stok bilgisiyle sepete ekletebilmesi için yapılmış mağaza.",
+        "en": "A storefront for a small wooden-toy brand that tells the product's story on a striking marketing page and lets visitors add it to a cart on the same site with trustworthy price and stock data."
+      },
+      "flow": {
+        "tr": "Ziyaretçi tanıtım sayfasından ürüne geçer; ürün adı, fiyatı ve stok durumu sayfa her açıldığında veritabanından okunur. Adet seçip 'Sepete Ekle'ye basınca bir sunucu aksiyonu çalışır: fiyat istemciden alınmaz, varyanttan okunur, istenen adet eldeki stokla karşılaştırılır ve satır sepete o anki fiyatla yazılır. Sepet, yalnızca sunucunun okuyabildiği bir çerezle ziyaretçiye bağlanır; sepet çekmecesi ve sepet sayfası aynı sunucu verisini gösterir. Stoğu biten ürünün düğmesi kapanır, stoktan fazla adet seçilemez.",
+        "en": "A visitor goes from the marketing page to the product; its name, price and stock are read from the database on every request. Choosing a quantity and pressing 'Add to cart' runs a server action: the price is never taken from the client but read from the variant, the requested quantity is checked against available stock, and the line is stored with the current price. The cart is tied to the visitor by a cookie only the server can read; the cart drawer and cart page show the same server data. Out-of-stock items have their button disabled and quantities above stock cannot be chosen."
+      },
+      "contribution": {
+        "tr": "Projenin tamamı: tanıtım sayfası ve kaydırmaya bağlı animasyonlar, 17 tabloluk veritabanı şeması ve migration'lar, ürün sorguları, sunucu taraflı sepet, sepet çekmecesi ve sepet sayfası, yasal sayfaların iskeleti, mimari belgeler; depodaki 14 commit'in tamamı.",
+        "en": "The whole project: the marketing page and scroll-driven animations, a 17-table database schema and migrations, product queries, the server-side cart, cart drawer and cart page, legal page scaffolding and architecture docs; all 14 commits in the repo."
+      },
+      "evidence": {
+        "tr": "Müşteri için yapıldı; müşterinin adı paylaşılmıyor. Kaynak kodu özel. Commit yazarlığı: 14 of 14. Aşağıdaki çıktı yerel çalıştırmadan.",
+        "en": "Built for a client whose name is withheld. Source is private. Commit authorship: 14 of 14. The output below is from a local run."
+      },
+      "now": {
+        "tr": "Tanıtım sayfası yayında; veritabanından okunan katalog ve sunucu taraflı misafir sepeti çalışıyor. Ödeme, sipariş oluşturma, üyelik ve yönetim paneli henüz yok; 'Ödemeye Geç' bunu açıkça belirtiyor.",
+        "en": "The marketing page is live; the database-backed catalog and server-side guest cart work. Payment, order creation, accounts and an admin panel are not built yet, and the 'Checkout' button says so openly."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Sepet tarayıcıda değil, sunucuda",
+          "en": "The cart lives on the server, not in the browser"
+        },
+        "problem": {
+          "tr": "Tarayıcıda (localStorage) tutulan bir sepet hızlı kurulur ama fiyat ve adet kullanıcı tarafından değiştirilebilir; ödeme aşamasında her şeyin yeniden doğrulanması gerekir.",
+          "en": "A browser-side (localStorage) cart is quick to build, but price and quantity can be edited by the user and everything has to be re-validated at checkout."
+        },
+        "choice": {
+          "tr": "Sepet ve satırları veritabanında tutuluyor; ziyaretçi httpOnly, sameSite=lax bir çerezle tanınıyor. Ekleme, güncelleme ve silme yalnızca sunucu aksiyonlarıyla yapılıyor; fiyat her seferinde varyanttan okunup satıra yazılıyor, stok aşımı reddediliyor. Para tutarları kuruş cinsinden tamsayı olarak saklanıyor, maliyet fiyatı hiçbir public sorguda seçilmiyor.",
+          "en": "The cart and its lines are stored in the database; the visitor is identified by an httpOnly, sameSite=lax cookie. Add, update and remove happen only through server actions; the price is read from the variant every time and written to the line, and requests above stock are rejected. Money is stored as integer minor units, and cost price is never selected by any public query."
+        },
+        "effect": {
+          "tr": "Ekranda görünen tutar ile veritabanındaki tutar aynı; ödeme aşaması eklendiğinde sepet zaten güvenilir bir kaynak olacak. Yerel denemede iki ayrı tarayıcı oturumu iki ayrı sepet oluşturdu.",
+          "en": "The amount on screen matches the amount in the database, so the cart will already be a trusted source once checkout is added. In the local run two separate browser sessions produced two separate carts."
+        },
+        "evidence": {
+          "label": "Özel depodaki kayıt: lib/cart/service.ts, app/actions/cart.ts, lib/catalog/queries.ts, lib/commerce/money.ts"
+        }
+      }
+    ],
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "e-ticaret",
+        "mağaza",
+        "oyuncak",
+        "sepet",
+        "vitrin"
+      ],
+      "en": []
+    }
   }
 ]

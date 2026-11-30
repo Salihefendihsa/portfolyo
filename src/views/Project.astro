@@ -20,7 +20,7 @@ const related = p.related.map((r: any) => ({ ...r, project: bySlug(r.slug) })).f
       <p class="crumb"><a href={href(lang, 'projeler/')} data-back-to-library>{t(ui.backToProjects, lang)}</a> <span class="dim">/ {cat.title[lang]}</span></p>
       <h1 class="pixel">{p.title[lang]}</h1>
       <p class="p-summary">{p.summary[lang]}</p>
-      <p class="p-stage"><span class="stage" data-stage={p.stage}>{stageLabel(p.stage, lang)}</span> {p.private && <span class="stage">{t(ui.privateSource, lang)}</span>} <span class="dim">{p.stageNote[lang]}</span></p>
+      <p class="p-stage"><span class="stage" data-stage={p.stage}>{stageLabel(p.stage, lang)}</span> {p.private && <span class="stage">{t(ui.privateSource, lang)}</span>} {p.client && <span class="stage">{lang === 'tr' ? 'Müşteri işi · ad paylaşılmadı' : 'Client work · name withheld'}</span>} <span class="dim">{p.stageNote[lang]}</span></p>
       <div class="p-actions">
         {!p.primaryAction.href.startsWith(`projeler/${p.slug}/`) && <ActionLink lang={lang} action={p.primaryAction} />}
         {p.video && p.primaryAction.type !== 'watch' && <a class="btn ghost" href="#film">{lang === 'tr' ? 'Akışı izle' : 'Watch the flow'}</a>}

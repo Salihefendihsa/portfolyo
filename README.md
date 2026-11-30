@@ -37,7 +37,7 @@ Hilmi Salih Altınışık'ın kişisel portfolyosu. Gece çalışılan bir pikse
 
 <!-- KATALOG:START -->
 <!-- scripts/generate-readme.mjs üretir; elle düzenlemeyin. -->
-**İşletme yazılımları ve ürünler** (10)
+**İşletme yazılımları ve ürünler** (14)
 
 - [Maison Berber](https://salihefendihsa.github.io/portfolyo/projeler/maison-berber/): Bir berber dükkânı için: müşterinin seçtiği hizmetin süresine sığan boş saati bulup randevu aldığı, aynı randevunun ustaların takvimine anında düştüğü sistem. _Geliştiriliyor._
 - [Navlonix](https://salihefendihsa.github.io/portfolyo/projeler/navlonix/): Fabrikaların ve yük verenlerin telefonla şoför aramak yerine ilan açıp belgeli şoförlerden teklif topladığı, ödemenin teslimata kadar emanette tutulduğu bir lojistik pazaryeri. _Çalışıyor._
@@ -49,6 +49,10 @@ Hilmi Salih Altınışık'ın kişisel portfolyosu. Gece çalışılan bir pikse
 - [Kasabil](https://salihefendihsa.github.io/portfolyo/projeler/kasabil/): Restoran ve kafelerin QR menü, masadan sipariş, mutfak/garson ekranları ve kasa/adisyon işlerini, her işletmenin kendi alt alanında ve kendi izole verisiyle yürüttüğü çok kiracılı sistem. _Geliştiriliyor._
 - [Emlak İlan ve Medya Platformu](https://salihefendihsa.github.io/portfolyo/projeler/emlak-platformu/): Emlakçıların ilan, fotoğraf ve videolarını tek yerde yönetip müşteriye süreli 'seçki' bağlantıları gönderebildiği ve birbirleriyle mesajlaşabildiği kapalı bir platform. _Geliştiriliyor._
 - [Finans Pro](https://salihefendihsa.github.io/portfolyo/projeler/finans-pro/): Bireylerin gelir-gider, bütçe, altın/döviz yatırımı, abonelik ve borçlarını tek mobil uygulamada izleyip fiş ve banka ekstresini fotoğraftan kayda çevirebildiği kişisel finans uygulaması. _Prototip._
+- [İlaçlama firması için operasyon sistemi](https://salihefendihsa.github.io/portfolyo/projeler/ilaclama-operasyon/): Bölgesel bir ilaçlama firmasının müşteri, iş, personel, sözleşme, teklif ve saha raporu süreçlerini kâğıttan ve telefondan çıkarıp tek panelde toplayan sistem. _Geliştiriliyor._
+- [Psikolog için iki dilli site ve randevu talep paneli](https://salihefendihsa.github.io/portfolyo/projeler/psikolog-randevu-talep/): Serbest çalışan bir psikoloğun, danışanların yayımlanmış boş saatlerden birini seçip talep bırakabildiği ve talepleri panelden onayladığı iki dilli (TR/EN) sitesi. _Çalışıyor._
+- [Tatlıcı için QR sipariş ve rol bazlı POS](https://salihefendihsa.github.io/portfolyo/projeler/qr-siparis-pos/): Bir tatlıcının masalarındaki müşterilerin garson beklemeden QR ile sipariş verebilmesi, personelin de bu siparişleri tek bir canlı panodan rollerine göre yönetebilmesi için yapılmış sistem. _Geliştiriliyor._
+- [Ahşap oyuncak markası için sinematik e-ticaret vitrini](https://salihefendihsa.github.io/portfolyo/projeler/sinematik-magaza/): Ahşap oyuncak üreten küçük bir markanın, ürününü etkileyici bir tanıtım sayfasıyla anlatıp aynı sitede güvenilir fiyat ve stok bilgisiyle sepete ekletebilmesi için yapılmış mağaza. _Geliştiriliyor._
 
 **Yapay zekâ ve karar destek** (7)
 

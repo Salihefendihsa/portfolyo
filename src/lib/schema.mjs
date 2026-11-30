@@ -19,6 +19,7 @@ export const Project = z.object({
   stage: z.enum(STAGES),
   year: z.number().int(),
   private: z.boolean().optional(),
+  client: z.boolean().optional(),
   repos: z.array(z.object({ name: z.string(), id: z.number().int() }).strict()),
   title: L,
   summary: L,

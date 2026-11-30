@@ -19,6 +19,7 @@ const page = href(lang, `projeler/${p.slug}/`);
       <span class="stage" data-stage={p.stage}>{stageLabel(p.stage, lang)}</span>
       <span class="dim">{cat.title[lang]}</span>
       {p.private && <span class="closed">{lang === 'tr' ? 'Kapalı kaynak' : 'Closed source'}</span>}
+      {p.client && <span class="closed">{lang === 'tr' ? 'Müşteri işi' : 'Client work'}</span>}
     </div>
   </div>
 </li>
