@@ -72,7 +72,8 @@ try {
     await check('ana sayfadan en güçlü projenin çalışan önizlemesine ulaşılıyor (video oynuyor)', async () => {
       await page.goto(base);
       await page.locator('.hero-pick').click();
-      await page.waitForURL(/projeler\/renk-dalgasi/);
+      await page.waitForURL(/projeler\/maison-berber/);
+      assert(await page.locator('.cover-sec img').isVisible(), 'kapak görseli yok');
       const v = page.locator('#film video');
       await v.scrollIntoViewIfNeeded();
       const playing = await v.evaluate(async (el) => { el.muted = true; await Promise.race([el.play(), new Promise((r) => setTimeout(r, 5000))]); await new Promise((r) => setTimeout(r, 1500)); return el.currentTime > 0.3 && !el.paused; });
@@ -124,7 +125,7 @@ try {
 
     await check('filtre URL’de korunuyor, projeye girip geri dönünce seçim ve kaydırma kalıyor', async () => {
       await page.goto(base + 'projeler/');
-      await page.locator('label.try').click();
+      await page.locator('label.try:not(.closed-f)').click();
       await page.locator('input[name=kategori][value="gelistirici"]').check({ force: true });
       assert(/dene=1/.test(page.url()) && /kategori=gelistirici/.test(page.url()), `URL: ${page.url()}`);
       const visible = await page.locator('[data-grid] > li:not([hidden])').count();
@@ -154,7 +155,7 @@ try {
     });
 
     await check('doğrudan proje adresi açılıyor ve yenilemede çalışıyor; dil değişince aynı proje açık', async () => {
-      for (const slug of ['renk-dalgasi', 'neon-galaksi', 'yerel-belge-cikarici', 'jpeg-nicemleme']) {
+      for (const slug of ['maison-berber', 'navlonix', 'medway', 'kuyumcu-fiyat-panosu', 'renk-dalgasi', 'neon-galaksi', 'yerel-belge-cikarici', 'jpeg-nicemleme']) {
         const r = await page.goto(base + `projeler/${slug}/`);
         assert(r.status() === 200, `${slug} ${r.status()}`);
         const r2 = await page.reload();
@@ -197,6 +198,32 @@ try {
       await noOverflow(page);
     });
 
+    await check('randevu demosu: hizmet süresine göre boş saat, özet ve takvime yerleşme; Baştan dene', async () => {
+      await page.goto(base + 'deney-masasi/#randevu');
+      const r = page.locator('#randevu');
+      const before = await r.locator('[data-slots] button').count();
+      await r.locator('input[name=svc][value=sakal]').check({ force: true });
+      const longer = await r.locator('[data-slots] button').count();
+      assert(before > 0 && longer < before, `uzun hizmette boş saat azalmalı (${before} → ${longer})`);
+      await r.locator('[data-slots] button').first().click();
+      assert(/Randevun örnek takvime eklendi|added to the sample calendar/.test(await r.locator('[data-summary]').innerText()), 'özet yok');
+      assert(await r.locator('.cal .mine').count() >= 1, 'takvimde randevu yok');
+      await r.locator('[data-reset]').click();
+      assert((await r.locator('.cal .mine').count()) === 0, 'Baştan dene sıfırlamadı');
+    });
+
+    await check('arşivde kapalı kaynak filtresi yalnız özel projeleri gösteriyor, özel kartta GitHub bağlantısı yok', async () => {
+      await page.goto(base + 'projeler/?kapali=1');
+      const cards = page.locator('[data-grid] > li:not([hidden])');
+      const n = await cards.count();
+      assert(n >= 5, `kapalı kaynak sonucu az: ${n}`);
+      assert(await cards.evaluateAll((els) => els.every((e) => e.dataset.private === '1')), 'açık proje karıştı');
+      await page.goto(base + 'projeler/maison-berber/');
+      const gh = await page.locator('main a[href*="github.com/Salihefendihsa/"]').count();
+      assert(gh === 0, `özel proje sayfasında GitHub bağlantısı: ${gh}`);
+      const r1 = await page.goto(base + 'projeler/medway/'); assert(r1.status() === 200, 'medway sayfası yok');
+    });
+
     await check('galeri ve yapım notları açılıyor, görseller yükleniyor', async () => {
       for (const p of ['galeri/', 'notlar/', 'rota/', 'hakkimda/', 'en/', 'en/projeler/']) {
         const r = await page.goto(base + p); assert(r.status() === 200, `${p} ${r.status()}`);
@@ -237,7 +264,7 @@ try {
     const page = await ctx.newPage();
     await page.goto(base + 'atolye/');
     await page.locator('.hot[data-object="monitor"]').click();
-    await page.waitForURL(/projeler\/neon-galaksi/);
+    await page.waitForURL(/projeler\/maison-berber/);
     await ctx.close();
   });
   await check('dış demo ve kaynak bağlantıları yanıt veriyor', async () => {

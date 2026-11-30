@@ -1,0 +1,163 @@
+---
+import { type Lang } from '../lib/i18n';
+import { href, bySlug } from '../lib/data';
+import { SERVICES, STAFF } from '../lib/booking-demo.js';
+interface Props { lang: Lang; compact?: boolean }
+const { lang, compact = false } = Astro.props;
+const p = bySlug('maison-berber');
+const T = (tr: string, en: string) => (lang === 'tr' ? tr : en);
+---
+{p && (
+<section class="exp booking" id="randevu" aria-labelledby="randevu-h" data-booking data-lang={lang}>
+  <div class="exp-head">
+    <h2 id="randevu-h" class="pixel">{T('Bir berber randevusu al', 'Book a barber appointment')}</h2>
+    <p>{T('Hizmetini seç, ustanı seç, boş saatlerden birine dokun. Seçtiğin hizmetin süresine göre hangi saatlerin uygun olduğunu ve randevunun dükkânın günlük takvimine nasıl düştüğünü gör.', 'Pick a service, pick a barber and tap a free time. See which times fit the length of your service and how the booking lands in the shop’s day calendar.')}</p>
+    <p class="note">{T('Örnek veri: kurgusal “Maison Berber”, örnek bir salı günü. Hiçbir işletmeye kayıt yazılmaz, SMS gönderilmez.', 'Sample data: the fictional “Maison Berber” on a sample Tuesday. Nothing is written to any business and no SMS is sent.')}</p>
+  </div>
+
+  <div class="bk-grid">
+    <div class="bk-steps">
+      <fieldset class="svc">
+        <legend>{T('1. Hizmet (birden fazla seçebilirsin)', '1. Service (you can pick more than one)')}</legend>
+        {SERVICES.map((s, i) => (
+          <label><input type="checkbox" name="svc" value={s.id} checked={i === 0} /><span><b>{s.name[lang]}</b><small>{s.duration} {T('dk', 'min')}{s.buffer ? ` + ${s.buffer} ${T('dk hazırlık', 'min prep')}` : ''} · {s.price} ₺</small></span></label>
+        ))}
+      </fieldset>
+      <fieldset class="staff">
+        <legend>{T('2. Usta', '2. Barber')}</legend>
+        <label><input type="radio" name="staff" value="any" checked /><span>{T('Fark etmez', 'Any barber')}</span></label>
+        {STAFF.map((s) => <label><input type="radio" name="staff" value={s.id} /><span>{s.name} <small>{s.title[lang]}</small></span></label>)}
+      </fieldset>
+      <div class="times">
+        <p class="lbl">{T('3. Boş saatler', '3. Free times')} <span class="dim" data-blockinfo></span></p>
+        <div class="slot-list" data-slots role="group" aria-label={T('Boş saatler', 'Free times')}></div>
+        <p class="dim" data-noslots hidden>{T('Bu seçimle bugün boş saat kalmadı. Başka usta ya da daha kısa bir hizmet dene.', 'No free time left today for this choice. Try another barber or a shorter service.')}</p>
+      </div>
+    </div>
+
+    <div class="bk-result">
+      <div class="summary" data-summary aria-live="polite">
+        <p class="dim">{T('Bir saat seçince özetin burada görünür.', 'Your summary appears here when you pick a time.')}</p>
+      </div>
+      <figure class="daycal" aria-label={T('Dükkânın örnek günlük takvimi', 'Sample day calendar of the shop')}>
+        <div class="cal" data-cal></div>
+        <figcaption>{T('Gri: mevcut randevular · çizgili: mola · sarı: senin randevun (açık kısmı hazırlık süresi)', 'Grey: existing bookings · striped: break · amber: your booking (lighter part is prep time)')}</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="exp-acts">
+    <button type="button" class="btn ghost" data-reset>{T('Baştan dene', 'Start over')}</button>
+    {!compact && <a class="btn" href={href(lang, `projeler/${p.slug}/`)}>{T('Bu projenin hikâyesi', "This project's story")}</a>}
+  </div>
+</section>
+)}
+
+<script>
+  import { SERVICES, STAFF, DAY, BUSY, totals, slotsFor, anyStaffSlots, hhmm } from '../lib/booking-demo.js';
+  document.querySelectorAll<HTMLElement>('[data-booking]').forEach((root) => {
+    const tr = root.dataset.lang === 'tr';
+    const L = (a: string, b: string) => (tr ? a : b);
+    const slotsEl = root.querySelector<HTMLElement>('[data-slots]')!;
+    const cal = root.querySelector<HTMLElement>('[data-cal]')!;
+    const summary = root.querySelector<HTMLElement>('[data-summary]')!;
+    let picked: { start: number; staffId: string } | null = null;
+    const span = DAY.close - DAY.open;
+    const pct = (m: number) => `${((m - DAY.open) / span) * 100}%`;
+
+    function state() {
+      const svc = [...root.querySelectorAll<HTMLInputElement>('input[name=svc]:checked')].map((i) => i.value);
+      const staff = (root.querySelector('input[name=staff]:checked') as HTMLInputElement).value;
+      return { svc, staff, t: totals(svc) };
+    }
+
+    function drawCal(t: ReturnType<typeof totals>) {
+      const hours = Array.from({ length: (DAY.close - DAY.open) / 60 + 1 }, (_, i) => DAY.open + i * 60);
+      cal.innerHTML = `<div class="col axis">${hours.map((h) => `<span style="top:${pct(h)}">${hhmm(h)}</span>`).join('')}</div>` +
+        STAFF.map((st) => {
+          const busy = (BUSY[st.id as keyof typeof BUSY] ?? []).map(([a, b]) => `<i class="busy" style="top:${pct(a)};height:calc(${pct(b)} - ${pct(a)})"></i>`).join('');
+          const br = DAY.breaks.map(([a, b]) => `<i class="brk" style="top:${pct(a)};height:calc(${pct(b)} - ${pct(a)})"></i>`).join('');
+          let mine = '';
+          if (picked && picked.staffId === st.id) {
+            const s = picked.start, e = s + t.duration, e2 = s + t.block;
+            mine = `<i class="mine" style="top:${pct(s)};height:calc(${pct(e)} - ${pct(s)})"><b>${hhmm(s)}</b></i>` + (t.buffer ? `<i class="mine prep" style="top:${pct(e)};height:calc(${pct(e2)} - ${pct(e)})"></i>` : '');
+          }
+          return `<div class="col"><p class="who">${st.name}</p><div class="lane">${br}${busy}${mine}</div></div>`;
+        }).join('');
+    }
+
+    function render(keepPick = false) {
+      const { svc, staff, t } = state();
+      if (!keepPick) picked = null;
+      root.querySelector('[data-blockinfo]')!.textContent = svc.length
+        ? L(`· ${t.duration} dk hizmet${t.buffer ? ` + ${t.buffer} dk hazırlık` : ''} = ${t.block} dk ayrılır`, `· ${t.duration} min service${t.buffer ? ` + ${t.buffer} min prep` : ''} = ${t.block} min reserved`)
+        : L('· önce bir hizmet seç', '· pick a service first');
+      const list = !svc.length ? [] : staff === 'any' ? anyStaffSlots(t.block) : slotsFor(staff, t.block).map((start) => ({ start, staffId: staff }));
+      slotsEl.innerHTML = list.map((s) => `<button type="button" data-start="${s.start}" data-staff="${s.staffId}" aria-pressed="${picked && picked.start === s.start && picked.staffId === s.staffId}">${hhmm(s.start)}</button>`).join('');
+      root.querySelector<HTMLElement>('[data-noslots]')!.hidden = list.length > 0 || !svc.length;
+      drawCal(t);
+      if (picked) {
+        const st = STAFF.find((x) => x.id === picked!.staffId)!;
+        const price = Math.round(t.basePrice * st.priceFactor);
+        summary.innerHTML = `<p class="ok">${L('Randevun örnek takvime eklendi', 'Your booking was added to the sample calendar')}</p>
+          <dl><dt>${L('Hizmet', 'Service')}</dt><dd>${t.list.map((s) => s.name[tr ? 'tr' : 'en']).join(' + ')}</dd>
+          <dt>${L('Usta', 'Barber')}</dt><dd>${st.name}${staff === 'any' ? L(' (o gün en boş usta)', ' (least busy that day)') : ''}</dd>
+          <dt>${L('Saat', 'Time')}</dt><dd>${hhmm(picked.start)}–${hhmm(picked.start + t.duration)} <small>${t.buffer ? L(`· sonrasında ${t.buffer} dk hazırlık`, `· then ${t.buffer} min prep`) : ''}</small></dd>
+          <dt>${L('Ücret', 'Price')}</dt><dd>${price} ₺${st.priceFactor > 1 ? L(' (master ücreti)', ' (master rate)') : ''}</dd></dl>
+          <p class="dim small">${L('Gerçek sistemde bu saat 5 dakika tutulur ve telefon koduyla onaylanır; aynı usta için çakışan iki randevuyu veritabanı reddeder.', 'In the real system this time is held for 5 minutes and confirmed with a phone code; the database rejects two overlapping bookings for the same barber.')}</p>`;
+      } else {
+        summary.innerHTML = `<p class="dim">${L('Bir saat seçince özetin burada görünür.', 'Your summary appears here when you pick a time.')}</p>`;
+      }
+    }
+
+    root.addEventListener('change', () => render());
+    slotsEl.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest('button');
+      if (!b) return;
+      picked = { start: Number(b.dataset.start), staffId: b.dataset.staff! };
+      render(true);
+      summary.focus?.();
+    });
+    root.querySelector('[data-reset]')!.addEventListener('click', () => {
+      root.querySelectorAll<HTMLInputElement>('input[name=svc]').forEach((i, n) => (i.checked = n === 0));
+      (root.querySelector('input[name=staff][value=any]') as HTMLInputElement).checked = true;
+      render();
+    });
+    render();
+  });
+</script>
+
+<style>
+  .booking .note { font-size: var(--step--1); color: var(--paper-dim); border-left: 3px solid var(--volt); padding-left: 0.7rem; }
+  .bk-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.5rem; margin-top: 1rem; }
+  @media (max-width: 900px) { .bk-grid { grid-template-columns: 1fr; } }
+  .bk-steps { display: grid; gap: 1rem; align-content: start; }
+  .svc, .staff { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .svc label, .staff label { position: relative; cursor: pointer; }
+  .svc input, .staff input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .svc span, .staff span { display: grid; padding: 0.45rem 0.75rem; min-height: 2.6rem; border: 1px solid var(--line); border-radius: 8px; }
+  .staff span { display: inline-flex; align-items: center; gap: 0.3rem; }
+  .svc small, .staff small { color: var(--paper-dim); font-size: 0.8rem; }
+  .svc input:checked + span, .staff input:checked + span { border-color: var(--lamp); background: var(--lamp-soft); }
+  .svc input:focus-visible + span, .staff input:focus-visible + span { outline: 3px solid var(--volt); outline-offset: 2px; }
+  .slot-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.4rem, 1fr)); gap: 0.35rem; max-height: 15rem; overflow: auto; padding: 2px; }
+  .slot-list :global(button) { font: inherit; font-family: var(--mono); font-size: 0.9rem; min-height: 2.5rem; border-radius: 6px; border: 1px solid var(--line); background: #100e16; color: var(--paper); cursor: pointer; }
+  .slot-list :global(button:hover) { border-color: var(--lamp); }
+  .slot-list :global(button[aria-pressed='true']) { background: var(--lamp); color: var(--ink); border-color: var(--lamp); font-weight: 700; }
+  .summary { background: #100e16; border: 1px solid var(--line); border-radius: 10px; padding: 0.9rem 1rem; margin-bottom: 0.8rem; }
+  .summary :global(.ok) { color: var(--ok); font-weight: 700; }
+  .summary :global(dl) { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.9rem; margin: 0.4rem 0; }
+  .summary :global(dt) { color: var(--paper-dim); }
+  .summary :global(dd) { margin: 0; }
+  .daycal figcaption { font-size: 0.8rem; }
+  .cal { display: grid; grid-template-columns: 2.8rem repeat(4, minmax(0, 1fr)); gap: 4px; height: 22rem; }
+  .cal :global(.col) { position: relative; display: flex; flex-direction: column; min-width: 0; }
+  .cal :global(.who) { margin: 0 0 4px; font-size: 0.8rem; font-weight: 700; text-align: center; height: 1.2rem; }
+  .cal :global(.lane) { position: relative; flex: 1; background: #100e16; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .cal :global(.axis) { padding-top: calc(1.2rem + 4px); }
+  .cal :global(.axis span) { position: absolute; font-family: var(--mono); font-size: 0.65rem; color: var(--paper-dim); transform: translateY(-50%); margin-top: calc(1.2rem + 4px); }
+  .cal :global(i) { position: absolute; left: 3px; right: 3px; border-radius: 3px; }
+  .cal :global(.busy) { background: #4a4356; }
+  .cal :global(.brk) { left: 0; right: 0; background: repeating-linear-gradient(135deg, #2e2839 0 4px, #1c1824 4px 8px); }
+  .cal :global(.mine) { background: var(--lamp); color: var(--ink); font-size: 0.7rem; padding: 1px 3px; z-index: 2; box-shadow: 0 0 0 2px var(--ink); }
+  .cal :global(.mine.prep) { background: #f0a84a66; box-shadow: none; }
+</style>

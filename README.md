@@ -10,9 +10,14 @@ Hilmi Salih Altınışık'ın kişisel portfolyosu. Gece çalışılan bir pikse
 <!-- scripts/generate-readme.mjs üretir; elle düzenlemeyin. -->
 <table>
 <tr>
+<td width="33%" valign="top"><a href="https://salihefendihsa.github.io/portfolyo/projeler/maison-berber/"><img src="docs/readme/maison-berber.webp" alt="Randevu ekranı: Emre ustası ve 75 dakikalık “Saç + Sakal” seçili; 7 Aralık için yalnız 11:45, 12:00, 12:15 ve 12:30 seçilebilir, sığmayan saatlerin üstü çizili; sağda randevu fişi özeti." width="100%"></a><br><sub>Kapalı kaynak · Denenebilir demo</sub><br><a href="https://salihefendihsa.github.io/portfolyo/projeler/maison-berber/"><b>Maison Berber</b></a><br>Bir berber dükkânı için: müşterinin seçtiği hizmetin süresine sığan boş saati bulup randevu aldığı, aynı randevunun ustaların takvimine anında düştüğü sistem.</td>
+<td width="33%" valign="top"><a href="https://salihefendihsa.github.io/portfolyo/projeler/navlonix/"><img src="docs/readme/navlonix.webp" alt="Müşteri panelinde İzmir-Bursa ilan detayı: fiyat, ağırlık, durum çizelgesi ve süreli teslimat QR kodu" width="100%"></a><br><sub>Kapalı kaynak · Ürün</sub><br><a href="https://salihefendihsa.github.io/portfolyo/projeler/navlonix/"><b>Navlonix</b></a><br>Fabrikaların ve yük verenlerin telefonla şoför aramak yerine ilan açıp belgeli şoförlerden teklif topladığı, ödemenin teslimata kadar emanette tutulduğu bir lojistik pazaryeri.</td>
+<td width="33%" valign="top"><a href="https://salihefendihsa.github.io/portfolyo/projeler/medway/"><img src="docs/readme/medway.webp" alt="Teşvik simülatörü: reklam bütçesi, hasta sayısı, personel ve komisyon kaydırıcıları; sağda kalem kalem beklenen destek ve tavanlar." width="100%"></a><br><sub>Kapalı kaynak · Video ve görsel</sub><br><a href="https://salihefendihsa.github.io/portfolyo/projeler/medway/"><b>MEDWAY</b></a><br>Sağlık turizmi yapan klinik ve aracı kurumların reklam ile sitelerini kurallara göre denetleyen ve devlet teşviki harcamalarını son başvuru günleriyle takip eden bir panel.</td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="https://salihefendihsa.github.io/portfolyo/projeler/neon-galaksi/"><img src="docs/readme/neon-galaksi.webp" alt="Neon Galaksi 3D kapak görseli: neon yazı, uzay gemisi ve parlayan halkalar." width="100%"></a><br><sub>Oynanabilir ürün</sub><br><a href="https://salihefendihsa.github.io/portfolyo/projeler/neon-galaksi/"><b>Neon Galaksi 3D</b></a><br>Telefonda ya da tarayıcıda birkaç dakikalık oyun arayan biri için, kartlarla güç toplayıp boss yendiğin ücretsiz 3D uzay savaşı.</td>
-<td width="33%" valign="top"><a href="https://salihefendihsa.github.io/portfolyo/projeler/jpeg-nicemleme/"><img src="docs/readme/jpeg-nicemleme.webp" alt="Deney masasındaki JPEG demosu: aynı görüntü orijinal, standart tabloyla ve rastgele tabloyla yan yana, altında PSNR değerleri." width="100%"></a><br><sub>Etkileşimli araç</sub><br><a href="https://salihefendihsa.github.io/portfolyo/projeler/jpeg-nicemleme/"><b>Rastgele Tablo ile JPEG Deneyi</b></a><br>JPEG'in nasıl veri attığını merak eden öğrenci için: kendi rastgele sayı üretecimle yaptığım nicemleme tablosunu standart tabloyla karşılaştıran deney.</td>
-<td width="33%" valign="top"><a href="https://salihefendihsa.github.io/portfolyo/projeler/renk-dalgasi/"><img src="docs/readme/renk-dalgasi.webp" alt="Renk Dalgası'nın on iki tema kahramanı: korsan, şövalye, firavun, şerif, samuray, astronot ve diğerleri, adlarıyla." width="100%"></a><br><sub>Görsel çalışma</sub><br><a href="https://salihefendihsa.github.io/portfolyo/projeler/renk-dalgasi/"><b>Renk Dalgası</b></a><br>Kısa video üreten biri için, hiçbir şey çizmeden Türkçe “Ya … olsaydı?” animasyon filmleri çıkaran koddan film sistemi.</td>
+<td width="33%" valign="top"><a href="https://salihefendihsa.github.io/portfolyo/projeler/jpeg-nicemleme/"><img src="docs/readme/jpeg-nicemleme.webp" alt="Deney masasındaki JPEG demosu: aynı görüntü orijinal, standart tabloyla ve rastgele tabloyla yan yana, altında PSNR değerleri." width="100%"></a><br><sub>Denenebilir demo</sub><br><a href="https://salihefendihsa.github.io/portfolyo/projeler/jpeg-nicemleme/"><b>Rastgele Tablo ile JPEG Deneyi</b></a><br>JPEG'in nasıl veri attığını merak eden öğrenci için: kendi rastgele sayı üretecimle yaptığım nicemleme tablosunu standart tabloyla karşılaştıran deney.</td>
+<td width="33%" valign="top"><a href="https://salihefendihsa.github.io/portfolyo/projeler/renk-dalgasi/"><img src="docs/readme/renk-dalgasi.webp" alt="Renk Dalgası'nın on iki tema kahramanı: korsan, şövalye, firavun, şerif, samuray, astronot ve diğerleri, adlarıyla." width="100%"></a><br><sub>Video ve görsel</sub><br><a href="https://salihefendihsa.github.io/portfolyo/projeler/renk-dalgasi/"><b>Renk Dalgası</b></a><br>Kısa video üreten biri için, hiçbir şey çizmeden Türkçe “Ya … olsaydı?” animasyon filmleri çıkaran koddan film sistemi.</td>
 </tr>
 </table>
 <!-- SECKI:END -->
@@ -32,26 +37,39 @@ Hilmi Salih Altınışık'ın kişisel portfolyosu. Gece çalışılan bir pikse
 
 <!-- KATALOG:START -->
 <!-- scripts/generate-readme.mjs üretir; elle düzenlemeyin. -->
-**Ürünler ve işletme yazılımları** (2)
+**İşletme yazılımları ve ürünler** (10)
 
-- [Navlonix](https://salihefendihsa.github.io/portfolyo/projeler/navlonix/): Yük sahibi işletmelerle doğrulanmış sürücüleri buluşturan, işi teklif, emanet ödeme ve teslimata kadar takip eden B2B lojistik pazaryeri. _Geliştiriliyor._
+- [Maison Berber](https://salihefendihsa.github.io/portfolyo/projeler/maison-berber/): Bir berber dükkânı için: müşterinin seçtiği hizmetin süresine sığan boş saati bulup randevu aldığı, aynı randevunun ustaların takvimine anında düştüğü sistem. _Geliştiriliyor._
+- [Navlonix](https://salihefendihsa.github.io/portfolyo/projeler/navlonix/): Fabrikaların ve yük verenlerin telefonla şoför aramak yerine ilan açıp belgeli şoförlerden teklif topladığı, ödemenin teslimata kadar emanette tutulduğu bir lojistik pazaryeri. _Çalışıyor._
 - [OrtakCüzdan](https://salihefendihsa.github.io/portfolyo/projeler/ortak-cuzdan/): Ev arkadaşlarının ortak harcamalarını kaydedip kimin kime ne kadar borçlu olduğunu otomatik hesaplayan mobil web uygulaması. _Ders projesi._
+- [Kuyumcu Fiyat Panosu](https://salihefendihsa.github.io/portfolyo/projeler/kuyumcu-fiyat-panosu/): Kuyumcunun canlı altın fiyatına kendi kuralını uygulayıp nihai fiyatı vitrin ekranına, web sayfasına ve mobil uygulamaya otomatik yansıtmasını sağlayan sistem. _Çalışıyor._
+- [Kalemlik](https://salihefendihsa.github.io/portfolyo/projeler/kalemlik/): Kırtasiye sahiplerinin stok, kasa, veresiye ve okul sezonundaki sınıf listelerini tek panelden yönetmesi için çok işletmeli bir satış ve stok sistemi. _Çalışıyor._
+- [Dinamik Raporlama Platformu](https://salihefendihsa.github.io/portfolyo/projeler/dinamik-raporlama/): Kurumların, yöneticinin kod yazmadan rapor ekranı tasarlayıp kullanıcı gruplarına yayınladığı; grafik, tablo, pivot, harita ve dışa aktarma sunan web tabanlı raporlama platformu. _Çalışıyor._
+- [Nalbur Stok](https://salihefendihsa.github.io/portfolyo/projeler/nalbur-stok/): Küçük nalburların ürün, tedarikçi, alış, satış ve stok hareketlerini tek ekrandan izlemesi ve kritik stoğu erken görmesi için bir web uygulaması. _Prototip._
+- [Kasabil](https://salihefendihsa.github.io/portfolyo/projeler/kasabil/): Restoran ve kafelerin QR menü, masadan sipariş, mutfak/garson ekranları ve kasa/adisyon işlerini, her işletmenin kendi alt alanında ve kendi izole verisiyle yürüttüğü çok kiracılı sistem. _Geliştiriliyor._
+- [Emlak İlan ve Medya Platformu](https://salihefendihsa.github.io/portfolyo/projeler/emlak-platformu/): Emlakçıların ilan, fotoğraf ve videolarını tek yerde yönetip müşteriye süreli 'seçki' bağlantıları gönderebildiği ve birbirleriyle mesajlaşabildiği kapalı bir platform. _Geliştiriliyor._
+- [Finans Pro](https://salihefendihsa.github.io/portfolyo/projeler/finans-pro/): Bireylerin gelir-gider, bütçe, altın/döviz yatırımı, abonelik ve borçlarını tek mobil uygulamada izleyip fiş ve banka ekstresini fotoğraftan kayda çevirebildiği kişisel finans uygulaması. _Prototip._
 
-**Yapay zekâ ve karar destek** (3)
+**Yapay zekâ ve karar destek** (7)
 
-- [Onaylı Çok Ajanlı Çalışma Sistemi](https://salihefendihsa.github.io/portfolyo/projeler/onayli-ajan-sistemi/): Yapay zekâ ajanlarına sınırlı işler yaptıran, dış dünyaya dokunan her adımı insan onayına bekleten çalışma sistemi. _Geliştiriliyor._
+- [Onaylı Çok Ajanlı Çalışma Sistemi](https://salihefendihsa.github.io/portfolyo/projeler/onayli-ajan-sistemi/): Yapay zekâ ajanlarına sınırlı işler yaptıran, dış dünyaya dokunan her adımı insan onayına bekleten çalışma sistemi. _Prototip._
 - [Akışlı LLM Sohbet Sunucusu](https://salihefendihsa.github.io/portfolyo/projeler/llm-sohbet/): OpenAI uyumlu herhangi bir modelle çok turlu, akışlı sohbet sunan; araç çağırma ve istem enjeksiyonu korumasıyla .NET arka ucu. _Ders projesi._
 - [Geometrik Şekil Sınıflandırıcı](https://salihefendihsa.github.io/portfolyo/projeler/sekil-siniflandirici/): Daire, üçgen ve kareyi görüntü işleme özellikleri ve ML.NET ile ayırt eden sınıflandırıcı. _Ders projesi._
+- [MEDWAY](https://salihefendihsa.github.io/portfolyo/projeler/medway/): Sağlık turizmi yapan klinik ve aracı kurumların reklam ile sitelerini kurallara göre denetleyen ve devlet teşviki harcamalarını son başvuru günleriyle takip eden bir panel. _Çalışıyor._
+- [Calvelia](https://salihefendihsa.github.io/portfolyo/projeler/calvelia/): Türkiye'deki kullanıcıların kendi gardıroplarındaki parçalarla her gün ne giyeceğine kolayca karar vermesi için bir mobil uygulama. _Prototip._
+- [Gündemin Seyri](https://salihefendihsa.github.io/portfolyo/projeler/gundemin-seyri/): Gündemi sade Türkçeyle, her rakamı tarihi ve kaynağıyla anlatmak isteyen okurlar için; yapay zekânın yalnızca taslak yazdığı, yayına alma kararını insanın verdiği bir haber sitesi. _Çalışıyor._
+- [Instagram asistanı](https://salihefendihsa.github.io/portfolyo/projeler/instagram-asistani/): Profesyonel Instagram hesaplarını ekip olarak yöneten işletmeler için; DM, yorum ve paylaşım işlerinde yapay zekâ taslak hazırlıyor, dışarıya giden her işlem insan onayından geçiyor. _Geliştiriliyor._
 
 **Geliştirici araçları ve otomasyon** (2)
 
 - [Yerel Belge Çıkarıcı](https://salihefendihsa.github.io/portfolyo/projeler/yerel-belge-cikarici/): .NET uygulaması geliştiren biri için, PDF ve görsellerden metni dışarı göndermeden, sınırlı ve açık sonuçlu biçimde çıkaran kütüphane. _Çalışıyor._
 - [Kendini Güncelleyen GitHub Profili](https://salihefendihsa.github.io/portfolyo/projeler/profil-uretici/): Ziyaretçisine güncel ve doğrulanabilir bir tablo göstermek isteyen geliştirici için, profil sayfasını saatlik olarak veriden yeniden üreten otomasyon. _Çalışıyor._
 
-**Tasarım, video ve 3D** (2)
+**Tasarım, video ve 3D** (3)
 
 - [Renk Dalgası](https://salihefendihsa.github.io/portfolyo/projeler/renk-dalgasi/): Kısa video üreten biri için, hiçbir şey çizmeden Türkçe “Ya … olsaydı?” animasyon filmleri çıkaran koddan film sistemi. _Çalışıyor._
 - [Web Tasarımı Laboratuvarı](https://salihefendihsa.github.io/portfolyo/projeler/web-tasarim-laboratuvari/): Web tasarımı dersinde tasarım belirteçleri, akışkan yazı boyutu, üç kırılım noktası ve tema geçişiyle kurduğum kişisel sayfa ve arayüz kiti. _Ders projesi._
+- [Optivark](https://salihefendihsa.github.io/portfolyo/projeler/optivark/): Yazılım yaptırmak isteyen işletmelere, stüdyonun ne yaptığını yalnızca anlatarak değil, her projenin ekranlarını adım adım gezdirerek gösteren çok sayfalı bir kurumsal site. _Çalışıyor._
 
 **Eğitim ve etkileşimli anlatımlar** (2)
 

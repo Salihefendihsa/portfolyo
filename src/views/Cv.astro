@@ -2,13 +2,13 @@
 // Yazdırılabilir tek sayfalık CV: yalnız katalogdaki doğrulanmış içerik kullanılır.
 import Base from '../layouts/Base.astro';
 import { ui, t, type Lang } from '../lib/i18n';
-import { site, projects, featured, stageLabel } from '../lib/data';
+import { site, projects, featured, stageLabel, categories, techTags } from '../lib/data';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T = (tr: string, en: string) => (lang === 'tr' ? tr : en);
 const others = projects.filter((p) => p.featured == null && p.stage !== 'ders');
 const course = projects.filter((p) => p.stage === 'ders' && p.featured == null);
-const tech = [...new Set(projects.flatMap((p) => p.tags))].filter((x) => !/^(Oyun|Otomasyon|Test|Yapay zekâ|Yapay zekâ ajanları|Güvenlik|Görüntü sıkıştırma|Konsol|Mobil web)$/.test(x)).sort((a, b) => a.localeCompare(b, 'tr'));
+const tech = techTags.filter((x) => !/^(Oyun|Otomasyon|Test|Yapay zekâ|Yapay zekâ ajanları|Güvenlik|Görüntü sıkıştırma|Konsol|Mobil web)$/.test(x));
 const siteUrl = 'salihefendihsa.github.io/portfolyo';
 ---
 <Base lang={lang} path="cv/" title={t(ui.cv, lang)} current="about" bodyClass="cv-page">
@@ -30,8 +30,11 @@ const siteUrl = 'salihefendihsa.github.io/portfolyo';
       ))}
     </section>
     <section>
-      <h2>{T('Diğer ürünler ve araçlar', 'Other products and tools')}</h2>
-      <ul>{others.map((p) => <li><b>{p.title[lang]}</b> ({stageLabel(p.stage, lang)}{p.private ? `, ${lang === 'tr' ? 'kaynak kodu özel' : 'private source'}` : ''}): {p.summary[lang]}</li>)}</ul>
+      <h2>{T('Diğer işler', 'Other work')}</h2>
+      {categories.map((c) => {
+        const list = others.filter((p) => p.category === c.id);
+        return list.length > 0 && <p class="line"><b>{c.title[lang]}:</b> {list.map((p) => `${p.title[lang].split(':')[0]} (${stageLabel(p.stage, lang).toLocaleLowerCase(lang)}${p.private ? (lang === 'tr' ? ', kapalı kaynak' : ', closed source') : ''})`).join(' · ')}</p>;
+      })}
     </section>
     <section class="two">
       <div>
@@ -57,18 +60,21 @@ const siteUrl = 'salihefendihsa.github.io/portfolyo';
   .cv h3 span { font-weight: 400; color: #5b5361; font-size: 0.88rem; }
   .cv .item { margin-bottom: 0.7rem; }
   .cv p { margin: 0 0 0.25rem; max-width: none; }
-  .cv .sub { color: #4b4451; font-size: 0.9rem; }
+  .cv section { padding: 0; }
+  .cv .sub { color: #4b4451; font-size: 0.94em; }
+  .cv .line { margin-bottom: 0.35rem; }
   .cv ul { padding-left: 1.1rem; margin: 0; }
   .cv li { margin-bottom: 0.25rem; }
   .cv .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   @media (max-width: 640px) { .cv .two { grid-template-columns: 1fr; } }
   @media print {
-    @page { size: A4; margin: 10mm 12mm; }
+    @page { size: A4; margin: 8mm 11mm; }
     :global(body.cv-page) { background: #fff; }
     :global(body.cv-page .top), :global(body.cv-page footer.site), :global(body.cv-page .skip), .cv-tools { display: none !important; }
-    .cv { width: 100%; margin: 0; padding: 0; background: #fff; font-size: 9pt; line-height: 1.38; border-radius: 0; }
+    .cv { width: 100%; margin: 0; padding: 0; background: #fff; font-size: 8.4pt; line-height: 1.3; border-radius: 0; }
     .cv h1 { font-size: 18pt; }
-    .cv .item { margin-bottom: 0.4rem; }
+    .cv .item { margin-bottom: 0.3rem; }
+    .cv .item p { margin-bottom: 0.1rem; }
     .cv h2 { margin-top: 0.6rem; margin-bottom: 0.35rem; font-size: 10.5pt; }
   }
 </style>

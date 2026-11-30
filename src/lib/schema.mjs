@@ -7,7 +7,7 @@ const href = z.string().refine((v) => /^https:\/\//.test(v) || /^[a-z0-9\-/#]*$/
 const Image = z.object({ src: relPath, w: z.number().int().positive(), h: z.number().int().positive(), alt: L }).strict();
 const MediaItem = Image.extend({ caption: L, mobileSrc: relPath.optional() });
 
-export const WORKSHOP_OBJECTS = ['monitor', 'kurgu', 'eskiz', 'cihaz', 'tepsi'];
+export const WORKSHOP_OBJECTS = ['monitor', 'kurgu', 'eskiz', 'cihaz', 'tepsi', 'konsol'];
 export const STAGES = ['yayinda', 'calisiyor', 'gelistiriliyor', 'prototip', 'ders'];
 
 export const Project = z.object({
@@ -24,6 +24,7 @@ export const Project = z.object({
   summary: L,
   stageNote: L,
   cover: Image.nullable(),
+  thumb: Image.optional(),
   primaryAction: z.object({ type: z.enum(['watch', 'play', 'demo', 'live', 'read', 'code']), href, label: L }).strict(),
   links: z.array(z.object({ type: z.enum(['source', 'download', 'live']), href: z.string().url(), label: L }).strict()),
   video: z.object({ src: relPath, webm: relPath.optional(), poster: relPath, duration: z.string(), w: z.number(), h: z.number(), caption: L }).strict().optional(),
@@ -36,7 +37,7 @@ export const Project = z.object({
     steps: z.array(L).min(2),
     sample: z.object({ label: L, code: z.string() }).strict().optional(),
     note: L,
-    sourceHref: z.string().url(),
+    sourceHref: z.string().url().optional(),
   }).strict().optional(),
   sketch: z.object({
     before: z.object({ src: relPath, label: L, alt: L }).strict(),
@@ -47,11 +48,11 @@ export const Project = z.object({
     date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), commit: z.string(), title: L, text: L, img: relPath, w: z.number(), h: z.number(), alt: L,
   }).strict()).max(3).optional(),
   decisions: z.array(z.object({
-    title: L, problem: L, choice: L, effect: L, evidence: z.object({ label: z.string(), href: z.string().url() }).strict(), img: relPath.optional(),
+    title: L, problem: L, choice: L, effect: L, evidence: z.object({ label: z.string(), href: z.string().url().optional() }).strict(), img: relPath.optional(),
   }).strict()).optional(),
   related: z.array(z.object({ slug: z.string(), relation: L }).strict()).max(2),
   workshop: z.array(z.enum(WORKSHOP_OBJECTS)),
-  experiment: z.enum(['jpeg', 'belge']).optional(),
+  experiment: z.enum(['jpeg', 'belge', 'randevu']).optional(),
   keywords: z.object({ tr: z.array(z.string()), en: z.array(z.string()) }).strict(),
 }).strict();
 

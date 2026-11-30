@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import JpegLab from '../components/JpegLab.astro';
 import DocLab from '../components/DocLab.astro';
+import BookingLab from '../components/BookingLab.astro';
 import ActionLink from '../components/ActionLink.astro';
 import { ui, t, type Lang } from '../lib/i18n';
 import { href, asset, bySlug } from '../lib/data';
@@ -15,10 +16,12 @@ const T = (tr: string, en: string) => (lang === 'tr' ? tr : en);
     <h1 class="pixel">{t(ui.labTitle, lang)}</h1>
     <p class="dim">{t(ui.labIntro, lang)}</p>
     <nav class="lab-toc" aria-label={T('Demolar', 'Demos')}>
+      {bySlug('maison-berber') && <a href="#randevu">{T('Berber randevusu', 'Barber booking')}</a>}
       <a href="#jpeg">{T('JPEG deneyi', 'JPEG experiment')}</a>
       <a href="#belge">{T('Belge okunur mu?', 'Will the file be read?')}</a>
       {game && <a href="#oyun">{game.title[lang]}</a>}
     </nav>
+    <BookingLab lang={lang} />
     <JpegLab lang={lang} />
     <DocLab lang={lang} />
     {game && (

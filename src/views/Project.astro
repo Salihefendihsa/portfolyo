@@ -23,16 +23,25 @@ const related = p.related.map((r: any) => ({ ...r, project: bySlug(r.slug) })).f
       <p class="p-stage"><span class="stage" data-stage={p.stage}>{stageLabel(p.stage, lang)}</span> {p.private && <span class="stage">{t(ui.privateSource, lang)}</span>} <span class="dim">{p.stageNote[lang]}</span></p>
       <div class="p-actions">
         {!p.primaryAction.href.startsWith(`projeler/${p.slug}/`) && <ActionLink lang={lang} action={p.primaryAction} />}
+        {p.video && p.primaryAction.type !== 'watch' && <a class="btn ghost" href="#film">{lang === 'tr' ? 'Akışı izle' : 'Watch the flow'}</a>}
         {p.links.map((l: any) => <a class="btn ghost" href={l.href} target="_blank" rel="noopener">{l.label[lang]}<span class="visually-hidden"> ({t(ui.openInNewTab, lang)})</span></a>)}
       </div>
       <ul class="tags">{p.tags.map((tag: string) => <li>{tag}</li>)}</ul>
     </header>
 
+    {!p.embed && p.cover && (
+      <section class="wrap cover-sec">
+        <figure class={`cover ${p.cover.src.endsWith('.svg') ? 'is-diagram' : ''} ${p.slug === 'jpeg-nicemleme' ? 'is-chart' : ''}`}>
+          <img src={asset(p.cover.src)} alt={p.cover.alt[lang]} width={p.cover.w} height={p.cover.h} />
+        </figure>
+      </section>
+    )}
+
     {p.video && (
-      <section class="wrap film" id="film" aria-labelledby="film-h">
+      <section class={`wrap film ${p.video.w > p.video.h ? "is-landscape" : ""}`} id="film" aria-labelledby="film-h">
         <h2 id="film-h" class="visually-hidden">{lang === 'tr' ? 'Film kesiti' : 'Film clip'}</h2>
         <figure class="film-fig">
-          <video controls muted playsinline preload="none" poster={asset(p.video.poster)} width={p.video.w} height={p.video.h}>
+          <video controls muted playsinline preload="none" poster={asset(p.video.poster)} width={p.video.w} height={p.video.h} style={`aspect-ratio:${p.video.w} / ${p.video.h}`}>
             {p.video.webm && <source src={asset(p.video.webm)} type="video/webm" />}<source src={asset(p.video.src)} type="video/mp4" />
           </video>
           <figcaption>{p.video.caption[lang]} <span class="dim">({p.video.duration}, {t(ui.silent, lang)})</span></figcaption>
@@ -59,13 +68,6 @@ const related = p.related.map((r: any) => ({ ...r, project: bySlug(r.slug) })).f
       </section>
     )}
 
-    {!p.video && !p.embed && p.cover && (
-      <section class="wrap cover-sec">
-        <figure class={`cover ${p.cover.src.endsWith('.svg') ? 'is-diagram' : ''} ${p.slug === 'jpeg-nicemleme' ? 'is-chart' : ''}`}>
-          <img src={asset(p.cover.src)} alt={p.cover.alt[lang]} width={p.cover.w} height={p.cover.h} />
-        </figure>
-      </section>
-    )}
 
     {p.sample && (
       <section class="wrap sample" aria-labelledby="ornek">
@@ -105,7 +107,7 @@ const related = p.related.map((r: any) => ({ ...r, project: bySlug(r.slug) })).f
             <h3>{p.devView.title[lang]}</h3>
             <ol class="dev-steps">{p.devView.steps.map((s: any) => <li>{s[lang]}</li>)}</ol>
             {p.devView.sample && (<figure><figcaption class="code-cap">{p.devView.sample.label[lang]}</figcaption><pre class="code"><code>{p.devView.sample.code}</code></pre></figure>)}
-            <p class="dim">{p.devView.note[lang]} <a href={p.devView.sourceHref} target="_blank" rel="noopener">{lang === 'tr' ? 'Kaynağı aç' : 'Open the source'}<span class="visually-hidden"> ({t(ui.openInNewTab, lang)})</span></a></p>
+            <p class="dim">{p.devView.note[lang]} {p.devView.sourceHref && <a href={p.devView.sourceHref} target="_blank" rel="noopener">{lang === 'tr' ? 'Kaynağı aç' : 'Open the source'}<span class="visually-hidden"> ({t(ui.openInNewTab, lang)})</span></a>}</p>
           </div>
         )}
         </div>
@@ -119,9 +121,9 @@ const related = p.related.map((r: any) => ({ ...r, project: bySlug(r.slug) })).f
       </section>
     )}
 
-    {!p.video && !p.embed && (p.media ?? []).length > 0 && (
+    {!p.embed && (p.media ?? []).filter((m: any) => !(p.devView && m === lead) && !(p.video && !p.devView && m === lead && p.slug === 'renk-dalgasi')).length > 0 && (
       <section class="wrap more-media">
-        {p.media.map((m: any) => (
+        {p.media.filter((m: any) => !(p.devView && m === lead)).map((m: any) => (
           <figure><img src={asset(m.src)} alt={m.alt[lang]} width={m.w} height={m.h} loading="lazy" /><figcaption>{m.caption[lang]}</figcaption></figure>
         ))}
       </section>
@@ -154,7 +156,7 @@ const related = p.related.map((r: any) => ({ ...r, project: bySlug(r.slug) })).f
               <dt>{t(ui.noteChoice, lang)}</dt><dd>{d.choice[lang]}</dd>
               <dt>{t(ui.noteEffect, lang)}</dt><dd>{d.effect[lang]}</dd>
             </dl>
-            <p class="dim"><a href={d.evidence.href} target="_blank" rel="noopener">{d.evidence.label}</a></p>
+            <p class="dim">{d.evidence.href ? <a href={d.evidence.href} target="_blank" rel="noopener">{d.evidence.label}</a> : d.evidence.label}</p>
           </article>
         ))}
       </section>
@@ -201,7 +203,8 @@ const related = p.related.map((r: any) => ({ ...r, project: bySlug(r.slug) })).f
   h2.pixel { color: var(--lamp); font-size: var(--step-2); }
 
   .film { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: start; }
-  .film video { width: 100%; border-radius: 10px; background: #000; border: 1px solid var(--line); aspect-ratio: 540 / 960; }
+  .film video { width: 100%; border-radius: 10px; background: #000; border: 1px solid var(--line); }
+  .film.is-landscape { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
   .film-sheet img { border-radius: 10px; border: 1px solid var(--line); }
   .film-text p { font-size: var(--step-1); line-height: 1.5; color: var(--paper); }
   .story-grid.has-dev { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: start; }
@@ -219,7 +222,7 @@ const related = p.related.map((r: any) => ({ ...r, project: bySlug(r.slug) })).f
   .shots img { border-radius: 8px; border: 1px solid var(--line); }
   @media (max-width: 760px) { .embed { display: none; } .play h2 { display: none; } .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-  .cover img { border-radius: 10px; border: 1px solid var(--line); width: 100%; }
+  .cover img { border-radius: 10px; border: 1px solid var(--line); width: auto; max-width: 100%; max-height: 78vh; margin-inline: auto; }
   .cover.is-chart img { background: #fff; padding: 0.75rem; }
 
   .sample .prompt { color: var(--lamp); }
@@ -249,7 +252,8 @@ const related = p.related.map((r: any) => ({ ...r, project: bySlug(r.slug) })).f
   .note dt { font-weight: 700; color: var(--paper-dim); font-size: var(--step--1); margin-top: 0.6rem; }
   .note dd { margin: 0.1rem 0 0; }
   .more-media { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
-  .more-media img { border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+  .more-media figure { align-self: start; }
+  .more-media img { border-radius: 8px; border: 1px solid var(--line); background: #fff; max-height: 80vh; width: auto; max-width: 100%; }
 
   .related ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0.6rem; }
   .related a { display: grid; gap: 0.2rem; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; height: 100%; }

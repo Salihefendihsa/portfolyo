@@ -18,21 +18,30 @@ function replaceBlock(name, body) {
   readme = readme.replace(re, `$1\n<!-- scripts/generate-readme.mjs üretir; elle düzenlemeyin. -->\n${body}\n$2`);
 }
 
-// Üç farklı türden iş: ürün ekranı (oynanabilir), etkileşimli araç, görsel çalışma
-const pickBy = (fn) => projects.filter((p) => p.featured != null).sort((a, b) => a.featured - b.featured).find(fn);
-const picks = [
-  pickBy((p) => p.primaryAction.type === 'play'),
-  pickBy((p) => p.experiment === 'jpeg') ?? pickBy((p) => p.experiment),
-  pickBy((p) => p.category === 'tasarim-video'),
+// 1. satır: öne çıkan kapalı kaynak çalışmalar; 2. satır: farklı türden açık işler (oyun, araç, görsel)
+const feat = projects.filter((p) => p.featured != null && p.cover).sort((a, b) => a.featured - b.featured);
+const closed = feat.filter((p) => p.private).slice(0, 3);
+const used = new Set(closed.map((p) => p.slug));
+const pickOpen = (fn) => projects.find((p) => !p.private && !used.has(p.slug) && p.cover && fn(p));
+const open = [
+  pickOpen((p) => p.primaryAction.type === 'play'),
+  pickOpen((p) => p.experiment === 'jpeg') ?? pickOpen((p) => p.experiment),
+  pickOpen((p) => p.category === 'tasarim-video' && p.video),
 ].filter(Boolean);
-const kind = (p) => (p.primaryAction.type === 'play' ? 'Oynanabilir ürün' : p.experiment ? 'Etkileşimli araç' : 'Görsel çalışma');
+const kind = (p) => (p.private ? 'Kapalı kaynak · ' : '') + (p.primaryAction.type === 'play' ? 'Oynanabilir ürün' : p.experiment ? 'Denenebilir demo' : p.video ? 'Video ve görsel' : 'Ürün');
 // docs/readme/<slug>.webp küçük görseli kapaktan farklı bir ekransa, alternatif metni burada
 const THUMB_ALT = { 'jpeg-nicemleme': 'Deney masasındaki JPEG demosu: aynı görüntü orijinal, standart tabloyla ve rastgele tabloyla yan yana, altında PSNR değerleri.' };
+// Küçük görsel kapaktan farklı bir medya dosyasından kırpıldıysa alternatif metin o medyadan gelir
+const THUMB_FROM = { navlonix: '03-ilan-detayi-teslimat-qr.webp', medway: 'medway-tesvik-simulatoru.webp' };
+const altOf = (p) => THUMB_ALT[p.slug] ?? (THUMB_FROM[p.slug] && (p.media ?? []).find((m) => m.src.endsWith(THUMB_FROM[p.slug]))?.alt.tr) ?? p.cover.alt.tr;
 const cell = (p) => {
   const url = `${SITE}projeler/${p.slug}/`;
-  return `<td width="33%" valign="top"><a href="${url}"><img src="${existsSync(join(root, `docs/readme/${p.slug}.webp`)) ? `docs/readme/${p.slug}.webp` : `public/${p.cover.src}`}" alt="${(THUMB_ALT[p.slug] ?? p.cover.alt.tr).replace(/"/g, '&quot;')}" width="100%"></a><br><sub>${kind(p)}</sub><br><a href="${url}"><b>${p.title.tr}</b></a><br>${p.summary.tr}</td>`;
+  const img = existsSync(join(root, `docs/readme/${p.slug}.webp`)) ? `docs/readme/${p.slug}.webp` : `public/${p.cover.src}`;
+  return `<td width="33%" valign="top"><a href="${url}"><img src="${img}" alt="${altOf(p).replace(/"/g, '&quot;')}" width="100%"></a><br><sub>${kind(p)}</sub><br><a href="${url}"><b>${p.title.tr}</b></a><br>${p.summary.tr}</td>`;
 };
-replaceBlock('SECKI', `<table>\n<tr>\n${picks.map(cell).join('\n')}\n</tr>\n</table>`);
+const NL = '\n';
+const row = (list) => (list.length ? `<tr>${NL}${list.map(cell).join(NL)}${NL}</tr>` : '');
+replaceBlock('SECKI', `<table>${NL}${[row(closed), row(open)].filter(Boolean).join(NL)}${NL}</table>`);
 
 const cats = site.categories
   .map((c) => ({ c, list: projects.filter((p) => p.category === c.id) }))
@@ -43,4 +52,4 @@ replaceBlock('KATALOG', cats.map(({ c, list }) =>
 ).join('\n\n'));
 
 writeFileSync(readmePath, readme);
-console.log(`README güncellendi: ${picks.length} seçki, ${projects.length} proje.`);
+console.log(`README güncellendi: ${closed.length + open.length} seçki, ${projects.length} proje.`);

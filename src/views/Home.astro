@@ -3,12 +3,14 @@ import Base from '../layouts/Base.astro';
 import WorkshopScene from '../components/WorkshopScene.astro';
 import ActionLink from '../components/ActionLink.astro';
 import { ui, t, type Lang } from '../lib/i18n';
-import { href, asset, featured, categories, site, stageLabel, projects } from '../lib/data';
+import { href, asset, featured, categories, site, stageLabel, projects, categoryOf } from '../lib/data';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const hero = featured[0];
-const devProject = projects.find((p) => p.devView && p.workshop.includes('kurgu')) ?? projects.find((p) => p.devView);
+const lead = featured[0];
+const rest = featured.slice(1, 5);
+const devProject = projects.find((p) => p.devView && p.workshop.includes('monitor')) ?? projects.find((p) => p.devView);
 const routes = [
   { href: href(lang, 'rota/'), title: ui.routeBest, text: ui.routeBestText },
   { href: href(lang, 'deney-masasi/'), title: ui.routeTry, text: ui.routeTryText },
@@ -27,12 +29,49 @@ const routes = [
         </div>
       </div>
       <a class="hero-pick" href={href(lang, `projeler/${hero.slug}/`)}>
-        <img src={asset(hero.cover.src)} alt="" width={hero.cover.w} height={hero.cover.h} />
+        <img src={asset((hero.thumb ?? hero.cover).src)} alt="" width={(hero.thumb ?? hero.cover).w} height={(hero.thumb ?? hero.cover).h} />
         <span><b>{hero.title[lang]}</b><span>{hero.summary[lang]}</span><em class="go">{hero.primaryAction.label[lang]}</em></span>
       </a>
       <div class="hero-scene">
         <WorkshopScene lang={lang} id="giris" list={false} />
         <p class="scene-hint dim">{lang === 'tr' ? 'Masadaki nesnelerin her biri gerçek bir işi açar.' : 'Every object on the desk opens a real piece of work.'}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured" aria-labelledby="secili">
+    <div class="wrap">
+      <h2 id="secili" class="sel-h">{lang === 'tr' ? 'Seçili çalışmalar' : 'Selected work'}</h2>
+      <div class="sel-grid">
+        <article class="lead">
+          <a class="lead-media" href={href(lang, `projeler/${lead.slug}/`)} tabindex="-1" aria-hidden="true">
+            <img src={asset(lead.cover.src)} alt="" width={lead.cover.w} height={lead.cover.h} />
+          </a>
+          <div class="lead-body">
+            <p class="kicker">{categoryOf(lead.category).title[lang]}{lead.private && <> · {lang === 'tr' ? 'kapalı kaynak' : 'closed source'}</>}</p>
+            <h3><a href={href(lang, `projeler/${lead.slug}/`)}>{lead.title[lang]}</a></h3>
+            <p>{lead.summary[lang]}</p>
+            <p class="dim flow">{lead.story.flow[lang]}</p>
+            <p class="feature-stage"><span class="stage" data-stage={lead.stage}>{stageLabel(lead.stage, lang)}</span></p>
+            <div class="feature-actions">
+              <ActionLink lang={lang} action={lead.primaryAction} />
+              <a class="btn ghost" href={href(lang, `projeler/${lead.slug}/`)}>{lang === 'tr' ? 'Projeyi incele' : 'Read the project'}</a>
+            </div>
+          </div>
+        </article>
+        <ul class="side">
+          {rest.map((p) => (
+            <li class="mini">
+              <a class="mini-media" href={href(lang, `projeler/${p.slug}/`)} tabindex="-1" aria-hidden="true"><img src={asset((p.thumb ?? p.cover).src)} alt="" width={(p.thumb ?? p.cover).w} height={(p.thumb ?? p.cover).h} loading="lazy" /></a>
+              <div>
+                <p class="kicker">{categoryOf(p.category).title[lang]}{p.private && <> · {lang === 'tr' ? 'kapalı kaynak' : 'closed source'}</>}</p>
+                <h3><a href={href(lang, `projeler/${p.slug}/`)}>{p.title[lang]}</a></h3>
+                <p>{p.summary[lang]}</p>
+                <ActionLink lang={lang} action={p.primaryAction} small variant="ghost" />
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
@@ -45,30 +84,6 @@ const routes = [
           <li><a href={r.href}><b>{r.title[lang]}</b><span>{r.text[lang]}</span></a></li>
         ))}
       </ul>
-    </div>
-  </section>
-
-  <section class="featured" aria-labelledby="secili">
-    <div class="wrap">
-      <h2 id="secili" class="pixel">{t(ui.featuredTitle, lang)}</h2>
-      <ol class="feature-list">
-        {featured.map((p) => (
-          <li class={`feature f-${p.slug}`}>
-            <a class="feature-media" href={href(lang, `projeler/${p.slug}/`)} tabindex="-1" aria-hidden="true">
-              <img src={asset(p.cover.src)} alt="" width={p.cover.w} height={p.cover.h} loading="lazy" />
-            </a>
-            <div class="feature-body">
-              <h3><a href={href(lang, `projeler/${p.slug}/`)}>{p.title[lang]}</a></h3>
-              <p>{p.summary[lang]}</p>
-              <p class="feature-stage"><span class="stage" data-stage={p.stage}>{stageLabel(p.stage, lang)}</span> <span class="dim">{p.stageNote[lang]}</span></p>
-              <div class="feature-actions">
-                <ActionLink lang={lang} action={p.primaryAction} />
-                <a class="btn ghost" href={href(lang, `projeler/${p.slug}/`)}>{lang === 'tr' ? 'Projeyi incele' : 'Read the project'}</a>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ol>
     </div>
   </section>
 
@@ -116,29 +131,33 @@ const routes = [
   }
 
   .routes { padding-block: 1.5rem 2rem; }
-  .routes h2, .featured h2, .cats h2 { font-size: var(--step-2); color: var(--lamp); }
+  .routes h2, .cats h2 { font-size: var(--step-2); color: var(--lamp); }
   .route-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0.75rem; }
   .route-list a { display: grid; gap: 0.2rem; padding: 1rem 1.1rem; border-left: 3px solid var(--lamp); background: var(--ink-2); text-decoration: none; border-radius: 0 8px 8px 0; height: 100%; }
   .route-list a:hover { background: var(--ink-3); color: var(--paper); }
   .route-list b { font-size: 1.1rem; }
   .route-list span { color: var(--paper-dim); font-size: 0.95rem; }
 
-  .feature-list { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2rem, 5vw, 3.5rem); }
-  .feature { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1rem, 4vw, 3rem); align-items: center; }
-  .feature:nth-child(even) .feature-media { order: 2; }
-  .feature-media { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #100e16; }
-  .feature-media img { width: 100%; }
-  .f-jpeg-nicemleme .feature-media { padding: 0.75rem; background: #ffffff; }
-  .feature-body h3 { font-size: var(--step-2); }
-  .feature-body h3 a { text-decoration: none; }
-  .feature-body p { color: var(--paper); }
+  .sel-h { font-size: var(--step-3); color: var(--paper); margin-bottom: 1rem; }
+  .sel-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: start; }
+  .lead { background: var(--ink-2); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .lead-media { display: block; background: #0d0b12; border-bottom: 1px solid var(--line); }
+  .lead-media img { width: 100%; }
+  .lead-body { padding: clamp(1rem, 3vw, 1.6rem); }
+  .lead-body h3 { font-size: var(--step-3); margin-bottom: 0.3em; }
+  .lead-body h3 a, .mini h3 a { text-decoration: none; }
+  .lead-body .flow { font-size: 0.98rem; }
+  .kicker { font-size: var(--step--1); color: var(--lamp); margin: 0 0 0.25rem; }
+  .side { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+  .mini { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.9rem; padding: 0.7rem; background: var(--ink-2); border: 1px solid var(--line); border-radius: 10px; align-items: start; }
+  .mini-media img { border-radius: 6px; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+  .mini h3 { font-size: 1.1rem; margin-bottom: 0.2rem; }
+  .mini p { font-size: 0.92rem; color: var(--paper-dim); margin-bottom: 0.5rem; }
+  .mini .kicker { font-size: 0.8rem; margin-bottom: 0.1rem; }
   .feature-stage { font-size: 0.95rem; }
-  .feature-stage .dim { display: block; margin-top: 0.35rem; }
   .feature-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  @media (max-width: 760px) {
-    .feature { grid-template-columns: 1fr; }
-    .feature:nth-child(even) .feature-media { order: 0; }
-  }
+  @media (max-width: 980px) { .sel-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .mini { grid-template-columns: 6.5rem minmax(0, 1fr); } }
 
   .cat-list { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 0.6rem; }
   .cat-list a { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; height: 100%; }

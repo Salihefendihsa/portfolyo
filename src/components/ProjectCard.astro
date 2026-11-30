@@ -6,7 +6,7 @@ const { lang, p } = Astro.props;
 const cat = categoryOf(p.category);
 const page = href(lang, `projeler/${p.slug}/`);
 ---
-<li class="card" data-slug={p.slug} data-category={p.category} data-tags={p.tags.join('|')} data-try={isTryable(p) ? '1' : '0'} data-search={searchText(p, lang)}>
+<li class="card" data-slug={p.slug} data-category={p.category} data-tags={p.tags.join('|')} data-try={isTryable(p) ? '1' : '0'} data-private={p.private ? '1' : '0'} data-search={searchText(p, lang)}>
   <a class="card-media" href={page} tabindex="-1" aria-hidden="true">
     {p.cover
       ? <img src={asset(p.cover.src)} alt="" width={p.cover.w} height={p.cover.h} loading="lazy" decoding="async" />
@@ -18,7 +18,7 @@ const page = href(lang, `projeler/${p.slug}/`);
     <div class="card-meta">
       <span class="stage" data-stage={p.stage}>{stageLabel(p.stage, lang)}</span>
       <span class="dim">{cat.title[lang]}</span>
-      {p.private && <span class="dim">{lang === 'tr' ? 'Kaynak kodu özel' : 'Private source'}</span>}
+      {p.private && <span class="closed">{lang === 'tr' ? 'Kapalı kaynak' : 'Closed source'}</span>}
     </div>
   </div>
 </li>
@@ -37,5 +37,6 @@ const page = href(lang, `projeler/${p.slug}/`);
   .card:hover { border-color: #5a4f66; }
   .card:focus-within { outline: 3px solid var(--volt); outline-offset: 2px; }
   .card-body p { color: var(--paper-dim); font-size: 0.98rem; margin-bottom: 0.8rem; }
+  .closed { font-size: 0.8rem; padding: 0.05rem 0.45rem; border-radius: 4px; background: #2a2236; color: #d9c6f2; }
   .card-meta { margin-top: auto; display: flex; gap: 0.4rem 0.8rem; flex-wrap: wrap; align-items: center; font-size: var(--step--1); }
 </style>

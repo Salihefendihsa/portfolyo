@@ -1,8 +1,278 @@
 [
   {
-    "slug": "renk-dalgasi",
+    "slug": "maison-berber",
     "status": "published",
     "featured": 1,
+    "category": "urunler",
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Vitest"
+    ],
+    "stage": "gelistiriliyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Maison Berber",
+      "en": "Maison Berber"
+    },
+    "summary": {
+      "tr": "Bir berber dükkânı için: müşterinin seçtiği hizmetin süresine sığan boş saati bulup randevu aldığı, aynı randevunun ustaların takvimine anında düştüğü sistem.",
+      "en": "For a barbershop: customers find a free time that fits the length of the chosen service and book it, and the booking lands in the barbers’ calendar right away."
+    },
+    "stageNote": {
+      "tr": "Randevu akışı ve dükkân paneli yerelde uçtan uca çalışıyor. SMS/WhatsApp gönderimi, kapora ödemesi ve canlıya çıkış henüz yapılmadı; marka kurgusaldır.",
+      "en": "The booking flow and shop panel work end to end locally. SMS/WhatsApp sending, deposit payments and launch are not done yet; the brand is fictional."
+    },
+    "cover": {
+      "src": "media/maison-berber/kapak.webp",
+      "w": 1440,
+      "h": 900,
+      "alt": {
+        "tr": "Randevu ekranı: Emre ustası ve 75 dakikalık “Saç + Sakal” seçili; 7 Aralık için yalnız 11:45, 12:00, 12:15 ve 12:30 seçilebilir, sığmayan saatlerin üstü çizili; sağda randevu fişi özeti.",
+        "en": "Booking screen: barber Emre and the 75-minute “Hair + beard” selected; on 7 December only 11:45, 12:00, 12:15 and 12:30 can be picked, times that do not fit are crossed out; a booking summary on the right."
+      }
+    },
+    "thumb": {
+      "src": "media/maison-berber/kapak-yakin.webp",
+      "w": 760,
+      "h": 400,
+      "alt": {
+        "tr": "Saat ızgarasının yakın görünümü: 11:45, 12:00, 12:15 ve 12:30 seçilebilir, diğer saatlerin üstü çizili.",
+        "en": "Close-up of the time grid: 11:45, 12:00, 12:15 and 12:30 can be picked, the other times are crossed out."
+      }
+    },
+    "primaryAction": {
+      "type": "demo",
+      "href": "deney-masasi/#randevu",
+      "label": {
+        "tr": "Demoyu dene",
+        "en": "Try the demo"
+      }
+    },
+    "links": [],
+    "video": {
+      "src": "media/maison-berber/akis.mp4",
+      "webm": "media/maison-berber/akis.webm",
+      "poster": "media/maison-berber/akis-poster.webp",
+      "duration": "0:14",
+      "w": 1280,
+      "h": 800,
+      "caption": {
+        "tr": "Çalışan üründen ekran kaydı (sessiz): usta ve hizmet seçimi, boş saat, telefon kodu ve onaylanan randevu. Yerel kurulum, kurgusal örnek veri; SMS yerine kod geliştirici konsoluna düşüyor.",
+        "en": "Screen recording of the running product (silent): barber and service, a free time, the phone code and the confirmed booking. Local setup, fictional sample data; the code goes to the developer console instead of SMS."
+      }
+    },
+    "media": [
+      {
+        "src": "media/maison-berber/04-takvim.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Dükkân panelinde 7 Aralık takvimi: dört ustanın sütunları, mola şeridi ve Emre’nin sütununda sarıyla çerçevelenmiş yeni randevu “Deniz Ö. · Saç + Sakal · 12:15–13:40”.",
+          "en": "The shop panel calendar for 7 December: four barbers’ columns, the break band, and the new booking “Deniz Ö. · Hair + beard · 12:15–13:40” framed in amber in Emre’s column."
+        },
+        "caption": {
+          "tr": "Müşterinin az önce aldığı randevu, resepsiyonun takviminde Emre’nin sütununa düştü: 75 dk hizmet + 10 dk hazırlık = 12:15–13:40.",
+          "en": "The booking the customer just made lands in Emre’s column of the reception calendar: 75 min service + 10 min prep = 12:15–13:40."
+        }
+      },
+      {
+        "src": "media/maison-berber/03-onay.webp",
+        "w": 1440,
+        "h": 800,
+        "alt": {
+          "tr": "Onay ekranı: “Randevun hazır” başlığı ve usta, hizmet, tarih, saat, süre ve ücreti gösteren randevu fişi.",
+          "en": "Confirmation screen: “Your booking is ready” and a ticket with barber, service, date, time, duration and price."
+        },
+        "caption": {
+          "tr": "Telefon koduyla onaylandıktan sonra müşteriye kalan randevu fişi.",
+          "en": "The ticket the customer keeps after confirming with the phone code."
+        }
+      },
+      {
+        "src": "media/maison-berber/mobil-saatler.webp",
+        "w": 780,
+        "h": 1688,
+        "alt": {
+          "tr": "Telefonda adım adım randevu: 3/5 Tarih ve saat adımı, gün şeridi, dolu saatlerin üstü çizili, altta usta, hizmet ve toplam ücret.",
+          "en": "Step-by-step booking on a phone: step 3/5 date and time, a day strip, crossed-out busy times, barber, service and total at the bottom."
+        },
+        "caption": {
+          "tr": "Telefonda aynı akış beş adıma bölünüyor; seçim özeti hep altta kalıyor.",
+          "en": "On a phone the same flow is split into five steps; the selection summary stays at the bottom."
+        }
+      },
+      {
+        "src": "media/maison-berber/05-bugun.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Panelin “Bugün” ekranı: bekliyor, geldi, koltukta ve tamamlandı sütunlarında randevu kartları; ödeme bekleyenler ve sıradaki müşterinin notu.",
+          "en": "The panel’s “Today” screen: booking cards in waiting, arrived, in the chair and done columns; unpaid visits and the next customer’s note."
+        },
+        "caption": {
+          "tr": "Dükkânın gün içi akış panosu: kartlar sürüklenerek ilerliyor, sıradaki müşterinin kesim notu ve içeceği görünüyor (sentetik veri).",
+          "en": "The shop’s daily flow board: cards move by dragging, and the next customer’s cut note and drink are shown (synthetic data)."
+        }
+      },
+      {
+        "src": "media/maison-berber/01-hizmet.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Hizmet adımı: altı hizmet kartı, süreleri ve ücretleri; “Saç + Sakal” seçili.",
+          "en": "Service step: six service cards with durations and prices; “Hair + beard” is selected."
+        },
+        "caption": {
+          "tr": "Birden fazla hizmet seçilebiliyor; toplam süre ve ücret sağdaki fişte güncelleniyor.",
+          "en": "Several services can be picked; total time and price update on the ticket at the right."
+        }
+      }
+    ],
+    "sample": {
+      "title": {
+        "tr": "Gerçek test çıktısı",
+        "en": "Real test output"
+      },
+      "command": "npx vitest run tests/booking tests/db/availability.test.ts tests/db/booking-flow.test.ts",
+      "output": " Test Files  6 passed (6)\n      Tests  81 passed (81)\n   Duration  3.73s\n\nnpx vitest run   (bütün takım)\n Test Files  1 failed | 389 passed (390)\n      Tests  1 failed | 3551 passed (3552)",
+      "note": {
+        "tr": "30 Kasım 2026’da özel depoda yerelde çalıştırıldı. Kırık tek test kasa ekranının bir arayüz testi; randevu ve müsaitlik testlerinin hepsi geçiyor.",
+        "en": "Run locally in the private repo on 30 November 2026. The only failing test is a UI test of the till screen; all booking and availability tests pass."
+      }
+    },
+    "story": {
+      "who": {
+        "tr": "Tek şubeli, randevuyla çalışan bir berber dükkânı. Müşteri telefondan randevu alır; resepsiyon ve ustalar günü panelden yönetir.",
+        "en": "A single-shop barbershop that works by appointment. Customers book from their phone; reception and barbers run the day from the panel."
+      },
+      "flow": {
+        "tr": "Müşteri ustasını (ya da “Fark etmez”) ve bir veya birden fazla hizmeti seçer; sistem toplam süreye sığan boş saatleri 15 dakikalık adımlarla gösterir. Saat seçilince 5 dakika tutulur, telefona gelen kodla onaylanır ve randevu fişi çıkar. Aynı randevu resepsiyonun takviminde ve “Bugün” panosunda anında görünür.",
+        "en": "The customer picks a barber (or “Any”) and one or more services; the system shows free times that fit the total length in 15-minute steps. The chosen time is held for 5 minutes, confirmed with a code sent to the phone, and a ticket is issued. The same booking appears right away in the reception calendar and on the “Today” board."
+      },
+      "contribution": {
+        "tr": "Ürünün tamamı: veritabanı şeması ve kısıtları, müsaitlik motoru, telefon kodu akışı, müşteri vitrini, dükkân paneli (takvim, Bugün panosu, müşteriler, kasa, raporlar) ve testler. Depodaki 1.592 commit’in hepsi benim.",
+        "en": "The whole product: database schema and constraints, the availability engine, the phone-code flow, the customer site, the shop panel (calendar, Today board, customers, till, reports) and the tests. All 1,592 commits in the repo are mine."
+      },
+      "evidence": {
+        "tr": "Bu sayfadaki bütün ekranlar, uygulamanın bu portfolyo için yerelde kurgusal örnek veriyle çalıştırılmasından alındı: randevu gerçekten oluşturuldu ve panel takviminde görüldü. Kaynak kodu özel.",
+        "en": "Every screen on this page was taken from the app running locally with fictional sample data for this portfolio: the booking was really created and seen in the panel calendar. Source is private."
+      },
+      "now": {
+        "tr": "Deney masasında aynı kuralları örnek bir gün üzerinde deneyebilirsin: hizmet seç, boş saate dokun, randevunun dükkân takvimine nasıl yerleştiğini gör.",
+        "en": "On the experiment desk you can try the same rules on a sample day: pick a service, tap a free time and see how the booking fits into the shop calendar."
+      }
+    },
+    "devView": {
+      "title": {
+        "tr": "Boş saat nasıl bulunuyor, çakışma nasıl önleniyor?",
+        "en": "How free times are found and clashes prevented"
+      },
+      "steps": [
+        {
+          "tr": "Ayrılacak süre = seçilen hizmetlerin toplamı + yalnız son hizmetin hazırlık süresi (Saç + Sakal: 75 + 10 = 85 dk).",
+          "en": "Reserved length = total of the chosen services + only the last service’s prep time (Hair + beard: 75 + 10 = 85 min)."
+        },
+        {
+          "tr": "Çalışma saati içinde 15 dakikalık adımlarla aday başlangıçlar üretilir; blok tamamen mesainin içinde kalmalı.",
+          "en": "Candidate starts are generated in 15-minute steps within working hours; the whole block must fit inside the shift."
+        },
+        {
+          "tr": "Mola, izin ve mevcut randevulardan biriyle kesişen aday elenir; şimdiden en az 60 dk sonrası ve en fazla 30 gün ilerisi kabul edilir.",
+          "en": "Candidates overlapping a break, time off or an existing booking are dropped; only starts at least 60 min from now and at most 30 days ahead are allowed."
+        },
+        {
+          "tr": "“Fark etmez” seçilirse her saat için o gün en az randevusu olan usta atanır.",
+          "en": "With “Any barber”, each time goes to the barber with the fewest bookings that day."
+        },
+        {
+          "tr": "Saat seçilince veritabanına 5 dakikalık bir “tutma” yazılır. Aynı usta için kesişen iki aktif kaydı Postgres’in exclude kısıtı reddeder; geç kalan müşteri “Bu saat az önce doldu” mesajını görür.",
+          "en": "Picking a time writes a 5-minute “hold” to the database. Postgres’s exclude constraint rejects two overlapping active rows for the same barber; the slower customer sees “This time was just taken”."
+        }
+      ],
+      "sample": {
+        "label": {
+          "tr": "Çakışma garantisi (şemadan, sadeleştirilmiş)",
+          "en": "Clash guarantee (from the schema, simplified)"
+        },
+        "code": "-- appointments: aynı ustaya aynı anda iki aktif randevu (5 dk'lık hold dahil) olamaz\nexclude using gist (staff_id with =, period with &&)"
+      },
+      "note": {
+        "tr": "Kurallar özel depodaki slot motoru ve migration’lardan özetlendi; kaynak kodu yayımlanmadı. 81 randevu ve müsaitlik testi bu sayfa için yeniden çalıştırıldı ve geçti.",
+        "en": "Rules are summarised from the slot engine and migrations in the private repo; the source code is not published. The 81 booking and availability tests were re-run for this page and pass."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "İki müşteri aynı saate aynı anda basarsa ne oluyor?",
+          "en": "What happens if two customers tap the same time at once?"
+        },
+        "problem": {
+          "tr": "Uygulamada boş görünen bir saat, iki müşterinin ekranında aynı anda seçilebilir; uygulama kodundaki kontrol tek başına bunu engelleyemez.",
+          "en": "A time that looks free can be picked on two customers’ screens at once; a check in app code alone cannot stop that."
+        },
+        "choice": {
+          "tr": "Saat seçilir seçilmez 5 dakikalık bir tutma kaydı yazılıyor ve aynı ustanın zaman aralıklarının kesişmesini Postgres’in exclude kısıtı yasaklıyor. Onay ancak telefon kodu doğrulanınca yapılıyor.",
+          "en": "As soon as a time is picked, a 5-minute hold is written, and Postgres’s exclude constraint forbids overlapping ranges for the same barber. Confirmation only happens after the phone code is verified."
+        },
+        "effect": {
+          "tr": "Çift randevu veritabanı düzeyinde imkânsız. Bu portfolyo hazırlanırken de görüldü: bir saat seçildiğinde o saat ve onunla kesişen saatler, tutma süresince başka bir oturumda dolu göründü.",
+          "en": "Double booking is impossible at the database level. It showed up while preparing this portfolio: once a time was picked, it and the times overlapping it appeared taken in another session for the length of the hold."
+        },
+        "evidence": {
+          "label": "Özel depodaki kayıt: supabase/migrations/…core_schema.sql (exclude kısıtı), …booking_functions.sql (5 dk tutma)"
+        },
+        "img": "media/maison-berber/04-takvim.webp"
+      }
+    ],
+    "related": [
+      {
+        "slug": "kuyumcu-fiyat-panosu",
+        "relation": {
+          "tr": "Aynı “küçük işletmenin günlük işi” odağıyla yapılmış başka bir ürün",
+          "en": "Another product built for a small business’s daily work"
+        }
+      }
+    ],
+    "workshop": [
+      "monitor"
+    ],
+    "experiment": "randevu",
+    "keywords": {
+      "tr": [
+        "randevu",
+        "berber",
+        "kuaför",
+        "güzellik salonu",
+        "salon",
+        "takvim",
+        "rezervasyon",
+        "işletme",
+        "müsaitlik",
+        "ürün"
+      ],
+      "en": [
+        "appointment",
+        "booking",
+        "barber",
+        "salon",
+        "calendar",
+        "reservation",
+        "business",
+        "availability",
+        "product"
+      ]
+    }
+  },
+  {
+    "slug": "renk-dalgasi",
+    "status": "published",
+    "featured": 5,
     "category": "tasarim-video",
     "tags": [
       "Node.js",
@@ -353,7 +623,7 @@
   {
     "slug": "neon-galaksi",
     "status": "published",
-    "featured": 2,
+    "featured": null,
     "category": "oyun-deney",
     "tags": [
       "three.js",
@@ -507,7 +777,7 @@
       }
     ],
     "workshop": [
-      "monitor"
+      "konsol"
     ],
     "keywords": {
       "tr": [
@@ -535,7 +805,7 @@
   {
     "slug": "yerel-belge-cikarici",
     "status": "published",
-    "featured": 3,
+    "featured": null,
     "category": "gelistirici",
     "tags": [
       "C#",
@@ -721,7 +991,7 @@
   {
     "slug": "jpeg-nicemleme",
     "status": "published",
-    "featured": 4,
+    "featured": null,
     "category": "egitim",
     "tags": [
       "Python",
@@ -985,16 +1255,17 @@
   {
     "slug": "navlonix",
     "status": "published",
-    "featured": null,
+    "featured": 2,
     "category": "urunler",
     "tags": [
       ".NET 9",
       "React",
-      "Expo",
-      "PostgreSQL",
-      "Yapay zekâ"
+      "Expo / React Native",
+      "PostgreSQL + PostGIS",
+      "SignalR",
+      "Escrow"
     ],
-    "stage": "gelistiriliyor",
+    "stage": "calisiyor",
     "year": 2026,
     "private": true,
     "repos": [],
@@ -1003,53 +1274,139 @@
       "en": "Navlonix"
     },
     "summary": {
-      "tr": "Yük sahibi işletmelerle doğrulanmış sürücüleri buluşturan, işi teklif, emanet ödeme ve teslimata kadar takip eden B2B lojistik pazaryeri.",
-      "en": "A B2B logistics marketplace that matches businesses with verified drivers and follows the job through offers, escrow and delivery."
+      "tr": "Fabrikaların ve yük verenlerin telefonla şoför aramak yerine ilan açıp belgeli şoförlerden teklif topladığı, ödemenin teslimata kadar emanette tutulduğu bir lojistik pazaryeri.",
+      "en": "A freight marketplace where shippers post a load and collect bids from verified truck drivers instead of phoning around, with payment held in escrow until delivery."
     },
     "stageNote": {
-      "tr": "Geliştiriliyor; kaynak kodu özel. Ödeme sağlayıcı ve mevzuat entegrasyonları yol haritasında.",
-      "en": "In development; source is private. Payment-provider and regulatory integrations are on the roadmap."
+      "tr": "Herkese açık demo sentetik veriyle çalışıyor. Emanet ödeme sahte (mock) ödeme sağlayıcısıyla, U-ETDS bildirimi mock olarak işliyor; gerçek İyzico/PayTR ve Bakanlık entegrasyonları henüz yok.",
+      "en": "The public demo runs on synthetic data. Escrow uses a mock payment provider and U-ETDS reporting is mocked; real İyzico/PayTR and ministry integrations are not live yet."
     },
     "cover": {
-      "src": "media/ozel/navlonix.svg",
-      "w": 1200,
-      "h": 600,
+      "src": "media/navlonix/01-ana-sayfa.webp",
+      "w": 1440,
+      "h": 900,
       "alt": {
-        "tr": "Navlonix sistem şeması: .NET 9 API, web uygulaması, mobil uygulama ve tanıtım sitesi.",
-        "en": "Navlonix system diagram: .NET 9 API, web app, mobile app and marketing site."
+        "tr": "Navlonix ana sayfası: koyu yol fotoğrafı üzerinde 'Yükünüz güvende, yolunuz açık' başlığı ve Hemen Başla, Demo Talep Et düğmeleri",
+        "en": "Navlonix home page: headline 'Your load is safe, your road is clear' over a dark road photo, with Get Started and Request Demo buttons"
       }
     },
     "primaryAction": {
-      "type": "read",
-      "href": "projeler/navlonix/",
+      "type": "live",
+      "href": "https://navlonix-demo-web.onrender.com",
       "label": {
-        "tr": "Projeyi incele",
-        "en": "Read about it"
+        "tr": "Canlı demoyu aç",
+        "en": "Open the live demo"
       }
     },
-    "links": [],
+    "links": [
+      {
+        "type": "live",
+        "href": "https://navlonix-demo-web.onrender.com",
+        "label": {
+          "tr": "Canlı demoyu aç",
+          "en": "Open the live demo"
+        }
+      }
+    ],
+    "media": [
+      {
+        "src": "media/navlonix/02-nasil-calisir.webp",
+        "w": 1440,
+        "h": 718,
+        "alt": {
+          "tr": "Altı adımlı akış: İlan Ver, Yapay Zekâ Adil Fiyat, Teklifleri Toplayın, Güvenle Anlaşın, Canlı Takip, Teslim ve Puan",
+          "en": "Six-step flow: Post a load, AI fair price, Collect bids, Agree safely, Live tracking, Delivery and rating"
+        },
+        "caption": {
+          "tr": "İlandan teslimata altı adım: teklif, emanet ödeme ve takip tek akışta.",
+          "en": "Six steps from listing to delivery: bids, escrow and tracking in one flow."
+        }
+      },
+      {
+        "src": "media/navlonix/03-ilan-detayi-teslimat-qr.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Müşteri panelinde İzmir-Bursa ilan detayı: fiyat, ağırlık, durum çizelgesi ve süreli teslimat QR kodu",
+          "en": "Customer panel load detail for Izmir to Bursa: price, weight, status timeline and a time-limited delivery QR code"
+        },
+        "caption": {
+          "tr": "Müşteri panelinde ilan detayı; teslimat QR'ı süre dolunca yenilenir (demo hesabı, örnek veri).",
+          "en": "Load detail in the customer panel; the delivery QR refreshes when it expires (demo account, sample data)."
+        }
+      },
+      {
+        "src": "media/navlonix/04-dijital-araclar.webp",
+        "w": 1440,
+        "h": 714,
+        "alt": {
+          "tr": "Dört özellik kartı: eşleştirme önerileri, harita üzerinde konum takibi, yönetici onaylı belgeler, teslimatta serbest bırakılan emanet ödeme",
+          "en": "Four feature cards: matching suggestions, map location tracking, admin-approved documents, escrow released on delivery"
+        },
+        "caption": {
+          "tr": "Eşleşmeden ödemeye kadar öne çıkan özellikler; pilot aşamada olanlar sitede açıkça belirtiliyor.",
+          "en": "Key features from matching to payment; pilot-stage items are labelled as such on the site."
+        }
+      },
+      {
+        "src": "media/navlonix/05-mobil-ana-sayfa.webp",
+        "w": 780,
+        "h": 1688,
+        "alt": {
+          "tr": "Navlonix ana sayfasının telefon görünümü",
+          "en": "Navlonix home page on a phone-sized screen"
+        },
+        "caption": {
+          "tr": "Ana sayfanın mobil görünümü.",
+          "en": "Home page on mobile."
+        }
+      }
+    ],
     "story": {
       "who": {
-        "tr": "Ağır yükünü hâlâ telefonla, pazarlıkla ve nakit riskiyle taşıtan işletmeler ve yük arayan doğrulanmış sürücüler.",
-        "en": "Businesses that still arrange freight by phone, haggling and cash risk, and verified drivers looking for loads."
+        "tr": "Fabrikaların ve yük verenlerin telefonla şoför aramak yerine ilan açıp belgeli şoförlerden teklif topladığı, ödemenin teslimata kadar emanette tutulduğu bir lojistik pazaryeri.",
+        "en": "A freight marketplace where shippers post a load and collect bids from verified truck drivers instead of phoning around, with payment held in escrow until delivery."
       },
       "flow": {
-        "tr": "İşletme yük ilanı verir, sürücüler yapay zekânın hesapladığı adil taban fiyat üzerinden teklif verir, platform işi emanet ödeme, takip ve QR'lı teslim onayıyla sonuna kadar götürür.",
-        "en": "A business posts a load, drivers bid on an AI-computed fair base price, and the platform carries the job through escrow, tracking and QR delivery confirmation."
+        "tr": "Yük veren ilanı açar ve mesafe ile yük bilgisine göre fiyat önerisi görür; belgeli şoförler teklif verir; yük veren bir teklifi kabul edince tutar emanete alınır; yük haritada izlenir; varışta yük verenin ekranındaki 15 dakika geçerli, imzalı teslimat QR'ını şoför okutur, teslim onaylanır ve emanetteki tutar şoförün cüzdanına aktarılır.",
+        "en": "The shipper posts a load and sees a price suggestion based on distance and load details; verified drivers bid; accepting a bid puts the amount in escrow; the load is tracked on a map; at arrival the driver scans a signed, 15-minute delivery QR shown on the shipper's screen, delivery is confirmed and the escrowed amount moves to the driver's wallet."
       },
       "contribution": {
-        "tr": "Kurucu ve baş geliştirici.",
-        "en": "Founder and lead engineer."
+        "tr": "Projenin sahibi ve ana geliştiricisi. .NET 9 API'yi, React web panelini, Expo mobil uygulamayı, emanet defterini, QR teslimat onayını ve Render + Supabase üzerindeki herkese açık demo ortamını kurdu. Commit'lerin büyük çoğunluğu kendisine ait; bir ekip arkadaşı Eylül 2026'da katkı verdi.",
+        "en": "Owner and main developer. Built the .NET 9 API, the React web panel, the Expo mobile app, the escrow ledger, QR delivery confirmation and the public demo environment on Render + Supabase. The large majority of commits are his; one teammate contributed in September 2026."
       },
       "evidence": {
-        "tr": "Bu tanıtım, herkese açık GitHub profilimde yayımladığım metne dayanıyor. Ürünün belge okuma parçası açık kaynak olarak ayrıldı: Yerel Belge Çıkarıcı.",
-        "en": "This description is based on the text published on my public GitHub profile. The product's document-reading part was released as open source: Local Document Extractor."
+        "tr": "Kaynak kodu özel. Depodaki 707 commit’in 667’si benim; kalanı bir ortak geliştirici ve yapay zekâ yardımcısına ait.",
+        "en": "Source is private. 667 of the 707 commits are mine; the rest are by a partner developer and an AI assistant."
       },
       "now": {
-        "tr": "Herkese açık demo bu sitede yok. Açık kaynak parçasını deneyebilirsin.",
-        "en": "There is no public demo on this site. You can try its open-source part."
+        "tr": "Herkese açık demo sentetik veriyle çalışıyor. Emanet ödeme sahte (mock) ödeme sağlayıcısıyla, U-ETDS bildirimi mock olarak işliyor; gerçek İyzico/PayTR ve Bakanlık entegrasyonları henüz yok.",
+        "en": "The public demo runs on synthetic data. Escrow uses a mock payment provider and U-ETDS reporting is mocked; real İyzico/PayTR and ministry integrations are not live yet."
       }
     },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Teslimatı kanıtlamadan para serbest kalmıyor",
+          "en": "No escrow release without proof of delivery"
+        },
+        "problem": {
+          "tr": "Emanetteki para \"teslim edildi\" bilgisine göre şoföre aktarılıyor. Şoförün tek tıkla teslim bildirmesi ya da başka bir yükün kodunu kullanması erken ve haksız ödemeye yol açabilirdi.",
+          "en": "Escrowed money is paid out when a load is marked delivered. If a driver could mark delivery with one tap, or reuse another load's code, money could be released early or wrongly."
+        },
+        "choice": {
+          "tr": "Teslim için yalnız yükün sahibinin üretebildiği, 15 dakika geçerli, HMAC ile imzalı bir QR kodu zorunlu tutuldu. Sunucu imzayı, süreyi ve kodun bu yüke ait olduğunu kontrol ediyor; canlı ortamda ek olarak şoförün son bilinen GPS konumu teslim noktasına 500 m içinde olmalı. Demoda GPS kontrolü kapatılabiliyor ama QR her durumda zorunlu.",
+          "en": "Delivery requires a QR code that only the load's owner can generate: HMAC-signed and valid for 15 minutes. The server checks the signature, expiry and that the code belongs to this load; in production the driver's last known GPS position must also be within 500 m of the destination. The demo can switch off the GPS check, but the QR is always required."
+        },
+        "effect": {
+          "tr": "Para ancak alıcı tarafın ekranındaki kod fiziksel olarak okutulduğunda serbest kalıyor; sahte veya \"manuel\" teslim bildirimleri sunucuda reddediliyor.",
+          "en": "Money is released only when the code on the receiving side's screen is physically scanned; fake or \"manual\" delivery claims are rejected by the server."
+        },
+        "evidence": {
+          "label": "Özel depodaki kayıt: apps/api/Yukle.Api/Controllers/LoadsController.cs (GetDeliveryQr, Deliver); escrow hold/release in apps/api/Yukle.Api/Services/BidService.c"
+        }
+      }
+    ],
     "related": [
       {
         "slug": "yerel-belge-cikarici",
@@ -1092,7 +1449,7 @@
       "SQLite",
       "Yapay zekâ ajanları"
     ],
-    "stage": "gelistiriliyor",
+    "stage": "prototip",
     "year": 2026,
     "private": true,
     "repos": [],
@@ -1167,6 +1524,18 @@
         "safety",
         "decision support"
       ]
+    },
+    "sample": {
+      "title": {
+        "tr": "Gerçek çalıştırma çıktısı",
+        "en": "Real run output"
+      },
+      "command": "python scripts/smoke_company_workforce.py --execute-mock",
+      "output": "company workforce smoke PASS run=20261130T103632Z-38758c doctor=WARN\n  PASS create_organization\n  PASS unknown_department_refused\n  PASS register_reviewers\n  PASS register_producers\n  PASS self_activation_refused\n  PASS activate_with_reviewers\n  PASS placeholder_credential_refused\n  PASS matcher_ranks\n  PASS matcher_denies_network\n  PASS delegation_plan_allowed\n  PASS delegation_rules_reject",
+      "note": {
+        "tr": "Sahte (mock) modda, ağ ve gerçek yapay zekâ çağrısı olmadan 30 Kasım 2026'da yerelde çalıştırıldı. Bütün takım: 700 testten 698'i geçti.",
+        "en": "Run locally in mock mode on 30 November 2026, with no network or real AI calls. Full suite: 698 of 700 tests pass."
+      }
     }
   },
   {
@@ -1801,6 +2170,1631 @@
         "minesweeper",
         "flappy"
       ]
+    }
+  },
+  {
+    "slug": "medway",
+    "status": "published",
+    "featured": 3,
+    "category": "yapay-zeka",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "SQLite/MySQL",
+      "Claude API",
+      "Vanilla JS",
+      "Teşvik hesabı"
+    ],
+    "stage": "calisiyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "MEDWAY",
+      "en": "MEDWAY"
+    },
+    "summary": {
+      "tr": "Sağlık turizmi yapan klinik ve aracı kurumların reklam ile sitelerini kurallara göre denetleyen ve devlet teşviki harcamalarını son başvuru günleriyle takip eden bir panel.",
+      "en": "A panel for health-tourism clinics and agencies that checks their ads and websites against the rules and tracks state-incentive spending against application deadlines."
+    },
+    "stageNote": {
+      "tr": "Yerelde uçtan uca çalışıyor (Docker'lı ya da yalnız Python ile, SQLite); canlıya alınmadı, herkese açık adresi yok. Yapay zekâ kontrolleri için Claude API anahtarı gerekiyor.",
+      "en": "Runs end to end locally (with Docker, or Python only with SQLite); not deployed and has no public URL. The AI checks need a Claude API key."
+    },
+    "cover": {
+      "src": "media/medway/medway-uyum-raporu.webp",
+      "w": 1176,
+      "h": 1100,
+      "alt": {
+        "tr": "Kurgusal bir kliniğin site kontrolü raporu: 2 engelleyici, 3 yüksek, 5 uyarı bulgusu ve her bulgu için kaynak, kanıt, düzeltme satırları.",
+        "en": "Site check report for a fictional clinic: 2 blocking, 3 high and 5 warning findings, each with source, evidence and fix rows."
+      }
+    },
+    "primaryAction": {
+      "type": "watch",
+      "href": "projeler/medway/#film",
+      "label": {
+        "tr": "Tanıtımı izle",
+        "en": "Watch the presentation"
+      }
+    },
+    "links": [],
+    "video": {
+      "src": "media/medway/medway-tanitim.mp4",
+      "webm": "media/medway/medway-tanitim.webm",
+      "poster": "media/medway/medway-tanitim-poster.webp",
+      "duration": "0:19",
+      "w": 1280,
+      "h": 720,
+      "caption": {
+        "tr": "Sahibinin hazırladığı tanıtım videosundan iki bölüm (sessiz): reklam metni kontrolü ve teşvik takibi. Ekranlarda örnek işletme verisi var.",
+        "en": "Two sections from the owner's presentation video (muted): ad text check and incentive tracking. The screens use sample business data."
+      }
+    },
+    "media": [
+      {
+        "src": "media/medway/medway-tesvik-simulatoru.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Teşvik simülatörü: reklam bütçesi, hasta sayısı, personel ve komisyon kaydırıcıları; sağda kalem kalem beklenen destek ve tavanlar.",
+          "en": "Incentive simulator: sliders for ad budget, patients, staff and commission; expected support and caps per item on the right."
+        },
+        "caption": {
+          "tr": "Teşvik simülatörü: planlanan bütçenin hangi tavana takılacağı kodla hesaplanıyor. Yerel çalışan sistem, kurgusal örnek hesap.",
+          "en": "Incentive simulator: code computes which cap a planned budget hits. Locally running system, fictional sample account."
+        }
+      },
+      {
+        "src": "media/medway/medway-tesvik-takibi.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Teşvik ekranı: beklenen destek, uygun olmayan kalem, en yakın son başvuru günü, aylık destek grafiği ve harcama listesi.",
+          "en": "Incentive screen: expected support, ineligible item, nearest deadline, monthly support chart and expense list."
+        },
+        "caption": {
+          "tr": "Harcama bazında beklenen destek ve son başvuru günü. Yerel çalışan sistem, kurgusal örnek hesap.",
+          "en": "Expected support and deadline per expense. Locally running system, fictional sample account."
+        }
+      }
+    ],
+    "story": {
+      "who": {
+        "tr": "Sağlık turizmi yapan klinik ve aracı kurumların reklam ile sitelerini kurallara göre denetleyen ve devlet teşviki harcamalarını son başvuru günleriyle takip eden bir panel.",
+        "en": "A panel for health-tourism clinics and agencies that checks their ads and websites against the rules and tracks state-incentive spending against application deadlines."
+      },
+      "flow": {
+        "tr": "İşletme harcamalarını ve hasta biletlerini girer; teşvik motoru her kalem için oranı, yıllık tavanı ve son başvuru gününü (ödeme + 6 ay) kodla hesaplar ve simülatörde planlanan bütçenin hangi tavana takılacağını gösterir. Uyum tarafında site, reklam metni ya da video taranır; her bulgu kural kodu, kaynak, kanıt ve düzeltme önerisiyle rapora düşer, kanıtın sayfada gerçekten geçtiğini kod denetler.",
+        "en": "The business enters its expenses and patient tickets; the incentive engine computes each item's rate, yearly cap and deadline (payment + 6 months) in code, and the simulator shows which cap a planned budget will hit. On the compliance side a site, ad text or video is scanned; each finding lands in a report with a rule code, source, evidence and a fix, and code verifies that the quoted evidence really appears on the page."
+      },
+      "contribution": {
+        "tr": "Ürünün tamamı: FastAPI arka uç, 65 kurallık sürümlü kural kitaplığı, teşvik motoru, iş kuyruğu, işletme/yönetici panelleri ve sunum videosu.",
+        "en": "The whole product: FastAPI backend, the versioned 65-rule library, the incentive engine, the job queue, the business and admin panels, and the presentation video."
+      },
+      "evidence": {
+        "tr": "Kaynak kodu özel. 35 commit’in hepsi benim; geçmiş tek günde modül modül aktarıldığı için geliştirme takvimini göstermiyor.",
+        "en": "Source is private. All 35 commits are mine; history was imported module by module on one day, so it does not show the development timeline."
+      },
+      "now": {
+        "tr": "Yerelde uçtan uca çalışıyor (Docker'lı ya da yalnız Python ile, SQLite); canlıya alınmadı, herkese açık adresi yok. Yapay zekâ kontrolleri için Claude API anahtarı gerekiyor.",
+        "en": "Runs end to end locally (with Docker, or Python only with SQLite); not deployed and has no public URL. The AI checks need a Claude API key."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Teşvik hesabında yapay zekâ yok",
+          "en": "No AI in the incentive calculation"
+        },
+        "problem": {
+          "tr": "Teşvik tutarı ve son başvuru günü yanlış çıkarsa işletme hak ettiği desteği kaybeder; bu sonucun tahmine dayanmaması gerekiyordu.",
+          "en": "If the incentive amount or deadline is wrong, the business loses support it is entitled to, so the result could not rest on a guess."
+        },
+        "choice": {
+          "tr": "Oran, tavan, kur ve tarih hesabı tamamen kodla yapılıyor; hiçbir sonuç saklanmıyor, her okumada bütün kayıtlardan yeniden hesaplanıyor. Yapay zekâ yalnızca uyum kontrolünde ve fatura okumada öneri olarak kullanılıyor.",
+          "en": "Rates, caps, exchange rates and dates are all computed in code; no result is stored, and every read recomputes from all records. AI is used only for compliance checks and as a suggestion when reading invoices."
+        },
+        "effect": {
+          "tr": "Bir kayıt düzeltilince ya da silinince tavan dağılımı kendiliğinden doğru kalıyor ve simülatör API anahtarı olmadan da çalışıyor.",
+          "en": "When a record is corrected or deleted the cap allocation stays correct automatically, and the simulator works without any API key."
+        },
+        "evidence": {
+          "label": "Özel depodaki kayıt: backend/app/incentives/engine.py docstring ('Hepsi kodla yapılır… her okuma … yeniden hesaplanır'); backend/app/checks/evidence.py (kanıt m"
+        }
+      }
+    ],
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "sağlık turizmi",
+        "uyum",
+        "reklam denetimi",
+        "teşvik",
+        "yapay zeka",
+        "klinik"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "calvelia",
+    "status": "published",
+    "featured": null,
+    "category": "yapay-zeka",
+    "tags": [
+      "Flutter",
+      "Dart",
+      "Supabase",
+      "Python",
+      "Kural tabanlı motor",
+      "KVKK"
+    ],
+    "stage": "prototip",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Calvelia",
+      "en": "Calvelia"
+    },
+    "summary": {
+      "tr": "Türkiye'deki kullanıcıların kendi gardıroplarındaki parçalarla her gün ne giyeceğine kolayca karar vermesi için bir mobil uygulama.",
+      "en": "A mobile app that helps users in Turkey decide what to wear each day using the pieces already in their own wardrobe."
+    },
+    "stageNote": {
+      "tr": "İleri prototip: 35 ekran ve sahte veriyle çalışan web demosu hazır. Kombin motoru Python işçisinde yazılı ve yerelde test ediliyor, ama barındırması seçilmedi ve gerçek yapay zekâ bağlı değil; demo modunda kombinler önceden yazılmış (senaryolu) sonuçlar. Android debug APK telefonda denenmedi, iOS derlenmedi.",
+      "en": "Advanced prototype: 35 screens and a web demo running on fake data. The outfit engine is written in the Python worker and tested locally, but hosting is not chosen and real AI is not connected; in demo mode the outfits are pre-scripted results. The Android debug APK has not been tried on a phone and iOS has not been built."
+    },
+    "cover": {
+      "src": "media/calvelia/calvelia-bugun.webp",
+      "w": 780,
+      "h": 1688,
+      "alt": {
+        "tr": "Bugün ekranı: tarih, günün kombini (kot pantolon, ayakkabı, çanta), 'Bugün için kombin bul' düğmesi ve alt menü.",
+        "en": "Today screen: date, the day's outfit (jeans, shoes, bag), a 'Find an outfit for today' button and the bottom menu."
+      }
+    },
+    "primaryAction": {
+      "type": "watch",
+      "href": "projeler/calvelia/#film",
+      "label": {
+        "tr": "Akışı izle",
+        "en": "Watch the flow"
+      }
+    },
+    "links": [],
+    "video": {
+      "src": "media/calvelia/calvelia-demo-akisi.mp4",
+      "webm": "media/calvelia/calvelia-demo-akisi.webm",
+      "poster": "media/calvelia/calvelia-demo-akisi-poster.webp",
+      "duration": "0:20",
+      "w": 390,
+      "h": 844,
+      "caption": {
+        "tr": "Web demosunda giriş → Bugün → Gardırop → ruh hâli → kombin → parça kilitleme → yeniden öner. Veriler sahte; yeniden önerilen kombin senaryolu bir sonuç.",
+        "en": "Web demo: sign-in → Today → Wardrobe → mood → outfit → lock pieces → suggest again. Data is fake; the regenerated outfit is a scripted result."
+      }
+    },
+    "media": [
+      {
+        "src": "media/calvelia/calvelia-gardirop.webp",
+        "w": 780,
+        "h": 1688,
+        "alt": {
+          "tr": "Gardırop ekranı: 29 parça, 1 onay bekleyen taslak, 'Parça ekle' düğmesi ve kategori filtreleri.",
+          "en": "Wardrobe screen: 29 items, 1 draft awaiting approval, an 'Add item' button and category filters."
+        },
+        "caption": {
+          "tr": "Gardırop. Bazı parçalarda görsel yerine askı simgesi var; demo fotoğrafları depoya konmuyor.",
+          "en": "Wardrobe. Some items show a hanger icon instead of a photo; demo photos are kept out of the repo."
+        }
+      },
+      {
+        "src": "media/calvelia/calvelia-kombin.webp",
+        "w": 780,
+        "h": 1688,
+        "alt": {
+          "tr": "Kombin ayrıntısı: dört parça, 'Neden bu kombin?' açıklaması, 'Giydim' ve 'Parçaları kilitle' düğmeleri.",
+          "en": "Outfit detail: four items, a 'Why this outfit?' explanation, and 'I wore it' and 'Lock pieces' buttons."
+        },
+        "caption": {
+          "tr": "Kombin ve kısa açıklaması. Demoda kombin önceden yazılmış.",
+          "en": "Outfit with its short explanation. In the demo the outfit is pre-scripted."
+        }
+      },
+      {
+        "src": "media/calvelia/calvelia-kilitle.webp",
+        "w": 780,
+        "h": 1688,
+        "alt": {
+          "tr": "Parçaları kilitle ekranı: kot pantolon ve çanta seçili, altta 'Yeniden öner' düğmesi.",
+          "en": "Lock pieces screen: jeans and bag selected, with a 'Suggest again' button below."
+        },
+        "caption": {
+          "tr": "Kalacak parçaları seç, gerisini yeniden öner. Gerçek hesap Python kombin motorunda; demo sahte sonuç döndürür.",
+          "en": "Pick the pieces to keep and regenerate the rest. The real computation is in the Python outfit engine; the demo returns a fake result."
+        }
+      }
+    ],
+    "story": {
+      "who": {
+        "tr": "Türkiye'deki kullanıcıların kendi gardıroplarındaki parçalarla her gün ne giyeceğine kolayca karar vermesi için bir mobil uygulama.",
+        "en": "A mobile app that helps users in Turkey decide what to wear each day using the pieces already in their own wardrobe."
+      },
+      "flow": {
+        "tr": "Kullanıcı ruh hâlini seçip kombin ister; uygulama kombini ve 'Neden bu kombin?' açıklamasını gösterir. 'Parçaları kilitle' ekranında kalmasını istediği parçaları seçip 'Yeniden öner'e basar; istemci kilitli parça listesini gönderip işi bekler ve yeni kombin sürümünü açar. Gerçek hesap Python işçisindeki kombin motorunda (kurallar, puanlama, kilitli parçaları koruma); web demosunda bu adım senaryolu sahte sonuç döndürür.",
+        "en": "The user picks a mood and asks for an outfit; the app shows it with a 'Why this outfit?' explanation. On the 'Lock pieces' screen they choose the pieces to keep and tap 'Suggest again'; the client sends the locked item list, polls the job and opens the new outfit version. The real computation lives in the Python worker's outfit engine (rules, scoring, keeping locked pieces); in the web demo this step returns a scripted fake result."
+      },
+      "contribution": {
+        "tr": "Tek geliştirici: Flutter uygulaması ve tasarım sistemi, Supabase şeması (RLS, Edge Functions, pgTAP testleri), Python işçisi ve kombin motoru, KVKK veri envanteri ve tehdit modeli.",
+        "en": "Sole developer: the Flutter app and design system, the Supabase schema (RLS, Edge Functions, pgTAP tests), the Python worker and outfit engine, the KVKK data inventory and threat model."
+      },
+      "evidence": {
+        "tr": "Kaynak kodu özel. 28 Ekim–20 Kasım 2026 arasındaki 1.425 commit’in hepsi benim.",
+        "en": "Source is private. All 1,425 commits between 28 October and 20 November 2026 are mine."
+      },
+      "now": {
+        "tr": "İleri prototip: 35 ekran ve sahte veriyle çalışan web demosu hazır. Kombin motoru Python işçisinde yazılı ve yerelde test ediliyor, ama barındırması seçilmedi ve gerçek yapay zekâ bağlı değil; demo modunda kombinler önceden yazılmış (senaryolu) sonuçlar. Android debug APK telefonda denenmedi, iOS derlenmedi.",
+        "en": "Advanced prototype: 35 screens and a web demo running on fake data. The outfit engine is written in the Python worker and tested locally, but hosting is not chosen and real AI is not connected; in demo mode the outfits are pre-scripted results. The Android debug APK has not been tried on a phone and iOS has not been built."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Ağsız, tamamen sahte web demosu",
+          "en": "A fully fake, offline web demo"
+        },
+        "problem": {
+          "tr": "Ürünü gerçek hesap, gerçek fotoğraf ya da sunucu açmadan insanlara gezdirmek gerekiyordu; yanlışlıkla gerçek veri toplanmamalıydı.",
+          "en": "The product had to be shown to people without real accounts, real photos or a running server, and without accidentally collecting real data."
+        },
+        "choice": {
+          "tr": "Ayrı bir giriş noktası (main_web_demo.dart) tüm depoları sahte sürümle değiştiriyor: ağ isteği yok, üç uydurma hesap, giysi görselleri kodla çiziliyor ve her ekranda 'Demo: veriler sahte, kaydedilmez' bandı var. Gerçek giriş bu koddan etkilenmiyor.",
+          "en": "A separate entry point (main_web_demo.dart) swaps every repository for a fake one: no network calls, three made-up accounts, garment images drawn in code, and a 'Demo: data is fake, nothing is saved' banner on every screen. The real entry point is unaffected."
+        },
+        "effect": {
+          "tr": "Demo statik dosya olarak derlenip herhangi bir yerde açılabiliyor; bu sayfadaki ekranlar da o derlemeden alındı.",
+          "en": "The demo builds to static files that open anywhere; the screens on this page were captured from that build."
+        },
+        "evidence": {
+          "label": "Özel depodaki kayıt: apps/mobile/lib/main_web_demo.dart, docs/web-demo.md; FakeRecommendationRepository.lockAndRegenerate (packages/calvelia_core/lib/src/reposi"
+        }
+      }
+    ],
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "kombin",
+        "gardırop",
+        "moda",
+        "kıyafet",
+        "yapay zeka",
+        "mobil"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "kuyumcu-fiyat-panosu",
+    "status": "published",
+    "featured": 4,
+    "category": "urunler",
+    "tags": [
+      "Node 24",
+      "Fastify",
+      "TypeScript",
+      "React 19",
+      "SQLite / Supabase",
+      "Flutter"
+    ],
+    "stage": "calisiyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Kuyumcu Fiyat Panosu",
+      "en": "Jeweller Price Board"
+    },
+    "summary": {
+      "tr": "Kuyumcunun canlı altın fiyatına kendi kuralını uygulayıp nihai fiyatı vitrin ekranına, web sayfasına ve mobil uygulamaya otomatik yansıtmasını sağlayan sistem.",
+      "en": "A system that lets a jeweller apply its own pricing rules to live gold prices and push the final prices automatically to an in-store screen, a web page and a mobile app."
+    },
+    "stageNote": {
+      "tr": "Yerelde uçtan uca çalışıyor; Docker/Caddy ile kurulum ve canlıya alma listesi hazır, ancak herkese açık bir adresi yok.",
+      "en": "Runs end to end locally; Docker/Caddy deployment and a go-live checklist are in place, but there is no public URL."
+    },
+    "cover": {
+      "src": "media/kuyumcu-fiyat-panosu/vitrin-ekran-guncellendi.webp",
+      "w": 1600,
+      "h": 900,
+      "alt": {
+        "tr": "Koyu zeminli mağaza vitrin ekranı: Örnek Kuyumculuk başlığı, saat ve gram, bilezik, çeyrek, yarım, tam, Cumhuriyet ve Ata altın için büyük alış/satış fiyatları; fiyatların yanında küçük yukarı oklar, altta 'Güncel' ve 'TEST VERİSİ' etiketleri.",
+        "en": "Dark in-store display: 'Örnek Kuyumculuk' header, clock and large buy/sell prices for gram, bracelet, quarter, half, full, Republic and Ata gold; small up arrows next to prices, 'Güncel' (current) and 'TEST VERİSİ' (test data) labels at the bottom."
+      }
+    },
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/kuyumcu-fiyat-panosu/",
+      "label": {
+        "tr": "Projeyi incele",
+        "en": "Read about it"
+      }
+    },
+    "links": [],
+    "media": [
+      {
+        "src": "media/kuyumcu-fiyat-panosu/vitrin-ekran-once.webp",
+        "w": 1600,
+        "h": 900,
+        "alt": {
+          "tr": "Aynı vitrin ekranının yaklaşık 17 saniye önceki hali; fiyatlar biraz daha düşük ve ok yok.",
+          "en": "The same in-store screen about 17 seconds earlier; prices slightly lower and no arrows."
+        },
+        "caption": {
+          "tr": "Aynı ekran 17 saniye önce: gram altın satışı 5.115 ₺, sonraki karede 5.120 ₺.",
+          "en": "Same screen 17 seconds earlier: gram gold sell 5,115 ₺, then 5,120 ₺ in the next frame."
+        }
+      },
+      {
+        "src": "media/kuyumcu-fiyat-panosu/yonetim-hesaplama-dokumu.webp",
+        "w": 1600,
+        "h": 952,
+        "alt": {
+          "tr": "Yönetim paneli Fiyat yönetimi tablosu: her ürün için kaynak alış/satış, alış kuralı −20 ₺, satış kuralı %+1,5, müşteri fiyatları; Çeyrek Altın satırı açılmış, kaynak fiyat, uygulanan kural, fiyatlandırma farkı, yuvarlamasız ara sonuç, yuvarlama (yukarı, adım 5) ve nihai fiyat alt alta görünüyor.",
+          "en": "Admin Price management table: source buy/sell per product, buy rule −20 ₺, sell rule +1.5%, customer prices; the Quarter Gold row is expanded showing source price, applied rule, margin, unrounded result, rounding (up, step 5) and final price."
+        },
+        "caption": {
+          "tr": "Nihai fiyatın nasıl oluştuğu: 8.224,52 ₺ kaynak + %1,5 = 8.347,89 ₺, 5'lik adımla yukarı yuvarlanınca 8.350 ₺.",
+          "en": "How a final price is built: 8,224.52 ₺ source + 1.5% = 8,347.89 ₺, rounded up to a step of 5 → 8,350 ₺."
+        }
+      },
+      {
+        "src": "media/kuyumcu-fiyat-panosu/mobil-musteri.webp",
+        "w": 780,
+        "h": 1688,
+        "alt": {
+          "tr": "Telefon genişliğinde müşteri sayfası: Örnek Kuyumculuk, 'Güncel' durumu, 'TEST VERİSİ — Bu fiyatlar gerçek piyasa fiyatı değildir' uyarısı ve Gram, Bilezik, Ziynet başlıkları altında alış/satış fiyatları.",
+          "en": "Customer page at phone width: 'Örnek Kuyumculuk', 'Güncel' status, a 'TEST DATA — not real market prices' warning and buy/sell prices grouped under Gram, Bracelet and Ziynet."
+        },
+        "caption": {
+          "tr": "Müşteri sayfası 390 px genişlikte. Sahte veri kullanıldığında sistem bunu açıkça yazıyor.",
+          "en": "Customer page at 390 px width. When mock data is in use the system says so explicitly."
+        }
+      },
+      {
+        "src": "media/kuyumcu-fiyat-panosu/yonetim-sistem-durumu.webp",
+        "w": 1600,
+        "h": 1400,
+        "alt": {
+          "tr": "API ve sistem durumu sayfası: müşteri verisi 'Güncel', veri kaynağı test sağlayıcısı, ardışık başarısız deneme 0, son 24 saatte kaynak geçişi ve sapma beklemesi 0, güncellik eşikleri ve son API denemeleri tablosu.",
+          "en": "API and system status page: customer data 'current', data source test provider, 0 consecutive failures, 0 source switches and deviation holds in 24 h, freshness thresholds and a table of recent API attempts."
+        },
+        "caption": {
+          "tr": "Sistem sayfası kaynak sağlığını, güncellik eşiklerini (5 dk → 'güncel değil', 30 dk → fiyat gizlenir) ve her çekme denemesini gösteriyor.",
+          "en": "The system page shows source health, freshness thresholds (5 min → 'not current', 30 min → prices hidden) and every fetch attempt."
+        }
+      }
+    ],
+    "sample": {
+      "title": {
+        "tr": "Gerçek çalıştırma çıktısı",
+        "en": "Real run output"
+      },
+      "command": "node --test test/multisource.test.ts test/freshness.test.ts test/pricing-properties.test.ts",
+      "output": "✔ API erişilemiyor -> stale\n✔ çok eski -> unavailable\n✔ birincil sessizleşince yedeğe geçer; fiyat yedekten sürer; geçiş kaydedilir\n✔ geri dönüş histerezisi: birincil toparlansa da 60 sn kararlı kalmadan dönülmez; titreyen kaynak sayacı sıfırlar\n✔ çapraz doğrulama: sapma eşiği aşılınca yayın beklemeye alınır, sapma kapanınca son değer yayınlanır\n✔ alış ≤ satış korunur …\n✔ çok büyük değer too_large ile reddedilir; ani sıçrama (>%5) doğrulanana dek bekletilir\nℹ tests 28 · pass 28 · fail 0 · duration_ms 3156",
+      "note": {
+        "tr": "Bu portfolyo hazırlanırken özel depoda yerelde çalıştırıldı (30 Kasım 2026).",
+        "en": "Run locally in the private repo while preparing this portfolio (30 November 2026)."
+      }
+    },
+    "story": {
+      "who": {
+        "tr": "Kuyumcunun canlı altın fiyatına kendi kuralını uygulayıp nihai fiyatı vitrin ekranına, web sayfasına ve mobil uygulamaya otomatik yansıtmasını sağlayan sistem.",
+        "en": "A system that lets a jeweller apply its own pricing rules to live gold prices and push the final prices automatically to an in-store screen, a web page and a mobile app."
+      },
+      "flow": {
+        "tr": "Fiyat sağlayıcısından gelen veri doğrulanır (sıçrama ve makas kontrolü), backend'deki fiyat motoru işletmenin alış/satış kuralını ve yuvarlamasını uygular, sonuç SSE ile vitrin ekranına ve müşteri sayfasına anında itilir; akış koparsa istemci yoklamaya düşer ve eski veri 'güncel değil' olarak işaretlenir.",
+        "en": "Quotes from the price provider are validated (jump and spread checks), the backend price engine applies the shop's buy/sell rule and rounding, and the result is pushed over SSE to the in-store screen and customer page; if the stream drops the client falls back to polling and stale data is flagged as 'not current'."
+      },
+      "contribution": {
+        "tr": "Backend, fiyat motoru, çoklu kaynak/yedeğe geçiş mantığı, web arayüzleri (müşteri, vitrin, yönetim), Flutter uygulaması, testler ve kurulum betikleri; depodaki 178 commit'in 177'si.",
+        "en": "Backend, price engine, multi-source failover logic, web UIs (customer, in-store screen, admin), Flutter app, tests and deployment scripts; 177 of the repo's 178 commits."
+      },
+      "evidence": {
+        "tr": "Kaynak kodu özel. 178 commit’in 177’si benim (ilk commit bir ortak geliştiriciden). Aşağıdaki çıktı yerel çalıştırmadan.",
+        "en": "Source is private. 177 of 178 commits are mine (the first is from a partner developer). The output below is from a local run."
+      },
+      "now": {
+        "tr": "Yerelde uçtan uca çalışıyor; Docker/Caddy ile kurulum ve canlıya alma listesi hazır, ancak herkese açık bir adresi yok.",
+        "en": "Runs end to end locally; Docker/Caddy deployment and a go-live checklist are in place, but there is no public URL."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Fiyat yalnızca sunucuda hesaplanır, döküm saklanır",
+          "en": "Prices are computed only on the server, with a stored breakdown"
+        },
+        "problem": {
+          "tr": "Web, vitrin ve mobil ayrı ayrı hesap yaparsa aynı ürün farklı ekranlarda farklı fiyatla görünebilir; kuyumcu da bir fiyatın nereden geldiğini açıklayamaz.",
+          "en": "If web, in-store screen and mobile each computed prices, the same item could show different prices on different screens, and the jeweller could not explain where a price came from."
+        },
+        "choice": {
+          "tr": "Hesap tek bir backend fiyat motorunda, ondalık aritmetikle (decimal.js) yapılır; istemciler yalnızca sunucunun verdiği metin fiyatları gösterir. Her fiyat için kaynak → kural → fark → ara sonuç → yuvarlama → nihai fiyat dökümü yönetim ekranında açılır.",
+          "en": "All maths runs in one backend price engine using decimal arithmetic (decimal.js); clients only display the string prices the server sends. For each price the admin can open the breakdown: source → rule → margin → pre-rounding → rounding → final."
+        },
+        "effect": {
+          "tr": "Tüm ekranlar aynı fiyatı gösterir ve yönetici her rakamı adım adım doğrulayabilir; motor özellik tabanlı testlerle (yuvarlama, alış ≤ satış, geçersiz girdi) güvenceye alınmış.",
+          "en": "Every screen shows the same price and the admin can verify each number step by step; the engine is covered by property-based tests (rounding, buy ≤ sell, invalid input)."
+        },
+        "evidence": {
+          "label": "Özel depodaki kayıt: backend/src/domain/pricing.ts (calculateSide), web/src/admin/PricesPage.tsx (CalcDetail), docs/API.md ('İstemciler hesap yapmaz'), backend/"
+        }
+      }
+    ],
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "altın",
+        "kuyumcu",
+        "fiyat",
+        "ekran",
+        "işletme"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "kalemlik",
+    "status": "published",
+    "featured": null,
+    "category": "urunler",
+    "tags": [
+      "Next.js 15",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL RLS",
+      "Flutter",
+      "POS"
+    ],
+    "stage": "calisiyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Kalemlik",
+      "en": "Kalemlik"
+    },
+    "summary": {
+      "tr": "Kırtasiye sahiplerinin stok, kasa, veresiye ve okul sezonundaki sınıf listelerini tek panelden yönetmesi için çok işletmeli bir satış ve stok sistemi.",
+      "en": "A multi-tenant sales and stock system that lets stationery shop owners run stock, checkout, customer credit and back-to-school class lists from one panel."
+    },
+    "stageNote": {
+      "tr": "Tanıtım sitesi yayında ve uygulama çalışıyor; ilk pilot dükkânlar aranıyor. E-fatura, pazaryeri bağlantıları ve abonelik ödemesi şimdilik test modunda, termal yazıcı desteği gerçek cihazla denenmedi.",
+      "en": "The landing site is live and the app works; first pilot shops are being recruited. E-invoicing, marketplace connections and subscription payments are in test mode, and thermal printer support has not been tried on a real device."
+    },
+    "cover": {
+      "src": "media/kalemlik/01-ana-sayfa.webp",
+      "w": 1440,
+      "h": 900,
+      "alt": {
+        "tr": "Kalemlik ana sayfası: 'Kırtasiyenizin stoğu, kasası ve okul listesi tek ekranda' başlığı ve örnek kasa ekranı",
+        "en": "Kalemlik home page: headline 'Your stationery shop's stock, till and school lists on one screen' with a sample checkout screen"
+      }
+    },
+    "primaryAction": {
+      "type": "live",
+      "href": "https://kalemlik-one.vercel.app",
+      "label": {
+        "tr": "Tanıtım sitesini aç",
+        "en": "Open the product site"
+      }
+    },
+    "links": [
+      {
+        "type": "live",
+        "href": "https://kalemlik-one.vercel.app",
+        "label": {
+          "tr": "Tanıtım sitesini aç",
+          "en": "Open the product site"
+        }
+      }
+    ],
+    "media": [
+      {
+        "src": "media/kalemlik/02-okul-listesi.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Okul listesi bölümü: örnek sınıf listesi notu, listeyi içe aktarma adımı ve ürün paketleri ekranı",
+          "en": "School list section: a sample class list note, the list import step and the product bundles screen"
+        },
+        "caption": {
+          "tr": "Sınıf listesi bir kez pakete dönüşür, kasada tek dokunuşla sepete eklenir.",
+          "en": "A class list becomes a bundle once and is added to the cart with one tap."
+        }
+      },
+      {
+        "src": "media/kalemlik/03-hizli-kasa.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Kasa bölümü: satış ekranı, barkodsuz ürün ekleme ve nakit/kart bölme notları",
+          "en": "Checkout section: sales screen, adding items without barcodes and cash/card split notes"
+        },
+        "caption": {
+          "tr": "Yoğun saatte kasa: barkodsuz kalem eklenebilir, ödeme nakit ve karta bölünebilir.",
+          "en": "Busy-hour checkout: items without barcodes can be added and payment split between cash and card."
+        }
+      },
+      {
+        "src": "media/kalemlik/04-telefonla-sayim.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Mobil sayım bölümü: telefonla barkod okutma, sistemdeki ve sayılan adedin farkı",
+          "en": "Mobile stock count section: scanning barcodes with a phone, showing system vs counted quantity"
+        },
+        "caption": {
+          "tr": "Telefon kamerasıyla raf önünde sayım; fark onaylanınca stok düzelir.",
+          "en": "Stock counting at the shelf with the phone camera; stock is corrected once the difference is approved."
+        }
+      },
+      {
+        "src": "media/kalemlik/05-mobil-ana-sayfa.webp",
+        "w": 780,
+        "h": 1688,
+        "alt": {
+          "tr": "Kalemlik ana sayfasının telefon görünümü",
+          "en": "Kalemlik home page on a phone-sized screen"
+        },
+        "caption": {
+          "tr": "Ana sayfanın mobil görünümü.",
+          "en": "Home page on mobile."
+        }
+      }
+    ],
+    "story": {
+      "who": {
+        "tr": "Kırtasiye sahiplerinin stok, kasa, veresiye ve okul sezonundaki sınıf listelerini tek panelden yönetmesi için çok işletmeli bir satış ve stok sistemi.",
+        "en": "A multi-tenant sales and stock system that lets stationery shop owners run stock, checkout, customer credit and back-to-school class lists from one panel."
+      },
+      "flow": {
+        "tr": "Kırtasiyeci okulun sınıf listesini Excel/CSV olarak yükler; satırlar barkod, stok kodu ya da birebir ad ile ürünlere eşlenir, emin olunamayanlar için öneri sunulur ve kullanıcı seçer; liste bir paket olarak kaydedilir; kasada paket tek dokunuşla sepete eklenir ve satışta pakedin içindeki her ürünün stoğu ayrı ayrı düşer.",
+        "en": "The shop owner uploads a school's class list as Excel/CSV; rows are matched to products by barcode, SKU or exact name, uncertain rows get suggestions for the user to pick; the list is saved as a bundle; at checkout the bundle is added with one tap and the sale deducts stock for each item inside it."
+      },
+      "contribution": {
+        "tr": "Tek geliştirici. Next.js web panelini ve API'leri, Supabase şemasını ve işletme izolasyonunu (RLS), Flutter mobil uygulamayı, okul listesi eşleştiricisini ve tanıtım sitesini geliştirdi.",
+        "en": "Sole developer. Built the Next.js web panel and APIs, the Supabase schema with tenant isolation (RLS), the Flutter mobile app, the school-list matcher and the landing site."
+      },
+      "evidence": {
+        "tr": "Kaynak kodu özel. Güncel depodaki 151 commit’in hepsi benim; ürünün ilk sürümü iki ortakla birlikte başlamıştı.",
+        "en": "Source is private. All 151 commits in the current repo are mine; the product’s first version was started with two partners."
+      },
+      "now": {
+        "tr": "Tanıtım sitesi yayında ve uygulama çalışıyor; ilk pilot dükkânlar aranıyor. E-fatura, pazaryeri bağlantıları ve abonelik ödemesi şimdilik test modunda, termal yazıcı desteği gerçek cihazla denenmedi.",
+        "en": "The landing site is live and the app works; first pilot shops are being recruited. E-invoicing, marketplace connections and subscription payments are in test mode, and thermal printer support has not been tried on a real device."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Okul listesinde sessiz yanlış eşleşme yok",
+          "en": "No silent wrong matches in school lists"
+        },
+        "problem": {
+          "tr": "Okul listeleri \"2 adet kareli defter 80 yaprak\" gibi serbest yazılır. Benzer ada göre otomatik eşleştirme yanlış ürünü pakete koyabilir, bu da kasada yanlış fiyat ve yanlış stok demektir.",
+          "en": "School lists are written freely, like \"2 squared notebooks, 80 pages\". Auto-matching by similar names could put the wrong product in the bundle, which means wrong prices at the till and wrong stock."
+        },
+        "choice": {
+          "tr": "Otomatik eşleşme yalnız kesin eşitlikte yapılıyor: barkod, stok kodu ya da Türkçe karakter ve noktalama sadeleştirildikten sonra birebir aynı ve tek olan ürün adı. Benzer adlar (bigram Dice benzerliği 0,5 ve üstü) yalnızca öneri olarak gösteriliyor, seçimi kullanıcı yapıyor.",
+          "en": "Automatic matching happens only on exact equality: barcode, SKU, or a product name that is identical and unique after normalising Turkish characters and punctuation. Similar names (bigram Dice similarity of 0.5 or more) are shown only as suggestions, and the user decides."
+        },
+        "effect": {
+          "tr": "Liste hızla pakete dönüşüyor ama yanlış ürün sessizce pakete girmiyor; belirsiz satırlar kullanıcının önüne geliyor.",
+          "en": "Lists turn into bundles quickly, but a wrong product never slips in silently; ambiguous rows are put in front of the user."
+        },
+        "evidence": {
+          "label": "Özel depodaki kayıt: src/lib/schoollist/matcher.ts; bundle expansion at sale time in src/lib/sales/bundleExpansion.ts"
+        }
+      }
+    ],
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "kırtasiye",
+        "barkod",
+        "stok",
+        "okul listesi",
+        "kasa",
+        "işletme"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "dinamik-raporlama",
+    "status": "published",
+    "featured": null,
+    "category": "urunler",
+    "tags": [
+      ".NET 8",
+      "ASP.NET Core",
+      "Dapper",
+      "MSSQL / Oracle",
+      "React + TypeScript",
+      "xUnit / Vitest"
+    ],
+    "stage": "calisiyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Dinamik Raporlama Platformu",
+      "en": "Dynamic Reporting Platform"
+    },
+    "summary": {
+      "tr": "Kurumların, yöneticinin kod yazmadan rapor ekranı tasarlayıp kullanıcı gruplarına yayınladığı; grafik, tablo, pivot, harita ve dışa aktarma sunan web tabanlı raporlama platformu.",
+      "en": "A web reporting platform where an admin designs report screens without code and publishes them to user groups, with charts, grids, pivots, maps and exports."
+    },
+    "stageNote": {
+      "tr": "Yerelde LocalDB ile uçtan uca çalıştırıldı ve 1113 backend testi geçti; henüz bir sunucuya kurulmadı. Oracle, gerçek SMTP ve tarayıcı akışları gerçek ortamda denenmemiş (README).",
+      "en": "Ran end to end locally on LocalDB and all 1,113 backend tests pass; not deployed yet. Oracle, real SMTP and browser flows have not been tried in a real environment (per README)."
+    },
+    "cover": {
+      "src": "media/dinamik-raporlama/designer.webp",
+      "w": 1600,
+      "h": 1000,
+      "alt": {
+        "tr": "Designer ekranı: solda nesne paleti (kart, grafik, gösterge, tablo, KPI kartı, harita, pivot, giriş ve düzen nesneleri), ortada 12 sütunlu tuvalde filtre, ipucu, dört KPI kartı ve grafik kutuları, sağda seçili KPI kartının kimlik, konum, etiket, sorgu, değer alanı ve biçim ayarları.",
+        "en": "Designer screen: object palette on the left (card, chart, gauge, grid, KPI card, map, pivot, input and layout objects), a 12-column canvas in the middle with filters, a tip, four KPI cards and chart boxes, and on the right the selected KPI card's id, position, label, query, value field and format settings."
+      }
+    },
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/dinamik-raporlama/",
+      "label": {
+        "tr": "Projeyi incele",
+        "en": "Read about it"
+      }
+    },
+    "links": [],
+    "media": [
+      {
+        "src": "media/dinamik-raporlama/satis-panosu.webp",
+        "w": 1600,
+        "h": 1000,
+        "alt": {
+          "tr": "Yayınlanmış Satış Panosu: bölge ve kategori filtreleri, toplam satış tutarı, satış adedi, son ay gerçekleşen ve hedef gerçekleşme oranı KPI kartları, bölgelere göre sütun grafik ve aylık satış trendi çizgi grafiği.",
+          "en": "Published Sales Dashboard: region and category filters, KPI cards for total sales, units, last month vs target and target achievement, a column chart by region and a monthly sales trend line chart."
+        },
+        "caption": {
+          "tr": "Aynı tanımın kullanıcıya görünen hali. Veriler 2000 satırlık sentetik demo tablosundan sunucuda özetleniyor.",
+          "en": "The same definition as users see it. Data is aggregated on the server from a 2,000-row synthetic demo table."
+        }
+      },
+      {
+        "src": "media/dinamik-raporlama/satis-detay.webp",
+        "w": 1600,
+        "h": 1000,
+        "alt": {
+          "tr": "Satış Detay ekranı: arama kutusu, filtre, sütun ve görünüm menüleri, CSV ve Excel indirme düğmeleri ve tarih, firma, depo, ürün, kategori, bölge, şehir, adet, tutar sütunlu tablo; yüksek tutarlar yeşil ve okla vurgulu.",
+          "en": "Sales Detail screen: search box, filter, column and view menus, CSV and Excel export buttons and a grid with date, company, warehouse, product, category, region, city, quantity and amount columns; high amounts highlighted in green with an arrow."
+        },
+        "caption": {
+          "tr": "Sunucu tarafı tablo: arama, süzgeç, sıralama, sayfalama, koşullu biçim ve dışa aktarma.",
+          "en": "Server-side grid: search, filters, sorting, paging, conditional formatting and export."
+        }
+      }
+    ],
+    "sample": {
+      "title": {
+        "tr": "Gerçek çalıştırma çıktısı",
+        "en": "Real run output"
+      },
+      "command": "dotnet test",
+      "output": "Başarılı!  - Başarısız: 0, Başarılı: 1113, Atlanan: 0, Toplam: 1113, Süre: 24 s - App.Tests.dll (net8.0)",
+      "note": {
+        "tr": "Bu portfolyo hazırlanırken özel depoda yerelde çalıştırıldı (30 Kasım 2026).",
+        "en": "Run locally in the private repo while preparing this portfolio (30 November 2026)."
+      }
+    },
+    "story": {
+      "who": {
+        "tr": "Kurumların, yöneticinin kod yazmadan rapor ekranı tasarlayıp kullanıcı gruplarına yayınladığı; grafik, tablo, pivot, harita ve dışa aktarma sunan web tabanlı raporlama platformu.",
+        "en": "A web reporting platform where an admin designs report screens without code and publishes them to user groups, with charts, grids, pivots, maps and exports."
+      },
+      "flow": {
+        "tr": "Yönetici bir veritabanı bağlantısı tanımlar (bağlantı dizesi AES-256-GCM ile şifreli saklanır), Designer'da 12 sütunlu ızgaraya KPI kartı, grafik, tablo, filtre gibi nesneler yerleştirip sorgulara bağlar, yeni sürüm olarak kaydeder ve yayınlar; yetkili gruptaki kullanıcı ekranı açtığında sorgular sunucuda doğrulanıp çalıştırılır, filtreler ve detaya inme tüm ekranı süzer.",
+        "en": "The admin defines a database connection (the connection string is stored encrypted with AES-256-GCM), places KPI cards, charts, grids and filters on a 12-column grid in the Designer, binds them to queries, saves a new version and publishes; when a user in an authorised group opens the screen, queries are validated and run on the server, and filters and drill-down filter the whole screen."
+      },
+      "contribution": {
+        "tr": "Backend API, sorgu doğrulayıcı ve sağlayıcılar, ekran tanım modeli, React Designer ve ekran çalıştırıcı, zamanlanmış raporlar, testler ve demo kurulum betiği; depodaki 133 commit'in tamamı.",
+        "en": "Backend API, query validator and providers, screen definition model, React Designer and screen runtime, scheduled reports, tests and the demo seed script; all 133 commits in the repo."
+      },
+      "evidence": {
+        "tr": "Kaynak kodu özel. 133 commit’in hepsi benim. Aşağıdaki çıktı yerel çalıştırmadan.",
+        "en": "Source is private. All 133 commits are mine. The output below is from a local run."
+      },
+      "now": {
+        "tr": "Yerelde LocalDB ile uçtan uca çalıştırıldı ve 1113 backend testi geçti; henüz bir sunucuya kurulmadı. Oracle, gerçek SMTP ve tarayıcı akışları gerçek ortamda denenmemiş (README).",
+        "en": "Ran end to end locally on LocalDB and all 1,113 backend tests pass; not deployed yet. Oracle, real SMTP and browser flows have not been tried in a real environment (per README)."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Yöneticinin yazdığı SQL'e birden çok savunma hattı",
+          "en": "Several lines of defence around admin-written SQL"
+        },
+        "problem": {
+          "tr": "Ekranları kod yazmadan kurmak için yönetici serbest SQL yazabiliyor; bu, yanlışlıkla ya da kötü niyetle veri değiştiren bir sorgunun rapor veritabanına gitmesi riskini doğurur.",
+          "en": "To build screens without code the admin can write free-form SQL, which risks a query that changes data reaching the reporting database by mistake or on purpose."
+        },
+        "choice": {
+          "tr": "Sorgular kendi sözcük çözümleyicisiyle yalnızca tek bir SELECT/WITH ifadesine izin veren bir doğrulayıcıdan geçer (INSERT, EXEC, SET, @@, birden çok ifade vb. reddedilir), ardından bir transaction içinde çalıştırılır (Oracle'da SET TRANSACTION READ ONLY). Kod içi not, bağlantılarda ayrıca salt-okunur veritabanı kullanıcısı kullanılmasını şart koşuyor.",
+          "en": "Queries pass through a validator with its own lexer that only allows a single SELECT/WITH statement (INSERT, EXEC, SET, @@, multiple statements etc. are rejected), then run inside a transaction (SET TRANSACTION READ ONLY on Oracle). The code comment also requires a read-only database user on connections."
+        },
+        "effect": {
+          "tr": "Doğrulayıcı tek başına güvenlik sayılmıyor; sınırları dosyada açıkça yazılı. Grid arama/süzgeç/sıralama ise SQL'e hiçbir şey eklemeden sonuç kümesi üzerinde yapılıyor.",
+          "en": "The validator is not treated as the only safeguard and its limits are written down in the file. Grid search/filter/sort run on the result set without appending anything to the SQL."
+        },
+        "evidence": {
+          "label": "Özel depodaki kayıt: src/App.Core/Queries/SqlQueryValidator.cs, src/App.Infrastructure/Providers/OracleProvider.cs, src/App.Core/Queries/GridData.cs ('SQL'e hiç"
+        }
+      }
+    ],
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "rapor",
+        "pano",
+        "dashboard",
+        "veri",
+        "kurumsal"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "optivark",
+    "status": "published",
+    "featured": null,
+    "category": "tasarim-video",
+    "tags": [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion",
+      "React Router"
+    ],
+    "stage": "calisiyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Optivark",
+      "en": "Optivark"
+    },
+    "summary": {
+      "tr": "Yazılım yaptırmak isteyen işletmelere, stüdyonun ne yaptığını yalnızca anlatarak değil, her projenin ekranlarını adım adım gezdirerek gösteren çok sayfalı bir kurumsal site.",
+      "en": "A multi-page studio website that shows businesses looking for software what the studio builds by walking them through each project's screens step by step, not just describing them."
+    },
+    "stageNote": {
+      "tr": "Site temiz derleniyor ve yerelde çalışıyor. Yayın adresi repoda tanımlı değil ve doğrulanamadı; iletişim formu ancak form adresi ortam değişkeniyle verilirse açılıyor.",
+      "en": "The site builds cleanly and runs locally. No production URL is defined in the repo and none could be verified; the contact form only opens when its endpoint is provided via an environment variable."
+    },
+    "cover": {
+      "src": "media/optivark/01-ana-sayfa.webp",
+      "w": 1440,
+      "h": 900,
+      "alt": {
+        "tr": "Optivark ana sayfası: koyu lacivert zeminde 'İşinize uygun yazılımı sizinle birlikte kuruyoruz' başlığı, yanlarda proje ekranı kartları",
+        "en": "Optivark home page: headline 'We build the software that fits your business, together with you' on dark navy, with project screen cards at the sides"
+      }
+    },
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/optivark/",
+      "label": {
+        "tr": "Projeyi incele",
+        "en": "Read about it"
+      }
+    },
+    "links": [],
+    "media": [
+      {
+        "src": "media/optivark/02-canli-sahne.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Proje sayfasında canlı sahne: Müşteri, Şoför, Yönetici rol seçimi, ortada gelen teklifler ekranı, sağda adım açıklaması",
+          "en": "Live scene on a project page: role tabs for Customer, Driver, Admin, an incoming bids screen in the middle and a step description on the right"
+        },
+        "caption": {
+          "tr": "Canlı sahne: ziyaretçi rol seçip projenin ekranlarını adım adım geziyor (örnek: Navlonix, arayüz canlandırması).",
+          "en": "Live scene: visitors pick a role and walk through a project's screens step by step (example: Navlonix, UI re-creation)."
+        }
+      },
+      {
+        "src": "media/optivark/03-sistem-anlatisi.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Kaydırdıkça ilerleyen sistem anlatımı: 'Teslimat QR ile kapanır' başlığı ve yanında eğik duran uygulama ekranı",
+          "en": "Scroll-driven system story: heading 'Delivery closes with a QR code' next to a tilted app screen"
+        },
+        "caption": {
+          "tr": "Proje sayfasında kaydırdıkça ilerleyen sistem anlatımı.",
+          "en": "Scroll-driven system walkthrough on a project page."
+        }
+      },
+      {
+        "src": "media/optivark/04-calisma-sekli.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Çalışma şekli bölümü: büyük altın rengi 02 rakamı, 'Koddan önce görüyorsunuz' başlığı ve telefon çerçevesi çizimi",
+          "en": "How-we-work section: large gold number 02, heading 'You see it before the code' and a phone frame illustration"
+        },
+        "caption": {
+          "tr": "Çalışma şekli: ekranlar geliştirmeden önce prototip olarak gösteriliyor.",
+          "en": "How we work: screens are shown as prototypes before development."
+        }
+      }
+    ],
+    "story": {
+      "who": {
+        "tr": "Yazılım yaptırmak isteyen işletmelere, stüdyonun ne yaptığını yalnızca anlatarak değil, her projenin ekranlarını adım adım gezdirerek gösteren çok sayfalı bir kurumsal site.",
+        "en": "A multi-page studio website that shows businesses looking for software what the studio builds by walking them through each project's screens step by step, not just describing them."
+      },
+      "flow": {
+        "tr": "Ziyaretçi ana sayfada hizmetleri ve öne çıkan projeleri görür, Projeler sayfasında durum ve türe göre süzer, bir projeye girince müşteri, şoför ya da yönetici gibi rolleri seçerek o projenin canlı sahnesinde ekranları adım adım gezer, sonra iletişim sayfasından yazar.",
+        "en": "Visitors see services and featured projects on the home page, filter projects by status and type, open a project and walk through its live scene screen by screen by picking a role such as customer, driver or admin, then get in touch via the contact page."
+      },
+      "contribution": {
+        "tr": "Tek geliştirici. Tasarım sistemini, sayfaları, proje verisini, canlı sahne altyapısını, derleme sonrası sayfa başına meta ve sitemap üretimini ve içerik/tasarım denetim betiklerini yazdı.",
+        "en": "Sole developer. Wrote the design system, pages, project data, the live-scene engine, per-page meta and sitemap generation after build, and the content/design check scripts."
+      },
+      "evidence": {
+        "tr": "Kaynak kodu özel. 113 commit’in hepsi benim.",
+        "en": "Source is private. All 113 commits are mine."
+      },
+      "now": {
+        "tr": "Site temiz derleniyor ve yerelde çalışıyor. Yayın adresi repoda tanımlı değil ve doğrulanamadı; iletişim formu ancak form adresi ortam değişkeniyle verilirse açılıyor.",
+        "en": "The site builds cleanly and runs locally. No production URL is defined in the repo and none could be verified; the contact form only opens when its endpoint is provided via an environment variable."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Projeler veriyle tanımlanıyor, uydurma içerik betikle engelleniyor",
+          "en": "Projects are defined as data, and made-up content is blocked by a script"
+        },
+        "problem": {
+          "tr": "Bir stüdyo sitesinde proje sayfaları kolayca süslü ama gerçeğe uymayan ekranlara ve metinlere dönüşebilir; her yeni proje için ayrı sayfa yazmak da bakımı zorlaştırır.",
+          "en": "On a studio site, project pages easily drift into polished but untrue screens and copy, and hand-writing a page for every new project is hard to maintain."
+        },
+        "choice": {
+          "tr": "Her proje ve canlı sahnesi tek bir veri dosyası olarak tanımlanıyor; adımlar ya gerçek ekran görüntüsü üzerinde işaretli noktalar ya da gerçek uygulamanın metin ve menülerinden yeniden çizilmiş, \"Örnek veri\" ve \"Arayüz canlandırması\" etiketli ekranlar. Ayrı bir doğrulama betiği sahne verisini kontrol ediyor ve lorem, TODO ya da uydurma müşteri yorumu gibi içerikleri hata sayıyor.",
+          "en": "Each project and its live scene is defined in a single data file; steps are either real screenshots with marked hotspots or screens redrawn from the real app's text and menus, labelled \"Sample data\" and \"UI re-creation\". A separate check script validates scene data and fails on things like lorem ipsum, TODOs or invented customer testimonials."
+        },
+        "effect": {
+          "tr": "Yeni proje eklemek bir veri kaydı ve görsellerden ibaret; sayfa, meta ve site haritası derlemede otomatik üretiliyor ve ziyaretçi neyin gerçek ekran, neyin canlandırma olduğunu görüyor.",
+          "en": "Adding a project is just a data entry plus images; the page, meta tags and sitemap are generated at build time, and visitors can tell real screens from re-creations."
+        },
+        "evidence": {
+          "label": "Özel depodaki kayıt: src/data/projects.ts, src/data/sahneler/*.ts, scripts/dogrula-sahne.mjs, scripts/postbuild.mjs"
+        }
+      }
+    ],
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "web sitesi",
+        "tasarım",
+        "animasyon",
+        "stüdyo"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "nalbur-stok",
+    "status": "published",
+    "featured": null,
+    "category": "urunler",
+    "tags": [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Tailwind v4",
+      "TanStack Query/Virtual",
+      "Supabase"
+    ],
+    "stage": "prototip",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Nalbur Stok",
+      "en": "Hardware Store Stock"
+    },
+    "summary": {
+      "tr": "Küçük nalburların ürün, tedarikçi, alış, satış ve stok hareketlerini tek ekrandan izlemesi ve kritik stoğu erken görmesi için bir web uygulaması.",
+      "en": "A web app that lets small hardware stores track products, suppliers, purchases, sales and stock movements in one place and spot critical stock early."
+    },
+    "stageNote": {
+      "tr": "Arayüz ve Supabase bağlantısı çalışıyor; otomatik test yok, satış adımları veritabanı işlemi yerine istemciden sırayla yazılıyor ve girişten sonra yönlendirme hatası not edilmiş.",
+      "en": "UI and Supabase wiring work; there are no automated tests, sale steps are written sequentially from the client rather than in a DB transaction, and a post-login redirect bug is noted."
+    },
+    "cover": {
+      "src": "media/nalbur-stok/ana-sayfa.webp",
+      "w": 1600,
+      "h": 1000,
+      "alt": {
+        "tr": "Nalbur Stok ana sayfası: koyu kenar menüsü, '8 ürün kritik stok seviyesinin altında' uyarısı, toplam ürün, kritik stok, bugünkü satış ve stok değeri kartları, son stok hareketleri ve kritik stok listesi.",
+        "en": "Nalbur Stok dashboard: dark sidebar, a warning that 8 products are below critical stock, cards for total products, critical stock, today's sales and stock value, recent stock movements and a critical stock list."
+      }
+    },
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/nalbur-stok/",
+      "label": {
+        "tr": "Projeyi incele",
+        "en": "Read about it"
+      }
+    },
+    "links": [],
+    "media": [
+      {
+        "src": "media/nalbur-stok/urunler.webp",
+        "w": 1600,
+        "h": 1000,
+        "alt": {
+          "tr": "Ürünler tablosu: SKU, ürün adı ve kategori, stok miktarı (kritik olanlar kırmızı), satış ve alış fiyatı, durum etiketi (Yüksek/Kritik) ve arama kutusu.",
+          "en": "Products table: SKU, product name and category, stock quantity (critical ones in red), sale and purchase price, status badge (High/Critical) and a search box."
+        },
+        "caption": {
+          "tr": "Ürün listesi: stok minimumun altına inince satır kırmızıya dönüyor.",
+          "en": "Product list: rows turn red once stock drops below the minimum."
+        }
+      }
+    ],
+    "story": {
+      "who": {
+        "tr": "Küçük nalburların ürün, tedarikçi, alış, satış ve stok hareketlerini tek ekrandan izlemesi ve kritik stoğu erken görmesi için bir web uygulaması.",
+        "en": "A web app that lets small hardware stores track products, suppliers, purchases, sales and stock movements in one place and spot critical stock early."
+      },
+      "flow": {
+        "tr": "Satış ekranında sepete eklenen ürünlerle önce satış kaydı, sonra satış kalemleri yazılır, ardından her kalem için 'çıkış' stok hareketi oluşturulup ürün stoğu düşülür; bir adım başarısız olursa açılan satış kaydı silinir ve ürün, hareket ve pano verileri yenilenir.",
+        "en": "From the sales screen the cart produces a sale record, then sale lines, then an 'out' stock movement per line that lowers product stock; if any step fails the new sale record is deleted, and product, movement and dashboard data are refreshed."
+      },
+      "contribution": {
+        "tr": "Tüm uygulama: veri şeması ve migration'lar, sayfalar (pano, ürünler, kategoriler, tedarikçiler, satış, alış, hareketler, raporlar, kılavuz), örnek veri ve ekran görüntüsü betikleri.",
+        "en": "The whole app: schema and migrations, pages (dashboard, products, categories, suppliers, sales, purchases, movements, reports, guide), seed data and screenshot scripts."
+      },
+      "evidence": {
+        "tr": "Kaynak kodu özel. 19 commit’in hepsi benim.",
+        "en": "Source is private. All 19 commits are mine."
+      },
+      "now": {
+        "tr": "Arayüz ve Supabase bağlantısı çalışıyor; otomatik test yok, satış adımları veritabanı işlemi yerine istemciden sırayla yazılıyor ve girişten sonra yönlendirme hatası not edilmiş.",
+        "en": "UI and Supabase wiring work; there are no automated tests, sale steps are written sequentially from the client rather than in a DB transaction, and a post-login redirect bug is noted."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Büyük ürün listesi için sanal tablo",
+          "en": "Virtualised table for large product lists"
+        },
+        "problem": {
+          "tr": "Nalburlarda binlerce kalem olur; hepsini DOM'a basmak listeyi yavaşlatır.",
+          "en": "Hardware stores carry thousands of items; rendering all of them to the DOM makes the list sluggish."
+        },
+        "choice": {
+          "tr": "Ürün tablosu TanStack Virtual ile sanallaştırıldı: yalnızca görünen satırlar çiziliyor; arama 'debounce' ile sunucuya gidiyor.",
+          "en": "The product table is virtualised with TanStack Virtual so only visible rows render; search is debounced before hitting the server."
+        },
+        "effect": {
+          "tr": "README 100 bin üzeri satır hedefini belirtiyor; bu ölçek tarafımızdan ölçülmedi, yalnızca kodda uygulanmış durumda.",
+          "en": "The README targets 100K+ rows; that scale was not measured by us, only the implementation is verified in code."
+        },
+        "evidence": {
+          "label": "Özel depodaki kayıt: src/pages/Products.tsx (useVirtualizer), src/hooks/useDebounce.ts, README 'Teknoloji Yığını'"
+        }
+      }
+    ],
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "stok",
+        "hırdavat",
+        "nalbur",
+        "envanter"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "gundemin-seyri",
+    "status": "published",
+    "featured": null,
+    "category": "yapay-zeka",
+    "tags": [
+      "Next.js",
+      "TypeScript",
+      "Statik site",
+      "Claude API",
+      "RSS",
+      "GitHub Actions"
+    ],
+    "stage": "calisiyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Gündemin Seyri",
+      "en": "Gündemin Seyri"
+    },
+    "summary": {
+      "tr": "Gündemi sade Türkçeyle, her rakamı tarihi ve kaynağıyla anlatmak isteyen okurlar için; yapay zekânın yalnızca taslak yazdığı, yayına alma kararını insanın verdiği bir haber sitesi.",
+      "en": "A news site for readers who want the agenda in plain Turkish with every figure dated and sourced; AI only writes drafts and a human decides what gets published."
+    },
+    "stageNote": {
+      "tr": "Site ve taslak hattı yerelde derlenip çalışıyor; şu an yayında tek bir haber dosyası var. README'deki GitHub Pages adresi 2026-11-30'da 404 veriyordu, yani canlı adres yok.",
+      "en": "The site and the draft pipeline build and run locally; there is currently a single published story. The GitHub Pages URL in the README returned 404 on 2026-11-30, so there is no live address."
+    },
+    "cover": {
+      "src": "media/gundemin-seyri/gundemin-seyri-altin-haberi.webp",
+      "w": 1440,
+      "h": 900,
+      "alt": {
+        "tr": "Sarı zeminli 'Altın neden düştü?' haber sayfasının girişi: büyük başlık, ons altın fiyat kartı, −%37 etiketi ve kısa özet.",
+        "en": "Opening of the yellow 'Why did gold fall?' story page: large headline, gold price card, a −37% badge and a short summary."
+      }
+    },
+    "primaryAction": {
+      "type": "watch",
+      "href": "projeler/gundemin-seyri/#film",
+      "label": {
+        "tr": "Film modunu izle",
+        "en": "Watch film mode"
+      }
+    },
+    "links": [],
+    "video": {
+      "src": "media/gundemin-seyri/gundemin-seyri-film.mp4",
+      "webm": "media/gundemin-seyri/gundemin-seyri-film.webm",
+      "poster": "media/gundemin-seyri/gundemin-seyri-film-poster.webp",
+      "duration": "0:20",
+      "w": 1280,
+      "h": 720,
+      "caption": {
+        "tr": "'Altın neden düştü?' dosyasının film modu: haber, kısa sahnelerle ve kodla çizilmiş görsellerle anlatılıyor. Yerel derlemeden kayıt.",
+        "en": "Film mode of the 'Why did gold fall?' story: the news told in short scenes with visuals drawn in code. Recorded from a local build."
+      }
+    },
+    "media": [
+      {
+        "src": "media/gundemin-seyri/gundemin-seyri-dusus-fotografi.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "'Düşüşün fotoğrafı' bölümü: −%37, −%9,2, 14 ay ve 5.777 TL rakam kartları; üstte etkilenenler, beklenenler ve bilinmeyenler kutuları.",
+          "en": "'Snapshot of the fall' section: figure cards for −37%, −9.2%, 14 months and 5,777 TL, with boxes for who is affected, what to expect and what is unknown."
+        },
+        "caption": {
+          "tr": "Her rakam kartı haberdeki tarihli kaynağa bağlı.",
+          "en": "Each figure card is tied to a dated source in the story."
+        }
+      },
+      {
+        "src": "media/gundemin-seyri/gundemin-seyri-neden-bolumu.webp",
+        "w": 1440,
+        "h": 900,
+        "alt": {
+          "tr": "Ons altın grafiğinin altı ve mavi zeminli 'Faiz yeniden yukarı' neden bölümü, olasılık %93,9 etiketiyle.",
+          "en": "Bottom of the gold price chart and the blue 'Interest rates up again' cause section with a 93.9% probability tag."
+        },
+        "caption": {
+          "tr": "Grafikte veri olmayan aralık açıkça 'veri yok' diye işaretleniyor.",
+          "en": "The chart explicitly marks the range with no data as 'no data'."
+        }
+      }
+    ],
+    "sample": {
+      "title": {
+        "tr": "Gerçek çalıştırma çıktısı",
+        "en": "Real run output"
+      },
+      "command": "npm run dogrula",
+      "output": "uyarı [altin-neden-dustu] kaynak-url: kaynak \"cme-fedwatch\": bağlantı (url) yok\nuyarı [altin-neden-dustu] kaynak-url: kaynak \"fed-tutanak\": bağlantı (url) yok\nuyarı [altin-neden-dustu] kaynak-url: kaynak \"pepperstone\": bağlantı (url) yok\nuyarı [altin-neden-dustu] kaynak-url: kaynak \"dunya-altin-konseyi\": bağlantı (url) yok\nuyarı [altin-neden-dustu] kaynak-url: kaynak \"derleme-2026-11-20\": bağlantı (url) yok\n1 haber denetlendi: 0 hata, 5 uyarı.",
+      "note": {
+        "tr": "Bu portfolyo hazırlanırken özel depoda yerelde çalıştırıldı (30 Kasım 2026).",
+        "en": "Run locally in the private repo while preparing this portfolio (30 November 2026)."
+      }
+    },
+    "story": {
+      "who": {
+        "tr": "Gündemi sade Türkçeyle, her rakamı tarihi ve kaynağıyla anlatmak isteyen okurlar için; yapay zekânın yalnızca taslak yazdığı, yayına alma kararını insanın verdiği bir haber sitesi.",
+        "en": "A news site for readers who want the agenda in plain Turkish with every figure dated and sourced; AI only writes drafts and a human decides what gets published."
+      },
+      "flow": {
+        "tr": "Zamanlanmış iş gündemi RSS'ten toplar, Claude ile taslak yazar ve doğrulayıcıdan geçirir; taslaklar güven raporu, kaynak listesi ve düşürülen iddialarla ayrı bir dalda PR olarak açılır. Haberi yayına almak her zaman insanın iki eylemidir: dosyada durumu 'yayinda' yapmak ve PR'ı birleştirmek. İsteğe bağlı otomatik yayın varsayılan olarak kapalı; hassas haber hiçbir koşulda otomatik yayınlanmaz.",
+        "en": "A scheduled job collects the agenda from RSS, has Claude write drafts and runs them through a validator; drafts open as a PR on a separate branch with a trust report, source list and dropped claims. Publishing a story is always two human actions: setting its status to 'yayinda' and merging the PR. Optional auto-publishing is off by default, and sensitive stories are never auto-published."
+      },
+      "contribution": {
+        "tr": "Tek geliştirici: site tasarımı ve 'hareketli dosya' formatı (grafikler, film modu), taslak hattı, doğrulayıcı, güven puanı, onay listesi ve GitHub Actions iş akışları.",
+        "en": "Sole developer: the site design and the animated 'hareketli dosya' format (charts, film mode), the draft pipeline, the validator, the trust score, the approval list and the GitHub Actions workflows."
+      },
+      "evidence": {
+        "tr": "Kaynak kodu özel. 22–23 Kasım 2026 arasındaki 541 commit’in hepsi benim. Aşağıdaki çıktı yerel çalıştırmadan.",
+        "en": "Source is private. All 541 commits from 22–23 November 2026 are mine. The output below is from a local run."
+      },
+      "now": {
+        "tr": "Site ve taslak hattı yerelde derlenip çalışıyor; şu an yayında tek bir haber dosyası var. README'deki GitHub Pages adresi 2026-11-30'da 404 veriyordu, yani canlı adres yok.",
+        "en": "The site and the draft pipeline build and run locally; there is currently a single published story. The GitHub Pages URL in the README returned 404 on 2026-11-30, so there is no live address."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Yapay zekâ yazar, insan yayınlar",
+          "en": "AI drafts, a human publishes"
+        },
+        "problem": {
+          "tr": "Otomatik üretilen bir haberin yanlış bir rakamla ya da hassas bir konuda kendiliğinden yayına çıkması güveni bir anda bitirebilirdi.",
+          "en": "An auto-generated story going live by itself with a wrong figure, or on a sensitive topic, could destroy trust in one go."
+        },
+        "choice": {
+          "tr": "Taslak hattı hiçbir haberi yayına almıyor; taslaklar PR olarak açılıyor ve yayın insan onayına bağlı. Otomatik yayın ayrı bir anahtarla açılıyor, varsayılan kapalı ve yalnızca izinli kategorilerde, güven ≥ 75, en az 2 bağımsız kaynak gibi koşulların tümü sağlanınca çalışıyor; hassas haber bu yoldan hiç geçemiyor.",
+          "en": "The draft pipeline never publishes; drafts open as PRs and publishing needs human approval. Auto-publishing has its own switch, is off by default and runs only when every condition holds (allowed categories, trust ≥ 75, at least 2 independent sources and more); sensitive stories can never take that path."
+        },
+        "effect": {
+          "tr": "Yayındaki her sayfada rakamlar tarih ve kaynakla duruyor; doğrulayıcı bu kuralı derleme öncesinde denetliyor.",
+          "en": "Every published page keeps its figures with a date and source; the validator checks this rule before each build."
+        },
+        "evidence": {
+          "label": "Özel depodaki kayıt: docs/ONAY-AKISI.md; src/lib/otomatik-yayin.ts ('hassas haber: otomatik yayınlanamaz'); src/lib/onay.ts. Yerelde 2026-11-30: npm run build b"
+        }
+      }
+    ],
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "haber",
+        "gazetecilik",
+        "yapay zeka",
+        "kaynak",
+        "film"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "kasabil",
+    "status": "published",
+    "featured": null,
+    "category": "urunler",
+    "tags": [
+      "Next.js",
+      "Supabase",
+      "PostgreSQL RLS",
+      "PGlite",
+      "pgTAP",
+      "Vitest"
+    ],
+    "stage": "gelistiriliyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Kasabil",
+      "en": "Kasabil"
+    },
+    "summary": {
+      "tr": "Restoran ve kafelerin QR menü, masadan sipariş, mutfak/garson ekranları ve kasa/adisyon işlerini, her işletmenin kendi alt alanında ve kendi izole verisiyle yürüttüğü çok kiracılı sistem.",
+      "en": "A multi-tenant system where restaurants and cafés run QR menus, table ordering, kitchen/waiter screens and till/bill handling, each on its own subdomain with isolated data."
+    },
+    "stageNote": {
+      "tr": "Veritabanı katmanı ve testleri çalışıyor (PGlite ile 906 test geçti); arayüz yerel Supabase (Docker) gerektirdiği için burada çalıştırılmadı, Playwright uçtan uca testleri README'ye göre henüz koşulmadı; yayında değil.",
+      "en": "The database layer and its tests run (906 tests pass on PGlite); the UI needs local Supabase (Docker) so it was not run here, the Playwright end-to-end tests have not been run yet per the README; not deployed."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/kasabil/",
+      "label": {
+        "tr": "Projeyi incele",
+        "en": "Read about it"
+      }
+    },
+    "links": [],
+    "media": [],
+    "sample": {
+      "title": {
+        "tr": "Gerçek çalıştırma çıktısı",
+        "en": "Real run output"
+      },
+      "command": "npx vitest run   (PGlite, Docker gerekmez)",
+      "output": "Test Files  62 passed | 1 skipped (63)\n     Tests  906 passed | 11 skipped (917)\n  Duration  140.57s",
+      "note": {
+        "tr": "Bu portfolyo hazırlanırken özel depoda yerelde çalıştırıldı (30 Kasım 2026).",
+        "en": "Run locally in the private repo while preparing this portfolio (30 November 2026)."
+      }
+    },
+    "story": {
+      "who": {
+        "tr": "Restoran ve kafelerin QR menü, masadan sipariş, mutfak/garson ekranları ve kasa/adisyon işlerini, her işletmenin kendi alt alanında ve kendi izole verisiyle yürüttüğü çok kiracılı sistem.",
+        "en": "A multi-tenant system where restaurants and cafés run QR menus, table ordering, kitchen/waiter screens and till/bill handling, each on its own subdomain with isolated data."
+      },
+      "flow": {
+        "tr": "Müşteri masadaki QR'ı okutur; menü yalnızca get_table_context/get_public_menu RPC'leriyle okunur, sepet {ürün, adet, seçenek} olarak gönderilir; fiyat ve toplam sunucudaki _create_order içinde hesaplanır, sipariş masanın açık adisyonuna bağlanır, mutfak ekranına düşer; servis edilince reçeteye göre stok düşülür ve kasada ödeme alınınca kalan 0 olduğunda adisyon kapanır.",
+        "en": "A guest scans the table QR; the menu is read only via the get_table_context/get_public_menu RPCs and the cart is sent as {item, qty, options}; price and total are computed server-side in _create_order, the order joins the table's open bill and reaches the kitchen screen; when served, stock is deducted by recipe, and the bill closes once payments bring the balance to zero."
+      },
+      "contribution": {
+        "tr": "Şema ve migration'lar, RLS politikaları ve security definer RPC'ler, Next.js uygulaması, pgTAP/PGlite/fuzz testleri ve belgeler; depodaki 108 commit'in tamamı.",
+        "en": "Schema and migrations, RLS policies and security-definer RPCs, the Next.js app, pgTAP/PGlite/fuzz tests and docs; all 108 commits in the repo."
+      },
+      "evidence": {
+        "tr": "Kaynak kodu özel. 108 commit’in hepsi benim. Aşağıdaki çıktı yerel çalıştırmadan.",
+        "en": "Source is private. All 108 commits are mine. The output below is from a local run."
+      },
+      "now": {
+        "tr": "Veritabanı katmanı ve testleri çalışıyor (PGlite ile 906 test geçti); arayüz yerel Supabase (Docker) gerektirdiği için burada çalıştırılmadı, Playwright uçtan uca testleri README'ye göre henüz koşulmadı; yayında değil.",
+        "en": "The database layer and its tests run (906 tests pass on PGlite); the UI needs local Supabase (Docker) so it was not run here, the Playwright end-to-end tests have not been run yet per the README; not deployed."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Kiracı izolasyonu uygulamada değil veritabanında",
+          "en": "Tenant isolation enforced in the database, not the app"
+        },
+        "problem": {
+          "tr": "Birden çok işletme aynı veritabanını paylaşıyor; uygulama kodundaki bir 'org_id' filtresinin unutulması bir işletmenin diğerinin siparişlerini görmesine yol açabilir.",
+          "en": "Many businesses share one database; a forgotten 'org_id' filter in app code could let one business see another's orders."
+        },
+        "choice": {
+          "tr": "Her tabloda org_id ve zorunlu RLS (ENABLE + FORCE) var; tablolara doğrudan yazma yetkisi kimseye verilmiyor, yazma yalnızca org'u kayıttan çözen security definer RPC'lerle yapılıyor; kiracı yalnızca Host başlığı, oturum ve RLS'ten belirleniyor. RLS'siz tablo eklenirse CI kırılıyor.",
+          "en": "Every table has org_id and mandatory RLS (ENABLE + FORCE); nobody gets direct write grants, writes go only through security-definer RPCs that resolve the org from the record, and the tenant comes only from the Host header, session and RLS. Adding a table without RLS breaks CI."
+        },
+        "effect": {
+          "tr": "İzolasyon, IDOR ve fuzz testleriyle Docker'sız (PGlite) doğrulanıyor; istemcinin gönderdiği fiyat alanları hiç okunmuyor.",
+          "en": "Isolation is verified without Docker (PGlite) through tenancy, IDOR and fuzz tests; price fields sent by the client are never read."
+        },
+        "evidence": {
+          "label": "Özel depodaki kayıt: docs/MIMARI.md ('Değişmez kurallar', 'Fiyat sunucuda hesaplanır'), supabase/tests/000_rls_enforced.test.sql, tests/db/001_tenancy.test.ts, "
+        }
+      }
+    ],
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "restoran",
+        "kafe",
+        "qr menü",
+        "sipariş",
+        "adisyon",
+        "kasa"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "emlak-platformu",
+    "status": "published",
+    "featured": null,
+    "category": "urunler",
+    "tags": [
+      "Next.js",
+      "Tailwind",
+      "Supabase",
+      "Cloudflare Stream",
+      "Cloudflare R2",
+      "Vitest"
+    ],
+    "stage": "gelistiriliyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Emlak İlan ve Medya Platformu",
+      "en": "Real-Estate Listing and Media Platform"
+    },
+    "summary": {
+      "tr": "Emlakçıların ilan, fotoğraf ve videolarını tek yerde yönetip müşteriye süreli 'seçki' bağlantıları gönderebildiği ve birbirleriyle mesajlaşabildiği kapalı bir platform.",
+      "en": "A closed platform where real-estate agents manage listings, photos and videos in one place, send customers time-limited curated 'selection' links and message each other."
+    },
+    "stageNote": {
+      "tr": "Şema, yetki (RLS) testleri ve demo veri betiği hazır, 230 birim testi geçiyor; Supabase ve Cloudflare anahtarı gerektirdiği için burada çalıştırılmadı, yayında değil.",
+      "en": "Schema, permission (RLS) tests and a demo seed script are ready; it needs Supabase and Cloudflare keys so it was not run here, and it is not deployed."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/emlak-platformu/",
+      "label": {
+        "tr": "Projeyi incele",
+        "en": "Read about it"
+      }
+    },
+    "links": [],
+    "media": [],
+    "sample": {
+      "title": {
+        "tr": "Gerçek çalıştırma çıktısı",
+        "en": "Real run output"
+      },
+      "command": "npx vitest run",
+      "output": "Test Files  31 passed (31)\n     Tests  230 passed (230)\n  Duration  1.31s",
+      "note": {
+        "tr": "Bu portfolyo hazırlanırken özel depoda yerelde çalıştırıldı (30 Kasım 2026).",
+        "en": "Run locally in the private repo while preparing this portfolio (30 November 2026)."
+      }
+    },
+    "story": {
+      "who": {
+        "tr": "Emlakçıların ilan, fotoğraf ve videolarını tek yerde yönetip müşteriye süreli 'seçki' bağlantıları gönderebildiği ve birbirleriyle mesajlaşabildiği kapalı bir platform.",
+        "en": "A closed platform where real-estate agents manage listings, photos and videos in one place, send customers time-limited curated 'selection' links and message each other."
+      },
+      "flow": {
+        "tr": "Emlakçı ilanını fotoğraf ve videosuyla ekler (video tarayıcıdan doğrudan Cloudflare Stream'e yüklenir), birkaç ilanı bir seçkide toplayıp müşteriye en az 128 bitlik jetonlu, varsayılan 30 gün geçerli bir bağlantı gönderir; müşteri giriş yapmadan /s/[jeton] sayfasını açar, sayfa sunucuda jeton doğrulanarak servis edilir ve görüntüleme ham IP yerine günlük tuzlu SHA-256 özetiyle kaydedilir.",
+        "en": "The agent adds a listing with photos and video (video uploads straight from the browser to Cloudflare Stream), groups listings into a selection and sends the customer a link with a ≥128-bit token valid for 30 days by default; the customer opens /s/[token] without logging in, the page is served server-side after token validation, and views are logged with a daily-salted SHA-256 digest instead of the raw IP."
+      },
+      "contribution": {
+        "tr": "Tüm proje: SQL şeması ve 15 migration, RLS ve yetki testleri, Next.js panel ve müşteri sayfaları, medya yükleme akışı, demo veri betiği; depodaki 70 commit'in tamamı.",
+        "en": "The whole project: SQL schema and 15 migrations, RLS and permission tests, Next.js panel and customer pages, media upload flow, demo seed script; all 70 commits in the repo."
+      },
+      "evidence": {
+        "tr": "Kaynak kodu özel. 70 commit’in hepsi benim. Aşağıdaki çıktı yerel çalıştırmadan.",
+        "en": "Source is private. All 70 commits are mine. The output below is from a local run."
+      },
+      "now": {
+        "tr": "Şema, yetki (RLS) testleri ve demo veri betiği hazır, 230 birim testi geçiyor; Supabase ve Cloudflare anahtarı gerektirdiği için burada çalıştırılmadı, yayında değil.",
+        "en": "Schema, permission (RLS) tests and a demo seed script are ready; it needs Supabase and Cloudflare keys so it was not run here, and it is not deployed."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Giriş istemeyen müşteri sayfası, ama anonim erişim yok",
+          "en": "A login-free customer page with no anonymous database access"
+        },
+        "problem": {
+          "tr": "Müşteri seçkiyi hesap açmadan görebilmeli; fakat veritabanını anonim kullanıcıya açmak tüm ilanları ve emlakçı verisini riske atar.",
+          "en": "Customers must see a selection without an account, yet opening the database to anonymous users would expose all listings and agent data."
+        },
+        "choice": {
+          "tr": "anon rolüne hiçbir tablo yetkisi verilmiyor; /s/[jeton] sayfası sunucuda service role ile ve jeton doğrulanarak üretiliyor. Jeton en az 22 base64url karakter, süreli ve iptal edilebilir; görüntüleme kaydında IP yalnızca günlük tuzlu özet olarak tutuluyor.",
+          "en": "The anon role gets no table grants at all; the /s/[token] page is rendered server-side with the service role after validating the token. Tokens are at least 22 base64url characters, expire and can be revoked; view logs keep the IP only as a daily-salted digest."
+        },
+        "effect": {
+          "tr": "Müşteri deneyimi tek bağlantıya indirgenirken veritabanı kapalı kalıyor; emlakçı seçkisinin kaç kez açıldığını kişisel veri saklamadan görebiliyor.",
+          "en": "The customer experience is a single link while the database stays closed, and agents see how often a selection was opened without storing personal data."
+        },
+        "evidence": {
+          "label": "Özel depodaki kayıt: db/009_seckiler.sql, db/008_anon_kapat.sql, src/lib/secki/guvenlik.ts, src/lib/secki/musteri-veri.ts"
+        }
+      }
+    ],
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "emlak",
+        "ilan",
+        "gayrimenkul",
+        "video"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "finans-pro",
+    "status": "published",
+    "featured": null,
+    "category": "urunler",
+    "tags": [
+      "Flutter",
+      "Node.js / Express",
+      "MongoDB",
+      "Tesseract OCR",
+      "JWT",
+      "Socket.IO"
+    ],
+    "stage": "prototip",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Finans Pro",
+      "en": "Finans Pro"
+    },
+    "summary": {
+      "tr": "Bireylerin gelir-gider, bütçe, altın/döviz yatırımı, abonelik ve borçlarını tek mobil uygulamada izleyip fiş ve banka ekstresini fotoğraftan kayda çevirebildiği kişisel finans uygulaması.",
+      "en": "A personal finance app where individuals track income, expenses, budgets, gold/FX investments, subscriptions and debts in one mobile app and turn receipt or bank-statement photos into entries."
+    },
+    "stageNote": {
+      "tr": "Flutter istemci ve Node/MongoDB API kodu tamam görünüyor; iki depo 1-2 Eylül 2026'da yazılmış, otomatik test yalnızca yedekleme ve aile grubu betikleriyle sınırlı, yayında değil.",
+      "en": "The Flutter client and Node/MongoDB API code look complete; both repos were written on 1–2 Sep 2026, automated tests are limited to backup and family-group scripts, and nothing is deployed."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/finans-pro/",
+      "label": {
+        "tr": "Projeyi incele",
+        "en": "Read about it"
+      }
+    },
+    "links": [],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "Bireylerin gelir-gider, bütçe, altın/döviz yatırımı, abonelik ve borçlarını tek mobil uygulamada izleyip fiş ve banka ekstresini fotoğraftan kayda çevirebildiği kişisel finans uygulaması.",
+        "en": "A personal finance app where individuals track income, expenses, budgets, gold/FX investments, subscriptions and debts in one mobile app and turn receipt or bank-statement photos into entries."
+      },
+      "flow": {
+        "tr": "Kullanıcı mobilde fiş ya da banka ekstresi fotoğrafı seçer; backend Tesseract (Türkçe + İngilizce) ile metni okur, ekstrede işlem listesini çıkarıp kullanıcı onayından sonra toplu kayıt açar; kayıtlar bütçe karşılaştırması, 90 günlük ortalamaya dayalı 30 günlük nakit akışı tahmini ve geçen aya göre %30 üzeri harcama artışlarını işaretleyen içgörü ekranına yansır.",
+        "en": "The user picks a receipt or bank-statement photo on mobile; the backend reads it with Tesseract (Turkish + English), extracts the transaction list from a statement and saves it in bulk after the user confirms; entries feed the budget comparison, a 30-day cash-flow forecast based on the last 90 days, and insights that flag category spending up more than 30% versus last month."
+      },
+      "contribution": {
+        "tr": "İki deponun tamamı: Flutter ekranları ve provider katmanı, ana ekran widget'ı, Express API, Mongoose modelleri, OCR, hatırlatıcı ve içgörü servisleri.",
+        "en": "Both repos entirely: Flutter screens and provider layer, home-screen widget, Express API, Mongoose models, OCR, reminder and insight services."
+      },
+      "evidence": {
+        "tr": "Kaynak kodu özel. Uygulama ve sunucu tarafındaki 38 commit’in hepsi benim.",
+        "en": "Source is private. All 38 commits across the app and the server are mine."
+      },
+      "now": {
+        "tr": "Flutter istemci ve Node/MongoDB API kodu tamam görünüyor; iki depo 1-2 Eylül 2026'da yazılmış, otomatik test yalnızca yedekleme ve aile grubu betikleriyle sınırlı, yayında değil.",
+        "en": "The Flutter client and Node/MongoDB API code look complete; both repos were written on 1–2 Sep 2026, automated tests are limited to backup and family-group scripts, and nothing is deployed."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Yatırım kârı FIFO ile, alış kalemi bazında",
+          "en": "Investment profit computed FIFO, per buy lot"
+        },
+        "problem": {
+          "tr": "Altın/döviz farklı fiyatlardan parça parça alınıyor; ortalama maliyetle hesaplanan kâr, hangi alışın satıldığını göstermiyor.",
+          "en": "Gold/FX is bought in lots at different prices; an average-cost profit hides which purchase was actually sold."
+        },
+        "choice": {
+          "tr": "Satışta miktar, en eski alıştan başlayarak alış kalemlerinin kalan miktarından düşülüyor; her satış hangi alışlarla eşleştiğini (matchedBuys) ve kâr/zarar yüzdesini saklıyor. Yeterli alış yoksa satış reddediliyor.",
+          "en": "On a sale the quantity is deducted from the remaining amount of buy lots starting with the oldest; each sale stores which buys it matched (matchedBuys) and its profit/loss percentage. If there are not enough buys the sale is rejected."
+        },
+        "effect": {
+          "tr": "Kullanıcı her satışın gerçek maliyetini kalem kalem görebiliyor; tutarsız veri sessizce yutulmuyor, hata olarak dönüyor.",
+          "en": "Users see each sale's real cost lot by lot; inconsistent data is not swallowed silently but returned as an error."
+        },
+        "evidence": {
+          "label": "Özel depodaki kayıt: sunucu/models/Investment.js (investmentSchema.methods.sell), routes/api.js '/investments/:id/sell'"
+        }
+      }
+    ],
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "bütçe",
+        "harcama",
+        "finans",
+        "yatırım"
+      ],
+      "en": []
+    }
+  },
+  {
+    "slug": "instagram-asistani",
+    "status": "published",
+    "featured": null,
+    "category": "yapay-zeka",
+    "tags": [
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "Next.js",
+      "Meta Graph API",
+      "MCP"
+    ],
+    "stage": "gelistiriliyor",
+    "year": 2026,
+    "private": true,
+    "repos": [],
+    "title": {
+      "tr": "Instagram asistanı",
+      "en": "Instagram assistant"
+    },
+    "summary": {
+      "tr": "Profesyonel Instagram hesaplarını ekip olarak yöneten işletmeler için; DM, yorum ve paylaşım işlerinde yapay zekâ taslak hazırlıyor, dışarıya giden her işlem insan onayından geçiyor.",
+      "en": "For teams running professional Instagram accounts: AI drafts DM, comment and publishing work, and every outgoing action passes human approval first."
+    },
+    "stageNote": {
+      "tr": "Arka uç aktif geliştirmede (5A–6B aşamaları kodda var); Next.js arayüzü temel düzeyde. Canlı kurulum yok ve Meta uygulama incelemesinin durumu bilinmiyor.",
+      "en": "The backend is in active development (phases 5A–6B are in the code); the Next.js frontend is at foundation level. There is no live deployment and the Meta app review status is unknown."
+    },
+    "cover": null,
+    "primaryAction": {
+      "type": "read",
+      "href": "projeler/instagram-asistani/",
+      "label": {
+        "tr": "Projeyi incele",
+        "en": "Read about it"
+      }
+    },
+    "links": [],
+    "media": [],
+    "story": {
+      "who": {
+        "tr": "Profesyonel Instagram hesaplarını ekip olarak yöneten işletmeler için; DM, yorum ve paylaşım işlerinde yapay zekâ taslak hazırlıyor, dışarıya giden her işlem insan onayından geçiyor.",
+        "en": "For teams running professional Instagram accounts: AI drafts DM, comment and publishing work, and every outgoing action passes human approval first."
+      },
+      "flow": {
+        "tr": "Gelen DM ya da yorum imzası doğrulanmış webhook ile kaydedilir, yapay zekâ sınıflandırıp yanıt taslağı hazırlar. Kullanıcının yanıtla, gizle ya da sil talebi yetki kontrolünden geçip bir onay isteğine dönüşür; onaylanınca kalıcı bir arka plan işi olarak kuyruğa girer ve işçi Meta Instagram API'sine gönderir. Varsayılan olarak hiçbir yapay zekâ yanıtı kendiliğinden gönderilmez.",
+        "en": "An incoming DM or comment is stored via a signature-verified webhook, and AI classifies it and drafts a reply. The user's reply, hide or delete request passes an authorization check and becomes an approval request; once approved it is queued as a durable background job and a worker sends it to the Meta Instagram API. By default no AI reply is sent automatically."
+      },
+      "contribution": {
+        "tr": "Arka ucun ve web arayüzü temelinin tamamı: kimlik doğrulama ve çalışma alanı yetkileri, Meta OAuth ve webhook entegrasyonu, onay ve iş kuyruğu sistemi, REST ve MCP arayüzleri. Depodaki ayrı MCP sunucusu sunucusunu ekip arkadaşı bir ortak geliştirici yazdı.",
+        "en": "All of the backend and the web foundation: authentication and workspace permissions, Meta OAuth and webhook integration, the approval and job queue system, and the REST and MCP interfaces. The separate MCP sunucusu server in the repo was written by teammate bir ortak geliştirici."
+      },
+      "evidence": {
+        "tr": "Kaynak kodu özel. 33 commit’in 26’sı benim; MCP sunucusunu bir ortak geliştirici yazdı.",
+        "en": "Source is private. 26 of 33 commits are mine; a partner developer wrote the MCP server."
+      },
+      "now": {
+        "tr": "Arka uç aktif geliştirmede (5A–6B aşamaları kodda var); Next.js arayüzü temel düzeyde. Canlı kurulum yok ve Meta uygulama incelemesinin durumu bilinmiyor.",
+        "en": "The backend is in active development (phases 5A–6B are in the code); the Next.js frontend is at foundation level. There is no live deployment and the Meta app review status is unknown."
+      }
+    },
+    "decisions": [
+      {
+        "title": {
+          "tr": "Riskli her yazma tek yoldan geçiyor",
+          "en": "Every risky write takes one path"
+        },
+        "problem": {
+          "tr": "Yapay zekâ çıktısının ya da tek bir API ucunun, kimse görmeden müşteriye mesaj göndermesi veya yorum silmesi kabul edilemezdi.",
+          "en": "AI output, or a single API handler, sending a message to a customer or deleting a comment without anyone seeing it was not acceptable."
+        },
+        "choice": {
+          "tr": "Kritik işlemler hep aynı zinciri izliyor: yetki kontrolü → onay isteği → kalıcı iş → işçi → Meta API. Onay ve teslim durumu ayrı tutuluyor; onaylanmış olmak gönderilmiş olmak demek değil.",
+          "en": "Critical actions always follow the same chain: authorization → approval request → durable job → worker → Meta API. Approval and delivery status are kept apart; being approved does not mean being sent."
+        },
+        "effect": {
+          "tr": "Yetki, insan kararı, yeniden deneme ve denetim kaydı her işlem için uygulama katmanında görünür kalıyor.",
+          "en": "Permissions, human decisions, retries and audit records stay visible in the application layer for every action."
+        },
+        "evidence": {
+          "label": "Özel depodaki kayıt: README 'Critical write path' ve 'Approval Center (Phase 6A)' bölümleri; app/ altında api, services, workers, webhooks, mcp klasörleri. Çalı"
+        }
+      }
+    ],
+    "related": [],
+    "workshop": [],
+    "keywords": {
+      "tr": [
+        "instagram",
+        "sosyal medya",
+        "yapay zeka",
+        "onay"
+      ],
+      "en": []
     }
   }
 ]

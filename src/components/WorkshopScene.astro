@@ -11,7 +11,8 @@ const W = 240, H = 135;
 type R = [number, number, number, number, string];
 const r = (list: R[]) => list.map(([x, y, w, h, f]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`).join('');
 
-const neon = workshopObject('monitor');
+const main = workshopObject('monitor');
+const neon = workshopObject('konsol');
 const film = workshopObject('kurgu');
 const sketch = workshopObject('eskiz');
 const device = workshopObject('cihaz');
@@ -20,14 +21,15 @@ const tray = workshopObject('tepsi');
 const T = (tr: string, en: string) => (lang === 'tr' ? tr : en);
 // Her nesne: yer (ızgara birimi), ad ve ne açacağı. Proje yayından kalkarsa nesne de kalkar.
 const objects = [
-  neon && { key: 'monitor', x: 58, y: 42, w: 56, h: 40, name: T('Ana monitör', 'Main monitor'), opens: T(`${neon.title.tr}: oyna`, `${neon.title.en}: play`), page: `projeler/${neon.slug}/` },
+  main && { key: 'monitor', x: 58, y: 42, w: 56, h: 40, name: T('Ana monitör', 'Main monitor'), opens: T(`${main.title.tr}: randevu akışı ve demo`, `${main.title.en}: booking flow and demo`), page: `projeler/${main.slug}/` },
+  neon && { key: 'konsol', x: 40, y: 76, w: 16, h: 8, name: T('Oyun kolu', 'Gamepad'), opens: T(`${neon.title.tr}: oyna`, `${neon.title.en}: play`), page: `projeler/${neon.slug}/` },
   film && { key: 'kurgu', x: 116, y: 46, w: 52, h: 36, name: T('Kurgu monitörü', 'Editing monitor'), opens: T(`${film.title.tr}: kısa filmi izle`, `${film.title.en}: watch the short`), page: `projeler/${film.slug}/#film` },
   sketch && { key: 'eskiz', x: 168, y: 80, w: 30, h: 10, name: T('Eskiz defteri', 'Sketchbook'), opens: T('Karakter kartından filme', 'From character card to film'), page: `projeler/${sketch.slug}/#eskiz` },
   device && { key: 'cihaz', x: 194, y: 14, w: 22, h: 16, name: T('Raftaki cihaz', 'Device on the shelf'), opens: T('JPEG deneyini çalıştır', 'Run the JPEG experiment'), page: `deney-masasi/#jpeg` },
   tray && { key: 'tepsi', x: 199, y: 70, w: 22, h: 12, name: T('Evrak tepsisi', 'Paper tray'), opens: T('Belge çıkarıcıyı örnek dosyalarla dene', 'Try the document extractor with sample files'), page: `deney-masasi/#belge` },
   { key: 'cekmece', x: 178, y: 90, w: 40, h: 40, name: T('Dosya çekmecesi', 'File drawer'), opens: T('Bütün projeler, aranabilir arşiv', 'Every project, searchable archive'), page: 'projeler/' },
   { key: 'kartvizit', x: 132, y: 83, w: 16, h: 7, name: T('Kartvizit', 'Business card'), opens: T('İletişim ve tek sayfalık CV', 'Contact and one-page CV'), page: 'hakkimda/' },
-  { key: 'anahtar', x: 100, y: 82, w: 18, h: 8, name: T('Ziyaretçi / Geliştirici anahtarı', 'Visitor / Developer switch'), opens: T('Bir projenin nasıl yapıldığını göster', 'Show how a project is built'), page: `projeler/${film?.slug ?? 'renk-dalgasi'}/?gorunum=gelistirici#nasil` },
+  { key: 'anahtar', x: 100, y: 82, w: 18, h: 8, name: T('Ziyaretçi / Geliştirici anahtarı', 'Visitor / Developer switch'), opens: T('Bir projenin nasıl yapıldığını göster', 'Show how a project is built'), page: `projeler/${main?.devView ? main.slug : (film?.slug ?? 'renk-dalgasi')}/?gorunum=gelistirici#nasil` },
 ].filter(Boolean) as { key: string; x: number; y: number; w: number; h: number; name: string; opens: string; page: string }[];
 
 const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
@@ -84,15 +86,17 @@ const lamp = r([
 ]);
 // Ana monitör: Neon Galaksi'nin küçük piksel yorumu
 const monitor = r([
-  [60, 44, 52, 34, '#2b2633'], [62, 46, 48, 30, '#07070f'],
-  [64, 48, 1, 1, '#c9d4ff'], [74, 52, 1, 1, '#9fb4ff'], [96, 49, 1, 1, '#c9d4ff'], [104, 58, 1, 1, '#9fb4ff'], [68, 66, 1, 1, '#c9d4ff'], [100, 70, 1, 1, '#c9d4ff'],
-  [80, 54, 12, 12, '#1a2a5a'], [82, 52, 8, 1, '#1a2a5a'], [84, 56, 4, 4, '#d8e6ff'],
-  [83, 64, 6, 3, '#5ab4ff'], [79, 66, 14, 2, '#bde4ff'], [77, 67, 3, 2, '#e07ad8'], [92, 67, 3, 2, '#e07ad8'], [85, 69, 2, 2, '#e07ad8'],
-  [84, 70, 4, 1, '#ff6ad5'], [85, 71, 2, 2, '#ffd27a'],
-  [96, 60, 3, 3, '#ff6a6a'], [70, 58, 3, 3, '#ff6a6a'],
-  [64, 48, 10, 2, '#5ab4ff'], [100, 48, 8, 2, '#e07ad8'],
+  [60, 44, 52, 34, '#2b2633'], [62, 46, 48, 30, '#f3eee2'],
+  [62, 46, 48, 4, '#1b1a24'], [64, 47, 10, 2, '#b8860b'], [100, 47, 8, 2, '#5ab4ff'],
+  [64, 52, 6, 22, '#e2dccd'], [65, 54, 4, 1, '#9a8f7a'], [65, 58, 4, 1, '#9a8f7a'], [65, 62, 4, 1, '#9a8f7a'], [65, 66, 4, 1, '#9a8f7a'], [65, 70, 4, 1, '#9a8f7a'],
+  [72, 52, 8, 22, '#e9e3d4'], [82, 52, 8, 22, '#e9e3d4'], [92, 52, 8, 22, '#e9e3d4'], [102, 52, 6, 22, '#e9e3d4'],
+  [72, 53, 8, 4, '#8f879b'], [72, 60, 8, 6, '#8f879b'], [82, 55, 8, 5, '#8f879b'], [82, 66, 8, 4, '#8f879b'], [92, 52, 8, 3, '#8f879b'], [92, 63, 8, 7, '#8f879b'], [102, 57, 6, 4, '#8f879b'], [102, 68, 6, 5, '#8f879b'],
+  [72, 62, 28, 2, '#c9c1b0'],
+  [82, 60, 8, 5, '#f0a84a'], [82, 65, 8, 1, '#f6cf93'],
   [82, 78, 8, 3, '#2b2633'], [76, 81, 20, 1, '#3a3442'],
 ]);
+// Oyun kolu: Neon Galaksi
+const pad = r([[42, 79, 12, 4, '#3b3340'], [41, 80, 2, 3, '#3b3340'], [53, 80, 2, 3, '#3b3340'], [44, 80, 1, 1, '#5ab4ff'], [43, 81, 3, 1, '#5ab4ff'], [50, 80, 1, 1, '#e07ad8'], [51, 81, 1, 1, '#f0a84a']]);
 // Kurgu monitörü: dikey kare + zaman çizelgesi
 const editMon = r([
   [118, 48, 48, 30, '#2b2633'], [120, 50, 44, 26, '#141019'],
@@ -138,7 +142,7 @@ const extras = r([
 ---
 <div class={`scene ${interactive ? 'is-interactive' : ''}`} id={id} data-scene>
   <svg class="scene-art" viewBox={`0 0 ${W} ${H}`} shape-rendering="crispEdges" role="img"
-    aria-label={T('Gece çalışılan bir atölye: lamba yanıyor, ana monitörde bir uzay oyunu, ikinci monitörde video kurgusu, masada açık eskiz defteri, rafta küçük bir cihaz.', 'A workshop at night: the lamp is on, a space game on the main monitor, video editing on the second, an open sketchbook on the desk and a small device on the shelf.')}>
+    aria-label={T('Gece çalışılan bir atölye: lamba yanıyor, ana monitörde bir randevu takvimi, masada bir oyun kolu, ikinci monitörde video kurgusu, masada açık eskiz defteri, rafta küçük bir cihaz.', 'A workshop at night: the lamp is on, a booking calendar on the main monitor, a gamepad on the desk, video editing on the second, an open sketchbook on the desk and a small device on the shelf.')}>
     <defs>
       <radialGradient id={`${id}-glow`} cx="0.18" cy="0.62" r="0.55">
         <stop offset="0" stop-color="#f0a84a" stop-opacity="0.42" />
@@ -152,7 +156,7 @@ const extras = r([
     </defs>
     <g set:html={wall + floor + windowPx + board + shelf} />
     <rect width={W} height={H} fill={`url(#${id}-screen)`} />
-    <g set:html={desk + drawer + extras + lamp + monitor + editMon + deskTop + sketchbook + trayPx + card + toggle} />
+    <g set:html={desk + drawer + extras + lamp + monitor + pad + editMon + deskTop + sketchbook + trayPx + card + toggle} />
     <rect class="toggle-knob" x="103" y="85" width="6" height="3" fill="#f0a84a" />
     <rect class="playhead" x="137" y="70" width="1" height="6" fill="#ffffff" />
     <polygon points="38,62 50,62 72,82 18,82" fill="#f0a84a" opacity="0.08" />

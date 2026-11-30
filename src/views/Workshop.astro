@@ -9,12 +9,13 @@ import { href, asset, workshopObject, projects, categories, site, stageLabel } f
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const T = (tr: string, en: string) => (lang === 'tr' ? tr : en);
-const neon = workshopObject('monitor');
+const main = workshopObject('monitor');
+const neon = workshopObject('konsol');
 const film = workshopObject('kurgu');
 const sketch = workshopObject('eskiz');
 const device = workshopObject('cihaz');
 const tray = workshopObject('tepsi');
-const dev = film?.devView ? film : projects.find((p) => p.devView);
+const dev = main?.devView ? main : film?.devView ? film : projects.find((p) => p.devView);
 const recent = [...projects].sort((a, b) => b.year - a.year).slice(0, 6);
 ---
 <Base lang={lang} path="atolye/" title={t(ui.wsTitle, lang)} current="workshop" description={t(ui.wsIntro, lang)}>
@@ -31,12 +32,25 @@ const recent = [...projects].sort((a, b) => b.year - a.year).slice(0, 6);
 
   <!-- Paneller: her nesne başka türde içerik açar. JS yoksa nesneler doğrudan sayfalara gider. -->
   {neon && (
-    <dialog class="sheet" data-panel="monitor" aria-labelledby="pm-h">
-      <div class="sheet-head"><h2 id="pm-h" class="pixel">{T('Ana monitör', 'Main monitor')}: {neon.title[lang]}</h2><button class="x" data-close aria-label={t(ui.close, lang)}>✕</button></div>
+    <dialog class="sheet" data-panel="konsol" aria-labelledby="po-h">
+      <div class="sheet-head"><h2 id="po-h" class="pixel">{T('Oyun kolu', 'Gamepad')}: {neon.title[lang]}</h2><button class="x" data-close aria-label={t(ui.close, lang)}>✕</button></div>
       <img class="wide" src={asset(neon.cover.src)} alt={neon.cover.alt[lang]} width={neon.cover.w} height={neon.cover.h} loading="lazy" />
       <p>{neon.summary[lang]}</p>
       <p class="dim">{neon.stageNote[lang]}</p>
       <div class="acts"><ActionLink lang={lang} action={neon.primaryAction} /><a class="btn ghost" href={href(lang, `projeler/${neon.slug}/`)}>{t(ui.openFullPage, lang)}</a></div>
+    </dialog>
+  )}
+  {main && (
+    <dialog class="sheet" data-panel="monitor" aria-labelledby="pm-h">
+      <div class="sheet-head"><h2 id="pm-h" class="pixel">{T('Ana monitör', 'Main monitor')}: {main.title[lang]}</h2><button class="x" data-close aria-label={t(ui.close, lang)}>✕</button></div>
+      <img class="wide" src={asset(main.cover.src)} alt={main.cover.alt[lang]} width={main.cover.w} height={main.cover.h} loading="lazy" />
+      <p>{main.summary[lang]}</p>
+      <p class="dim">{main.story.flow[lang]}</p>
+      <div class="acts">
+        {main.experiment && <a class="btn live" href={href(lang, `deney-masasi/#${main.experiment}`)}>{T('Demoyu dene', 'Try the demo')}</a>}
+        {main.video && <a class="btn ghost" href={href(lang, `projeler/${main.slug}/#film`)}>{T('Akışı izle', 'Watch the flow')}</a>}
+        <a class="btn ghost" href={href(lang, `projeler/${main.slug}/`)}>{t(ui.openFullPage, lang)}</a>
+      </div>
     </dialog>
   )}
   {film?.video && (
