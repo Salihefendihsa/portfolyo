@@ -14,6 +14,12 @@ Hilmi Salih Altınışık'ın oynanabilir portfolyosu. Siteye girince bir stüdy
 
 **[▶ Tarayıcıda oyna](https://salihefendihsa.github.io/portfolyo/)** · Bilgisayarda yön tuşlarıyla yürü, E ile etkileş. Telefonda gitmek istediğin yere dokun. Alttaki düğmelerle istediğin odaya doğrudan geç. <sub>([telefon kaydı](docs/oynanis/telefon.mp4) · [masaüstü kaydı, mp4](docs/oynanis/masaustu.mp4))</sub>
 
+## Atölyeye katkı ver
+
+Bir odada takıldın mı? [Soru-cevap bölümünde yeni bir soru aç](https://github.com/Salihefendihsa/portfolyo/discussions/new?category=q-a). Hangi cihazı kullandığını, hangi odada olduğunu ve ne yapmaya çalıştığını yaz. Böylece aynı adımları ben de deneyebilirim.
+
+Kendi portfolyonu geliştiriyorsan [proje ekleme adımlarına](#yeni-proje-nasıl-eklenir) ve [mimari tartışmasına](https://github.com/Salihefendihsa/portfolyo/discussions/2) göz at. Atölyeyi beğendiysen sayfanın üstündeki **Star** düğmesiyle projeyi destekleyebilirsin.
+
 ## Ortak çalışmalar
 
 <!-- ORTAK:START -->
